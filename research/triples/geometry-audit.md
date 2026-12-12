@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_252.lean) applies to integers and
+zero. The [entry module](orchard_249.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -87,7 +87,7 @@ do not, by themselves, build a matrix or a bill from real points.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 252–263 the two isolated letters with an
+   least four away. For 249–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -103,6 +103,10 @@ do not, by themselves, build a matrix or a bill from real points.
    [new payment](threshold-252.md#unused-singleton-ends) uses an unclaimed
    singleton end and checks the separate cost of a double designation.
    Acceptance at a split block can still pay the two A ends of a face.
+   At 249–251 the [two-loss argument](threshold-249.md#one-or-two-affected-blocks)
+   also uses the isolated ray at the intervening vertex. Its G neighbor
+   must have a singleton before the reservation there can be removed.
+   Check the full side of a consecutive pair when the shared apex is D.
 
 4. **Cubic labels.** In a [class](labels.md) the step is unsigned
    until a sign is fixed for the whole class. It is read off the same
@@ -124,7 +128,11 @@ do not, by themselves, build a matrix or a bill from real points.
    verify the fixed integer sum on each path in an incomplete orbit.
    The [block induction](orchard_sparse.lean) uses these counts as
    assumptions. The [independent bound](audit_sparse.py) counts the
-   possible sums directly.
+   possible sums directly. The [next counting step](threshold-249.md#a-restriction-from-an-intermediate-overlap)
+   treats one large incomplete run, two dense orbits, and a class of
+   two complete orbits separately. The [energy proof](orchard_density.lean)
+   assumes Cauchy for completions inside the coset and in its holes.
+   The averaging and grouping still require the real cubic reduction.
 
 5. **Summation.** Joins share a first row only when a transverse
    triangle is present. A [failed join](chains.md) costs up to six
@@ -163,7 +171,7 @@ do not, by themselves, build a matrix or a bill from real points.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 252 through 1399.
+subintervals and require an exact concatenation to 249 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

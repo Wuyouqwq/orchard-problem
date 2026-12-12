@@ -217,4 +217,5 @@ of the independent size report cover 28,296 size cases, 65,526 reserve
 checks and 4,935 positive quadratics. The least positive demand in this
 block is $155/2$. The [remaining obligations](geometry-audit.md)
 include realizing the block labels, cover inequalities and numerical
-input on any violating configuration.
+input on any violating configuration. The [249 extension](threshold-249.md)
+uses different bounds for the two types of orbit.

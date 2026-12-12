@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 252..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 249..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -10,6 +10,7 @@ from check_318 import read_csv
 from check_chain_caps import record,require
 
 def coefficient(credit,n):
+    if credit and n<=251:return 15
     if credit and n<=254:return 12
     if credit and n<=257:return 9
     return (6 if n<=263 else 3) if credit else 0
@@ -78,17 +79,17 @@ def scaled_direct(n,a,mins):
     if n<=254:net=4*((377*q-2768)//2)+q-4
     slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
     require(1200<=w<=1500)
-    if a>=(154 if n<=254 else 156):
+    if a>=(155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
         return
     c=Q(COSTS[a-148],10000)
     require(all(w0-18*j<=c*(w0+4*j) for j,w0 in profiles()[a]))
     require(all(y<=23*j for size in range(42,50) for j,y in profiles()[size]))
-    mu=Q(5,3)
+    mu=Q(12,7) if n<=251 else Q(5,3)
     require(7000<=10000*c<=8000 and 3*(1-c)<=mu-c)
     require(Q(4*w-1800,5*(w-120))>=Q(1,3))
     Z=n*(n-1)-3*a*k+q-4
-    record(mins,'direct',n*n-210*n+1520+209*(n-q)+3*(q-4)*((n<=257)+(n<=254))-c*Z-(mu-c)*slack,n,a)
+    record(mins,'direct',n*n-210*n+1520+209*(n-q)+3*(q-4)*((n<=257)+(n<=254)+(n<=251))-c*Z-(mu-c)*slack,n,a)
 
 
 def main(credit=False,scale=False):
@@ -96,8 +97,10 @@ def main(credit=False,scale=False):
     start,stop,pivot,xstop=(88,155,148,40) if scale else (90,160,154,42)
     counts,mins=Counter(),{}
     rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
-    for ref,last in (((253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
-        if scale:stop=153 if ref==253 else 155
+    for ref,last in (((250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+        if scale:
+            stop=154 if ref==250 else 153 if ref==253 else 155
+            xstop=42 if ref==250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]
         for key,chunk in groupby(group,lambda r:r[:7]):

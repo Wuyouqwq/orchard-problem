@@ -12,7 +12,8 @@ def bit(w,i):
     return (w>>(i%6))&1
 
 
-def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
+def corners(H,cover,complement=False,pentagon=False,refined=False,free=False,paired=False):
+    require(not paired or (free and not cover))
     require(not free or refined)
     require(not refined or (pentagon and (not cover or H==Q(9,2))))
     s=(H-3)/4
@@ -30,7 +31,7 @@ def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
         q=(H-2)/2
         s=(H-5)/4
         r=q-s
-        bonus=r+Q(3,2)*(refined+free) if pentagon else s if complement else s-Q(3,2)
+        bonus=r+Q(3,2)*(refined+free+paired) if pentagon else s if complement else s-Q(3,2)
         R=3+2*(H-2)+q+r
         U=3+(H-2)/2+r
         T=H+1+(q if pentagon else max(r+3,q))
@@ -59,7 +60,23 @@ def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
     A=1+G+T-F
     B1=1-R+2*G-F
     require(3<=U<=T<=G and G<=R-bonus)
-    if free:
+    if paired:
+        short=Q(3,2)
+        split=3+3*q+q+r/2+short
+        debt=bonus/2-r
+        require(0<=debt<=short/2 and G-T==r)
+        require(3*r>=bonus and G-U>=bonus)
+        # At most two debts at a split opposite vertex. With two
+        # long proposing blocks, the length-two block accepts one.
+        require(split+bonus/2+debt<=R and split-q+r/2+bonus<=R)
+        # The same estimate at the intervening vertex, where the
+        # isolated ray does not require the three-D reservation.
+        require(split-short+bonus/2+debt+short<=R)
+        require(split-short-q+r/2+bonus+short<=R)
+        require(8*s>=6*s+3 and r+2*s+short>=bonus)
+        require(r+2*s+q-r>=bonus and 2*(r+q-r)>=bonus)
+        require(2*(r+q-(r+3)/2)>=bonus)
+    elif free:
         require(2*(G-T)>=bonus and G-U>=bonus and G-T+2*s>=bonus)
         if not cover:
             split=3+3*q+q+r/2+Q(3,2)
@@ -82,6 +99,7 @@ def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
     require(A>=max(B1,G) and A+T/2>=2*max(B1,G))
     single=(Q(13,8) if cover else D-Q(3,2)) if refined else Q(3,2) if cover else D
     if free:single=Q(7,4) if cover else D-3
+    if paired:single=D-4
     double=2*D-single
     require(double>=single>=unused and 2*single+2*double==4*D)
     minslack=(10**9,)
@@ -109,15 +127,18 @@ def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
                 require(total+3<=R*f.bit_count(),H,f,'common end')
     print('H, R, G, F, minimum mask slack',H,R,G,F,minslack[0])
     ordinary=max(G+2*bonus,4*bonus) if free else G+4*bonus
-    for f in range(2,5): require(1-f*R+ordinary+f*d<=F,H,f)
+    for f in range(2,5): require(1-f*R+ordinary+f*(d+(Q(3,2) if paired else 0))<=F,H,f)
     require(1-R+2*G-2*B==F and 1-R+G+T/2-Q0-bonus==F and 1-R+T-bonus<=F)
     require(1+G-4*D==F and P>=single and 3+2*single<=R and U+B+single<=R)
     require((R-T if refined else P)-single>=bonus/2)
-    require(T+B+(0 if refined else bonus/2)<=R and G+B==R+bonus/2 and G+Q0<=R)
+    require(T+B+(0 if refined else bonus/2)<=R+(debt if paired else 0))
+    require(G+B==R+bonus/2 and G+Q0<=R)
     require(2*B+T-R<=3*R/5 and 2*B+T-R<=G)
     alpha=8*R+2*F
 
-    if free:
+    if paired:
+        require(alpha==19*H-9 and 4*alpha+24*R==142*H-78)
+    elif free:
         if cover:require(alpha==Q(377,4) and 4*alpha+24*R==692)
         else:require(alpha==19*H-6 and 4*alpha+24*R==142*H-66)
     elif refined:
@@ -144,14 +165,14 @@ def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
         require(lin>=0 and alpha-2>=rate and deduction(5)>=10*rate)
         print('deduction',alpha-2,lin,-24*R,'at 4 and 5',deduction(4),deduction(5))
         return
-    for high,p in [(254 if free else 257 if refined else 305,18),(333,20),(383,23),(480,26),(700,34),(1399,50)]:
+    for high,p in [(251 if paired else 254 if free else 257 if refined else 305,18),(333,20),(383,23),(480,26),(700,34),(1399,50)]:
         if pentagon and high>305:continue
         if 2*H<p+4:continue
         z=max(0,max(min((82-p)*m,high-4-p*m) for m in range(1,high)))
         low=(10**10,)
         for i in range(4,54):
             d=alpha*comb(i,2)-i*(i-1)-2*i*(A+max(G,B1))+8*R*(i-3)
-            extra=z+(2*high if 2*(i-2)>p else 0)
+            extra=z+(6 if paired else 0)+(2*high if 2*(i-2)>p else 0)
             low=min(low,(d-i*extra,i))
             require(d>=i*extra,H,high,i,z,d)
         if H==2+Q(p,2):
@@ -173,4 +194,6 @@ if __name__=='__main__':
     print('Unused singleton ends, n=252..254')
     corners(Q(9,2),True,True,True,True,True)
     for p in (18,27):corners(2+Q(p,2),False,True,True,True,True)
+    print('Two missing rays, n=249..251')
+    for p in (18,27):corners(2+Q(p,2),False,True,True,True,True,True)
     print('local costs, ray masks and line deductions OK')

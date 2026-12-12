@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 255..266.
+"""Independent finite check of the augmented coset proof for 252..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -6,6 +6,7 @@ integer s,r directly. No search for geometric configurations is used.
 """
 from collections import Counter
 from fractions import Fraction as Q
+from audit_sparse import gap
 
 if not __debug__:
     raise ValueError('verification requires assertions')
@@ -32,9 +33,10 @@ def check(n, k, count, minima):
     assert Q(24,rate+8) <= Q(4,5)
     lower = max(0, k*m-k*(k-1))
     cost = lambda x: Q(8*m*k,9)+x+Q(8,rate+8)*(m*(m-1)-x)
-    if n<258:
+    if n<255:price=84*(n-extra)-616
+    if n<258 and (n>=255 or k>=55):
         # Eliminate g+v before the internal g is bounded by x-lower.
-        price=Q(379*(n-extra),4)-694
+        price=Q(377*(n-extra),4)-692 if n<255 else Q(379*(n-extra),4)-694
         def cost(x):
             return k*m+Q(9*x,8)-Q(n-4-extra,8)-Q(x-lower,16)+9*(m*(m-1)-x)/(rate+8)
     if cost(lower) > price:
@@ -54,17 +56,23 @@ def check(n, k, count, minima):
             high = z
     d = m+low
     g = min(low-lower,all_bad)
-    M = (130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
-    assert 2*M < m-8 and m >= 194 and 45 <= k <= 64
+    tail=7 if n<255 else 8
+    M = (128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
+    assert 2*M < m-tail and m >= 191 and 44 <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
         count['translations'] += 1
-        if M < x < m-8:
+        if M < x < m-tail:
             result = max(one-d,two-g)
-            assert result > 0,(n,k,x,d,g)
+            if result<=0:
+                assert n<=254,(n,k,x,d,g)
+                delta,b=gap(n,k,x)
+                minima['orbit']=min(minima['orbit'],(delta,n,k,x,b))
+                count['orbit exclusions']+=1
+                continue
             minima['gap'] = min(minima['gap'], (result,n,k,x))
-    per = m-8-d//m-k-1
+    per = m-tail-d//m-k-1
     assert per > 0 and g//per <= 5
     assert d < (m-5)*(m-10)
     for s in range(6):
@@ -89,9 +97,9 @@ def check(n, k, count, minima):
 
 
 if __name__ == '__main__':
-    minima = {key:(10**30,) for key in ('price','gap','reinsertion','endpoint')}
+    minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(255,267):
+    for n in range(252,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

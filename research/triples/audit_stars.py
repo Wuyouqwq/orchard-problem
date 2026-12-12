@@ -236,6 +236,48 @@ def missing_ray(H,cover):
                 count['intervening D payments']+=1
 
 
+def free_ends(H,cover):
+    # One missing exterior letter. The remaining D is regular, with
+    # consecutive neighbors v,w,v'. At least one of the two flanks
+    # must be D. At that v there is a transverse singleton.
+    s=(H-3 if cover else H-5)/4
+    q=H/2 if cover else (H-2)/2
+    r=q-s
+    beta=Q(3,2) if cover else r+3
+    price=3+3*(H-2)/2+r
+    T=H+1+q
+    need(price-T+2*s>=beta)
+    for a,b,c in product((0,1),repeat=3):
+        # Zero means D. Positions 2 and 4 are the flanks at t.
+        star=(0,1,a,b,c,1)
+        if all(star[j] or star[j-1] for j in range(6)):continue
+        need(a==0 or c==0)
+        for flank in (a,c):
+            if flank:continue
+            for other in (0,1):
+                # The two edges incident with the flag endpoint v
+                # are v-b and v-t. t is D, therefore no adjacent flag.
+                ray=(0,0,0,0,other,1)
+                need(ray[0]==ray[3]==ray[2]==0 and ray[5])
+                n=sum(ray)
+                if not cover and n==1:
+                    # At most two transfers of 2s, two primary claims,
+                    # and three units for at most one double.
+                    need(8*s>=4*s+2*s+3)
+                elif n==2:
+                    need(all(not (ray[i] and not ray[i-1] and not ray[(i+1)%6])
+                             for i in range(6)))
+                count['free singleton ends']+=1
+    # An ordinary neighbor of a center with >=2 failures can require
+    # a transfer only at an edge with just one adjacent failed sector.
+    for row in product((0,1),repeat=4):
+        if sum(row)<2:continue
+        adjacent=sum(row[j]!=row[j-1] for j in range(4))
+        untouched=sum(not row[j] and not row[j-1] for j in range(4))
+        need(untouched<=1 and adjacent<=4 and (not untouched or adjacent<=2))
+        count['ordinary sectors']+=1
+
+
 if __name__=='__main__':
     defects()
     marks()
@@ -247,4 +289,6 @@ if __name__=='__main__':
     for h in [Q(11),Q(31,2)]:price(h,False,True,True)
     missing_ray(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:missing_ray(h,False)
+    free_ends(Q(9,2),True)
+    for h in [Q(11),Q(31,2)]:free_ends(h,False)
     print('symbolic local checks',dict(count))

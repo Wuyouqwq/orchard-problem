@@ -4,7 +4,8 @@ The [numerical conclusion](orchard_261.lean) covers every integer
 $n\ge261$, conditional on the indicated reduction and on the lower
 witness. The new cases are $261,\ldots,266$. For $267$ onwards use
 [the existing proof](threshold-267.md). The [next extension](threshold-258.md)
-uses the same ordinary-center lemma. All sizes in this note refer to
+uses the same ordinary-center lemma. For $255,256,257$ see the
+[further strengthening](threshold-255.md). All sizes in this note refer to
 the smooth originals of an integral cubic unless stated otherwise.
 
 ## An improved ordinary-center lemma for $258\le n\le263$

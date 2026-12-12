@@ -190,6 +190,52 @@ def price(H,cover,complement=False,pentagon=False):
         count['regular six-ray price tests']+=1
 
 
+def missing_ray(H,cover):
+    """Test the outer slots W,A,B,Z when the two slots at Y are G."""
+    q=H/2 if cover else (H-2)/2
+    s=(H-3 if cover else H-5)/4
+    r=q-s
+    G=3+3*(H-2)/2+r
+    U=3+(H-2)/2+r
+    T=H+1+q
+    R=3+2*(H-2)+cover+q+r
+    target=s+Q(1,2)+s if cover else r+Q(3,2)
+    # Slots alternate shared apex, middle, shared apex, ... . The
+    # all-G case was excluded using the projective determinant.
+    for inner in product((0,1),repeat=7):
+        slots=(1,)+inner+(1,)
+        if all(slots):continue
+        blocks=[slots[i:i+3] for i in range(0,8,2)]
+        losses=[i for i,b in enumerate(blocks) if sum(b)<3]
+        saving=sum(G-[3,U,T,G][sum(b)] for b in blocks)
+        count['outer slot masks']+=1
+        if saving>=target:continue
+        need(len(losses)==1 and blocks[losses[0]]==(1,0,1))
+        # Both letters are isolated. With no three-D reservation the
+        # only possible arrivals are the two from the outer ends.
+        need(G-(H+1+r)>=target)
+        if cover:continue
+        # At the intervening D, the middle neighbor is D, its two
+        # neighbors G. A reservation at either of the latter puts a G
+        # on the corresponding flank. There must be consecutive Ds.
+        for left,far,right in product((0,1),repeat=3):
+            if not (left or right):continue
+            ray=(0,1,right,far,left,1)
+            pairs=[i for i in range(6) if ray[i]==ray[(i+1)%6]==0]
+            if not pairs:continue
+            need(len(pairs)==1 and not far and left+right==1)
+            isolated=[i for i in range(6) if not ray[i] and ray[i-1] and ray[(i+1)%6]]
+            need(isolated==[0])
+            need(all(ray[i] or ray[i-1] or ray[(i+1)%6] for i in range(6)))
+            for near_A,far_A in product((0,1),repeat=2):
+                # The second end here abuts the length-two G block.
+                duo=r/2 if far_A else q
+                spare=R-3-3*q-duo-(r/2+Q(3,2))
+                spare-=(near_A+far_A)*target/2
+                need(spare>=0 and saving+spare>=target,H,ray,near_A,far_A)
+                count['intervening D payments']+=1
+
+
 if __name__=='__main__':
     defects()
     marks()
@@ -199,4 +245,6 @@ if __name__=='__main__':
     for h in [Q(11),Q(17),Q(37)]:price(h,False,True)
     for h in [Q(4),Q(9,2)]:price(h,True,True,True)
     for h in [Q(11),Q(31,2)]:price(h,False,True,True)
+    missing_ray(Q(9,2),True)
+    for h in [Q(11),Q(31,2)]:missing_ray(h,False)
     print('symbolic local checks',dict(count))

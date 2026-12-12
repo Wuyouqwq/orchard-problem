@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_258.lean) applies to integers and
+zero. The [entry module](orchard_255.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -87,14 +87,19 @@ do not, by themselves, build a matrix or a bill from real points.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 258–263 the two isolated letters with an
+   least four away. For 255–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
    quotient by $U^2-U+d^2(d+1)$ twice. The second proof uses the
    degree bound 140 and 141 distinct arguments. These tests establish
    the identities for the displayed coordinates. They do not decide
-   which projective incidences an arrangement has.
+   which projective incidences an arrangement has. For 255–257 the
+   [one missing ray](threshold-255.md) proof can charge a further
+   $3/2$ to a regular vertex with a single isolated D neighbor. Verify
+   that both ends of the failed sector propose when both are of type A,
+   so its two-letter block accepts one. This is the only place where
+   a payment uses that block's actual acceptance.
 
 4. **Cubic labels.** In a [class](labels.md) the step is unsigned
    until a sign is fixed for the whole class. It is read off the same
@@ -151,7 +156,7 @@ do not, by themselves, build a matrix or a bill from real points.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 258 through 1399.
+subintervals and require an exact concatenation to 255 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

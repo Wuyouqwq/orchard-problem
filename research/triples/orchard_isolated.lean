@@ -18,7 +18,7 @@ def capacity (a : Int) :=
 
 /-- A complete orbit used on its own is closed under completion.
     For a violation, its augmented margin at zero holes cannot be positive. -/
-theorem full_checked : (ints 240 245).all (fun n =>
+theorem full_checked : (ints 237 245).all (fun n =>
     (ints 129 150).all (fun s => decide (0 < margin s (n-s) 0))) = true := by decide +kernel
 
 structure ClassLimit (n a j u : Int) : Prop where
@@ -27,7 +27,7 @@ structure ClassLimit (n a j u : Int) : Prop where
   model : (∃ s : Int, s ≤ a ∧ margin s (n-s) 0 ≤ 0 ∧ 5*u ≤ max 90 (3*s-23)*j) ∨
     (u ≤ capacity a ∧ 5*u ≤ rate5 a*j)
 
-theorem class_limit {n a j u : Int} (hl : 240 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
+theorem class_limit {n a j u : Int} (hl : 237 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
     (h : ClassLimit n a j u) :
     2*u ≤ 147*j ∨ (111 ≤ j ∧ u ≤ capacity a ∧ 5*u ≤ rate5 a*j) := by
   obtain ⟨hj,hs,hm⟩ := h
@@ -50,7 +50,7 @@ inductive Classes (n a : Int) : Int → Int → Prop where
   | empty : Classes n a 0 0
   | add {t u j M} : ClassLimit n a t u → Classes n a j M → Classes n a (t+j) (u+M)
 
-theorem split_classes {n a j M : Int} (hl : 240 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
+theorem split_classes {n a j M : Int} (hl : 237 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
     (h : Classes n a j M) :
     0 ≤ j ∧ 3*M ≤ 2*j*j ∧ (2*M ≤ 147*j ∨ ∃ t u : Int,
       111 ≤ t ∧ t ≤ j ∧ u ≤ capacity a ∧ 5*u ≤ rate5 a*t ∧
@@ -86,10 +86,10 @@ def fits (n a : Int) : Bool :=
       let C := min (capacity a) (rate5 a*t/5)
       decide (C-40*t ≤ D ∧ 3*C+2*(J-t)*(J-t)-120*J ≤ 3*D+2))
 
-theorem fits_checked : (ints 240 245).all (fun n =>
-    (ints 143 150).all (fits n)) = true := by decide +kernel
+theorem fits_checked : (ints 237 245).all (fun n =>
+    (ints 143 (largest n)).all (fits n)) = true := by decide +kernel
 
-theorem side {n a j M w : Int} (hl : 240 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
+theorem side {n a j M w : Int} (hl : 237 ≤ n) (hu : n ≤ 245) (ha : a ≤ 150)
     (ht : fits n a = true) (h : Classes n a j M) (hw : w ≤ M)
     (hz : w+4*j ≤ Z n a) : w-40*j ≤ barrier n a := by
   obtain ⟨_,_,hi,hcheap⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
@@ -120,10 +120,14 @@ def Isolated (n a : Int) : Prop :=
     w+4*j+z+4*k+Y+O ≤ 2*Z n a ∧ Y ≤ v ∧
     7*e ≤ 7*Y+12*O ∧ 2*H18 n ≤ w+z-18*(j+k)+e
 
-theorem isolated_exclusion (n a : Int) (hl : 240 ≤ n) (hu : n ≤ 245)
+theorem isolated_exclusion (n a : Int) (hl : 237 ≤ n) (hu : n ≤ 245)
     (hb : 143 ≤ a) (ha : a ≤ 150) : ¬ Isolated n a := by
   rintro ⟨j,k,M,N,w,z,Y,O,v,e,h,h₁,h₂,hw,hz,hj,hk,hZ,hY,he,hH⟩
-  have ht := List.all_eq_true.mp (List.all_eq_true.mp fits_checked n (belongs hl hu)) a (belongs hb ha)
+  by_cases high : largest n < a
+  · have := reduce_size n a O v hl (by omega) (by omega) (fun _ => h)
+    omega
+  have ht := List.all_eq_true.mp (List.all_eq_true.mp fits_checked n (belongs hl hu)) a
+    (belongs hb (by omega))
   have hs := side hl hu ha ht h₁ hw hj
   have hs' := side hl hu ha ht h₂ hz hk
   have hp := half_paid n a O v hb h

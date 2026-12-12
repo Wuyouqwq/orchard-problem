@@ -40,8 +40,8 @@ main=(
   scalar range coverage components determinant all
   chain_data chain_rows chain_boxes 270
   losses uniform near near_proof mesh_data mesh_rows mesh_boxes mixed 267
-  weights incidence reserve reduction sparse ring augment density credit_data credit 264 261
-  scale_data scale_cost isolated scale_core scale_checks scale 258 255 252 249 246 243 240
+  weights incidence reserve reduction sparse ring augment density diagonal credit_data credit 264 261
+  scale_data scale_cost isolated scale_core scale_checks scale 258 255 252 249 246 243 240 237
 )
 for part in "${main[@]}"; do
   options=()

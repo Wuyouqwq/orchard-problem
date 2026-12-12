@@ -18,7 +18,7 @@ def First (n : Int) : Prop :=
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 249 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 246 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs
@@ -30,14 +30,10 @@ theorem first_exclusion (n : Int) (hl : 249 ≤ n) (hu : n ≤ 260) : ¬ First n
     exact direct_exclusion n A hl hu h.1 ha' hs
   · rename_i h
     obtain ⟨T,c,ht,hc,hq⟩ := OrchardIncidence.paid hs
-    obtain ⟨q,hb,active',lo,hi,hr,hlast,hp⟩ := place n A x ha' hx hy h
+    obtain ⟨q,hb,active',lo,hi,hr,hlast,hp⟩ := place n A x hl hu ha' hx hy h
     have hmax : max n (refN n) ≤ refN n+1 := by
       unfold refN
-      split
-      · omega
-      · split
-        · omega
-        · split <;> omega
+      omega
     exact inconsistent q (max n (refN n)) T c hb (by omega) (by omega) hc ht
       (fun r hmem => hq _ _ ⟨q,hb,active',lo,hi,hp,r,hmem,rfl,rfl⟩)
 

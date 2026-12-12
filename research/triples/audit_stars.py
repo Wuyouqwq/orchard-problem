@@ -336,6 +336,99 @@ def two_losses(H):
         count['full neighbors available']+=1
 
 
+def linked_ends(H,cover):
+    # Re-evaluate affected exterior blocks with the two possible
+    # rates for a free end. The surviving cases have either a shared
+    # missing apex, or one or two isolated middle letters.
+    q=(H if cover else H-2)/2
+    s=(H-3 if cover else H-5)/4
+    r=q-s
+    extra=0 if cover else Q(3,2)
+    gap=Q(7,8) if cover else r
+    beta=Q(19,8) if cover else r+6
+    R=3+2*(H-2)+cover+q+r
+    for inner in product((0,1),repeat=7):
+        if all(inner):continue
+        slots=(1,)+inner+(1,)
+        blocks=[slots[i:i+3] for i in range(0,8,2)]
+        bad=[i for i,b in enumerate(blocks) if sum(b)<3]
+        saved=sum([3*(H-2)/2+r,H-2,gap,0][sum(b)] for b in blocks)
+        count['linked end masks']+=1
+        if saved>=beta:continue
+        need(len(bad)<=2 and all(sum(blocks[j])==2 for j in bad))
+        if len(bad)==2 and bad[1]==bad[0]+1:
+            i,j=bad
+            if not slots[2*j]:
+                for arrivals in product((1,2),repeat=2):
+                    need(saved+2*q-sum(arrivals)*r/2>=beta)
+            else:
+                need(blocks[i]==blocks[j]==(1,0,1))
+                need(saved+2*(q-r/2-extra)>=beta)
+            continue
+        i=bad[0]
+        need(blocks[i]==(1,0,1))
+        need(i==0 or sum(blocks[i-1])==3)
+        need(i==3 or sum(blocks[i+1])==3)
+        for a,b,c in product((0,1),repeat=3):
+            star=(0,1,a,b,c,1)
+            if all(star[j] or star[j-1] for j in range(6)):continue
+            if not a and not c:
+                need(saved+q-r+4*s>=beta)
+                continue
+            need(not b and a+c==1)
+            for at_e,at_h in product((0,1),repeat=2):
+                # The G block next to h accepts when h is A. At e
+                # there is a second free end precisely when needed.
+                cost=3+3*(H-2)/2+cover+r/2+(r/2 if at_h else q)
+                cost+=beta-(2-at_e-at_h)*gap
+                need(cost<=R)
+                given=2*s if at_e else R-cost
+                need(saved+q-r-extra+2*s+given>=beta)
+                count['linked intervening payments']+=1
+    # At a split opposite Y an A on the pair forces an acceptance.
+    # With A on the isolated side and another debt we have one free
+    # end, either beside an interior vertex or at Y on the pair.
+    baseline=3+3*(H-2)/2+cover+r/2+extra
+    for isolated,paired in product((0,1),repeat=2):
+        cost=baseline+(r/2 if paired else q)
+        cost+=beta-(2-isolated-paired)*gap
+        if isolated and paired:cost-=gap
+        if isolated and not paired:cost-=2*s
+        need(cost<=R)
+        count['opposite Y payments']+=1
+
+
+def paired_faces():
+    # Count requests and sectors with the prices scaled by 16.
+    fee=13
+    single=34
+    R=210
+    B=91
+    T=124
+    U=98
+    G=138
+    Q0=68
+    need(B+U+single-R==fee and Q0+U+single<=R)
+    need(G+single+fee<=R and 48+2*(single+fee)<=R)
+    need(5*(2*B+T-R+fee)<=3*R)
+    # Two opposite ordinary apices, each with two adjacent failed
+    # exterior sides. At an end record a debt only in the presence of
+    # a special center. If both centers occur, two regular allowances
+    # are free. Otherwise a single can pay its mate.
+    for left,right in product((0,1),repeat=2):
+        for first,second in product((0,1),repeat=2):
+            for d0,d1,d2,d3 in product((0,1),repeat=4):
+                if d0+d1 and not left:continue
+                if d2+d3 and not right:continue
+                if d0+d2 and not first:continue
+                if d1+d3 and not second:continue
+                if left and right:
+                    need(fee*(d0+d1+d2+d3)<=2*G)
+                else:
+                    need(d0+d2<=1 and d1+d3<=1)
+                count['paired exterior requests']+=1
+
+
 if __name__=='__main__':
     defects()
     marks()
@@ -350,4 +443,7 @@ if __name__=='__main__':
     free_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:free_ends(h,False)
     for h in [Q(11),Q(31,2)]:two_losses(h)
+    linked_ends(Q(9,2),True)
+    for h in [Q(11),Q(31,2)]:linked_ends(h,False)
+    paired_faces()
     print('symbolic local checks',dict(count))

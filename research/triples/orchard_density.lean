@@ -6,7 +6,7 @@ import triples.orchard_augment
 namespace OrchardDensity
 open OrchardNear (numbers belongs bonus E)
 open OrchardAugment (W bound minimum cap omitted base margin eliminate Cover)
-open OrchardSparse (lower money)
+open OrchardSparse (lower)
 open OrchardLosses (Small covers_small)
 set_option maxHeartbeats 36000000
 set_option maxRecDepth 18000
@@ -115,11 +115,15 @@ theorem combine {m b M : Int} (h : Blocks (ceiling m) b M) (hsmall : b ≤ 280) 
   have lower : 22052 ≤ ceiling m := by unfold ceiling; omega
   omega
 
+def money (n k : Int) : Int :=
+  if n ≤ 248 then 5*(2*(741*(n-bonus n)-5484)-k*(n-k-k+1))-80*((n-k)*k)
+  else OrchardSparse.money n k
+
 def Account (n k x : Int) : Prop :=
   let m := n-k
   let U := k*(m-k+1)
   ∃ S g z J b v L M : Int, U+g ≤ S ∧ 0 ≤ g ∧ g+2*z ≤ E n ∧
-    4*J ≤ 377*(n-bonus n)-2768 ∧
+    4*J ≤ (if n ≤ 248 then 370*(n-bonus n)-2740 else 377*(n-bonus n)-2768) ∧
     40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+z) ∧
     x*(m-x) ≤ m+S ∧ (x-2*k-2)*(m-x) ≤ g ∧
     0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ Blocks (ceiling m) b M
@@ -139,13 +143,14 @@ theorem exclude (n k x : Int) (ht : priced n k x = true) : ¬ Account n k x := b
   unfold priced at ht
   dsimp only at ht
   have h₁ := of_decide_eq_true ht
-  unfold money lower at h₁
+  unfold lower at h₁
   unfold E at hz
   rw [Int.mul_assoc 40 (n-k)] at hpay
-  have h₂ : 720*b+72*v ≤ money n k-85*S := by unfold money; omega
+  have h₂ : 720*b+72*v ≤ money n k-85*S := by
+    unfold money OrchardSparse.money
+    split <;> split at hJ <;> omega
   have h₃ : lower (n-k) k x ≤ S := by unfold lower; omega
   unfold lower at h₃
-  unfold money at h₂
   have h₄ := combine h (by omega)
   omega
 
@@ -195,7 +200,7 @@ def scan (n k : Int) : Bool :=
   let d := cap n k
   let g := omitted n k
   let v := rad n k
-  decide (186 ≤ m ∧ 44 ≤ k ∧ k ≤ 64 ∧ d < (m-6)*(m-12) ∧
+  decide (186 ≤ m ∧ 43 ≤ k ∧ k ≤ 64 ∧ d < (m-6)*(m-12) ∧
       0 ≤ g ∧ g < 7*(m-8-d/m-k-1) ∧ 0 < v ∧ 0 < start n k ∧
       0 < start n k+v*(2*m-3*k-33-2*v) ∧ 0 < M k ∧ 2*M k < m-8) &&
     (numbers (M k+1) (m-9)).all
@@ -206,10 +211,10 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 249 251).all (fun n =>
+theorem checked : (numbers 246 251).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
-theorem classify (n k d g : Int) (hl : 249 ≤ n) (hu : n ≤ 251)
+theorem classify (n k d g : Int) (hl : 246 ≤ n) (hu : n ≤ 251)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3

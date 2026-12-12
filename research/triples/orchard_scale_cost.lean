@@ -14,9 +14,11 @@ set_option maxRecDepth 7000
 
 /-- The sum of the two prices is integral even when their mean is not. -/
 def J2 (n : Int) :=
-  if n ≤ 254 then (377*(n-delta n)-2768)/2
+  if n ≤ 248 then 185*(n-delta n)-1370
+  else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
-def largest (n : Int) : Int := if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
+def largest (n : Int) : Int :=
+  if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
 def xend (n : Int) : Int := if n ≤ 251 then 42 else 40
 def ratio (n : Int) : Int := if n ≤ 251 then 36 else 35
 theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
@@ -83,18 +85,18 @@ def directOK (n a : Int) : Bool :=
 theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
     z.hull.all (fun h => decide (h.2 ≤ 23*h.1))) = true := by decide +kernel
 
-theorem direct_checked : (ints 249 260).all (fun n =>
+theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 249 260).all (fun n =>
+theorem cost_checked : (ints 246 260).all (fun n =>
     (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 249 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 246 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small
   have hc := h (by omega)
-  have hmin : 153 ≤ largest n := by unfold largest; split <;> first | omega | split <;> omega
+  have hmin : 150 ≤ largest n := by unfold largest; repeat' first | omega | split
   have hs := paid _ _ _ _ (by omega) hc
   have hn := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp cost_checked n
     (belongs hl hu)) a (belongs (by omega) ha))
@@ -106,7 +108,7 @@ def Direct (n a : Int) : Prop :=
   ∃ B e e' Y O v : Int, Payment n a O v ∧ 0 ≤ Y ∧ Y ≤ v ∧
     B+Y+O ≤ 2*Z n a ∧ 2*H18 n ≤ e+e' ∧ 10000*e ≤ c a*B ∧ 21*e' ≤ 21*Y+ratio n*O
 
-theorem direct_exclusion (n a : Int) (hl : 249 ≤ n) (hu : n ≤ 260)
+theorem direct_exclusion (n a : Int) (hl : 246 ≤ n) (hu : n ≤ 260)
     (hb : 148 ≤ a) (ha : a ≤ largest n) : ¬ Direct n a := by
   rintro ⟨B,e,e',Y,O,v,h,hy,hv,hZ,hH,he,he'⟩
   have hsp := paid _ _ _ _ hb h

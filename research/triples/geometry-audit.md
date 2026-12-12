@@ -114,6 +114,11 @@ do not, by themselves, build a matrix or a bill from real points.
    order of the five vertices on each support and that the released
    allowances are used only at this pair. The [local tests](check_paired.py)
    check inequalities under these incidence assumptions.
+   An additional [quadrilateral lemma](ring.md) uses a projective
+   frame for the whole face and the cyclic order of the first two rings.
+   The [ordered-ring proof](orchard_ring.lean) starts at the corner
+   identities and strict inequalities. This lemma is independent of
+   the exclusion on sizes 240 and above.
    For [240–242](threshold-240.md#a-saving-at-every-four-letter-block)
    check which system skips the middle endpoint, and which token can
    release its spare when it is inactive. At the intervening split

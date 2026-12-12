@@ -74,7 +74,7 @@ def stitch():
 
 def quick():
     for name in ['check_determinant','check_corners6','check_paired','audit_stars','audit_geometry','audit_augment',
-                 'check_pentagon','audit_pentagon',
+                 'check_pentagon','audit_pentagon','check_ring',
                  'check_chain_caps','audit_chain_caps','audit_near_scan',
                  'check_components','audit_components','chain_data',
                  'check_mesh_range','check_chain_range','check_all']:

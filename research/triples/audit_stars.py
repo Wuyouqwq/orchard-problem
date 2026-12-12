@@ -336,7 +336,7 @@ def two_losses(H):
         count['full neighbors available']+=1
 
 
-def linked_ends(H,cover):
+def linked_ends(H,cover,boost=False):
     # Re-evaluate affected exterior blocks with the two possible
     # rates for a free end. The surviving cases have either a shared
     # missing apex, or one or two isolated middle letters.
@@ -345,7 +345,7 @@ def linked_ends(H,cover):
     r=q-s
     extra=0 if cover else Q(3,2)
     gap=Q(7,8) if cover else r
-    beta=Q(19,8) if cover else r+6
+    beta=Q(5,2) if boost else Q(19,8) if cover else r+6
     R=3+2*(H-2)+cover+q+r
     for inner in product((0,1),repeat=7):
         if all(inner):continue
@@ -398,12 +398,12 @@ def linked_ends(H,cover):
         count['opposite Y payments']+=1
 
 
-def paired_faces():
+def paired_faces(boost=0):
     # Count requests and sectors with the prices scaled by 16.
-    fee=13
-    single=34
+    fee=13+2*boost
+    single=34+boost
     R=210
-    B=91
+    B=91+boost
     T=124
     U=98
     G=138
@@ -443,7 +443,9 @@ if __name__=='__main__':
     free_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:free_ends(h,False)
     for h in [Q(11),Q(31,2)]:two_losses(h)
+    linked_ends(Q(9,2),True,True)
     linked_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:linked_ends(h,False)
+    paired_faces(1)
     paired_faces()
     print('symbolic local checks',dict(count))

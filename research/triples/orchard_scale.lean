@@ -24,19 +24,23 @@ theorem rows_checked : boxes.all (fun q => (net q).parts.all (rowOK (net q))) = 
 theorem joins_checked : boxes.all (fun q => joined (net q) (net q).parts 0) = true :=
   List.all_eq_true.mpr (fun q hq => (box_checked q hq).2)
 
-theorem place (n A x : Int) (hl : 246 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
-    (hs : ¬ (148 ≤ A ∧ x ≤ xend n)) :
-    ∃ q ∈ boxes, active q (key A) (refN n) (refN n+1) = true ∧
+theorem place (n A x : Int) (hl : 243 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
+    (hs : ¬ (pivot n ≤ A ∧ x ≤ xend n)) :
+    ∃ q ∈ boxes, active q (key n A) (refN n) (refN n+1) = true ∧
         q.loX ≤ x ∧ x ≤ q.hiX ∧ q.ref = refN n ∧ q.last = refN n+1 ∧ payable q = true := by
-  have scan : coverX (key A) (refN n) (refN n+1) boxes (startAt (xend n) (key A)) = true := by
-    obtain ⟨hN,hA,hX⟩ := of_decide_eq_true (List.all_eq_true.mp mapped n (belongs hl hu))
-    rw [← hX]
+  have scan : coverX (key n A) (refN n) (refN n+1) boxes (startAt n (key n A)) = true := by
+    obtain ⟨hN,hA,hL,hP,hX⟩ := of_decide_eq_true (List.all_eq_true.mp mapped n (belongs hl hu))
+    have hs : startAt n (key n A) = startAt (refN n) (key n A) := by
+      unfold startAt
+      rw [hP,hX]
+    rw [hs]
     apply List.all_eq_true.mp (Bool.and_eq_true_iff.mp (List.all_eq_true.mp frames_checked _ hN)).2
     unfold key
     split
     · exact List.mem_cons_self
     · exact List.mem_cons.mpr (Or.inr (belongs (by omega) (by omega)))
-  have he : startAt (xend n) (key A) ≤ x := by
+  have he : startAt n (key n A) ≤ x := by
+    have hp : 143 ≤ pivot n := by unfold pivot; split <;> omega
     unfold startAt key
     split <;> split <;> omega
   obtain ⟨q,hq,h₁,h₂,h₃⟩ := coverX_sound _ _ _ _ hy boxes _ he scan

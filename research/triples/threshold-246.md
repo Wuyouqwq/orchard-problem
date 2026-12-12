@@ -4,7 +4,8 @@ The [entry theorem](orchard_246.lean) adds $246,247,248$ to the
 [249 proof](threshold-249.md). It rules out the numerical alternatives
 on the stated range, with the [real reduction](geometry-audit.md)
 and the lower witness still required. We make changes in both local
-accounts. The opposite systems of cuts are kept fixed.
+accounts. The opposite systems of cuts are kept fixed. The
+[243 extension](threshold-243.md) uses the same pairing at tighter prices.
 
 ## Prices
 

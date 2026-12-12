@@ -1,4 +1,4 @@
-"""Endpoint inequalities for the paired exterior requests at 246..248.
+"""Endpoint inequalities for the paired exterior requests at 243..248.
 
 Masks describe only the six rays at one regular vertex. A symbol for a
 possible request permits a cheaper request or no request instead.
@@ -48,7 +48,7 @@ def regular_masks(R,G,T,U,B,c,big,beta,fee,cover):
     return dict(counts)
 
 
-def account(H,cover):
+def account(H,cover,boost=False):
     q=H/2 if cover else (H-2)/2
     s=(H-3 if cover else H-5)/4
     r=q-s
@@ -57,16 +57,16 @@ def account(H,cover):
     T=H+1+q
     U=3+(H-2)/2+r
     gap=G-T
-    beta=Q(19,8) if cover else r+6
+    beta=Q(5,2) if boost else Q(19,8) if cover else r+6
     P=R-G
     B=P+beta/2
     D=(3*P+beta)/4
     F=1+4*G-3*R-beta
     Q0=1-R+G+T/2-beta-F
     d=2*Q0+T-R
-    c=Q(17,8) if cover else D-Q(9,2)
+    c=Q(35,16) if boost else Q(17,8) if cover else D-Q(9,2)
     big=2*D-c
-    fee=Q(13,16) if cover else 0
+    fee=Q(15,16) if boost else Q(13,16) if cover else 0
     eta=beta/2-gap
     extra=0 if cover else Q(3,2)
     split=3+3*(H-2)/2+cover+q+r/2+extra
@@ -115,7 +115,7 @@ def account(H,cover):
     def deduction(i):
         return alpha*comb(i,2)-i*(i-1)-2*i*(A+max(G,B1))+8*R*(i-3)
     if cover:
-        require(alpha==Q(185,2) and 4*alpha+24*R==685)
+        require(alpha==(Q(369,4) if boost else Q(185,2)) and 4*alpha+24*R==685-boost)
         require(deduction(4)>=360 and deduction(5)>=750)
         require(alpha-2>=75 and 8*R>=2*(A+max(G,B1)))
         print('cover, four- and five-point deductions',deduction(4),deduction(5),counts)
@@ -128,5 +128,6 @@ def account(H,cover):
 
 
 if __name__=='__main__':
+    account(Q(9,2),True,True)
     account(Q(9,2),True)
     for h in (Q(11),Q(31,2)):account(h,False)

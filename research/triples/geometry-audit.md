@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_246.lean) applies to integers and
+zero. The [entry module](orchard_243.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -87,7 +87,7 @@ do not, by themselves, build a matrix or a bill from real points.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 246–263 the two isolated letters with an
+   least four away. For 243–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -151,6 +151,13 @@ do not, by themselves, build a matrix or a bill from real points.
    Take positive parts in each system, then average. Preserve the
    extra half-unit when a budget is odd. In the repeat-charge tables
    use separate hulls on $j\le a$ and $j>a$.
+   At [243–245](threshold-243.md#split-off-one-class) the chains with
+   just one complete orbit need a closed coset. Check the completion
+   relation from one actual triple before using the zero-hole margin.
+   The [class proof](orchard_isolated.lean) uses this margin, the
+   per-class rate and the bound for an incomplete or repeated orbit
+   as explicit hypotheses. It retains distinct path counts in the two
+   systems through the comparison of the shared pure budget.
 
 ## Corrections found in the review
 
@@ -178,7 +185,7 @@ do not, by themselves, build a matrix or a bill from real points.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 246 through 1399.
+subintervals and require an exact concatenation to 243 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

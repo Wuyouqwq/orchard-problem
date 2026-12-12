@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 246..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 243..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -72,17 +72,42 @@ def direct(n,a,mins,credit):
 COSTS=(7404,7422,7439,7453,7474,7491,7507,7524)
 
 
+def isolated(n,a,slack,mins):
+    # Bound M-40j in each system, testing only the endpoints for all
+    # classes except a possible class above 73.5 per chain.
+    Z=n*n-3*a*(n-a)-4-2*(n%3==0)
+    H=n*n-198*n+1472+394*(n%3==0)
+    for size in range(129,a+1):
+        l=n-size
+        require(size*l-l*l-9*size-3*l+13>0)
+    require(3*128-23<=5*Q(147,2) and 2*110<=3*Q(147,2))
+    C=max((3*(a-8)**2+12)//4,3*(a//2)*(a//2-7))
+    r=Q(3*a-(33 if a>=148 else 23),5)
+    limit=2*H-Z-Q(17,7)*slack
+    J=(Z-limit)//44
+    high=max(Z-44*(J+1),67*J//2)
+    for t in range(111,J+1):
+        cap=min(C,r*t//1)
+        high=max(high,cap-40*t,cap+2*(J-t)**2//3-40*J)
+    record(mins,'isolated',Q(limit-high,2),n,a,J,high)
+
+
 def scaled_direct(n,a,mins):
     q=n-2*(n%3==0)
     k=n-a
-    w=9*a+21
+    w=9*a+(21 if a>=148 else 51)
     net=4*((379*q-2776)//2)+q-4 if n<=257 else 9*(85*q-620)
     if n<=254:net=4*((377*q-2768)//2)+q-4
     if n<=248:net=4*(185*q-1370)+q-4
+    if n<=245:net=4*((369*q-2736)//2)+q-4
     slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
     require(1200<=w<=1500)
     if a>=(151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
+        return
+    if n<=245:
+        require(Q(4*w-1800,5*(w-120))>=Q(1,2))
+        isolated(n,a,slack,mins)
         return
     c=Q(COSTS[a-148],10000)
     require(all(w0-18*j<=c*(w0+4*j) for j,w0 in profiles()[a]))
@@ -99,9 +124,10 @@ def main(credit=False,scale=False):
     start,stop,pivot,xstop=(88,155,148,40) if scale else (90,160,154,42)
     counts,mins=Counter(),{}
     rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
-    for ref,last in (((247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+    for ref,last in (((244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
         if scale:
-            stop=150 if ref==247 else 154 if ref==250 else 153 if ref==253 else 155
+            start,pivot=(86,143) if ref==244 else (88,148)
+            stop=150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
             xstop=42 if ref<=250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]

@@ -11,7 +11,7 @@ open OrchardLosses (Small covers_small)
 set_option maxHeartbeats 36000000
 set_option maxRecDepth 18000
 
-def ceiling (m : Int) : Int := max 22052 ((2*(m-7)*(m-7)+2)/3)
+def ceiling (n m : Int) : Int := max (if n ≤ 245 then 21014 else 22052) ((2*(m-7)*(m-7)+2)/3)
 
 /-- In the model with two complete orbits t counts paths on the repeated
     orbit, with multiple users counted twice. -/
@@ -47,10 +47,10 @@ theorem populations (m p q s D : Int) (hn : m = p+q+s) (hs : 0 ≤ s)
 
 structure Block (C j u : Int) : Prop where
   size : u = 0 ∧ 0 ≤ j ∨ 3 ≤ j
-  model : (2*u ≤ j*j+3 ∧ u ≤ C) ∨ (3*u ≤ 2*j*j ∧ u ≤ 90*j)
+  model : (2*u ≤ j*j+3 ∧ u ≤ C) ∨ (3*u ≤ 2*j*j ∧ u ≤ 89*j)
 
 theorem one {C j u : Int} (h : Block C j u) :
-    0 ≤ j ∧ 3*u ≤ 2*j*j ∧ (u ≤ 90*j ∨ (180 ≤ j ∧ 2*u ≤ j*j+3 ∧ u ≤ C)) := by
+    0 ≤ j ∧ 3*u ≤ 2*j*j ∧ (u ≤ 89*j ∨ (178 ≤ j ∧ 2*u ≤ j*j+3 ∧ u ≤ C)) := by
   obtain ⟨hs,hb⟩ := h
   have hj : 0 ≤ j := by omega
   have hh := Int.mul_nonneg (show 0 ≤ 2*j by omega) hj
@@ -60,9 +60,9 @@ theorem one {C j u : Int} (h : Block C j u) :
     have ha := Int.mul_nonneg (show 0 ≤ j-3 by omega) (show 0 ≤ j+3 by omega)
     have he : (j-3)*(j+3) = j*j-9 := by grind
     have ht : 2*j*j = 2*(j*j) := by grind
-    by_cases hl : j ≤ 179
-    · have hu := Int.mul_nonneg (show 0 ≤ j-1 by omega) (show 0 ≤ 179-j by omega)
-      have eq : (j-1)*(179-j) = 180*j-179-j*j := by grind
+    by_cases hl : j ≤ 177
+    · have hu := Int.mul_nonneg (show 0 ≤ j-1 by omega) (show 0 ≤ 177-j by omega)
+      have eq : (j-1)*(177-j) = 178*j-177-j*j := by grind
       omega
     omega
   · omega
@@ -79,7 +79,7 @@ inductive Blocks (C : Int) : Int → Int → Prop where
 
 theorem isolate {C b M : Int} (h : Blocks C b M) :
     0 ≤ b ∧ 3*M ≤ 2*b*b ∧
-     (M ≤ 90*b ∨ ∃ j u : Int, 180 ≤ j ∧ j ≤ b ∧ 2*u ≤ j*j+3 ∧ u ≤ C ∧
+     (M ≤ 89*b ∨ ∃ j u : Int, 178 ≤ j ∧ j ≤ b ∧ 2*u ≤ j*j+3 ∧ u ≤ C ∧
         3*(M-u) ≤ 2*(b-j)*(b-j)) := by
   induction h with
   | empty => exact ⟨by decide,by decide,Or.inl (by decide)⟩
@@ -97,46 +97,68 @@ theorem isolate {C b M : Int} (h : Blocks C b M) :
       rw [show j+b-j = b by omega, show u+M-u = M by omega]
       exact hm
 
-theorem combine {m b M : Int} (h : Blocks (ceiling m) b M) (hsmall : b ≤ 280) :
-    M ≤ 90*b ∨ M ≤ ceiling m+47*(b-210) := by
+theorem combine {C b M : Int} (h : Blocks C b M) (lower : 22052 ≤ C) (hsmall : b ≤ 280) :
+    M ≤ 90*b ∨ M ≤ C+47*(b-210) := by
   obtain ⟨_,_,ok|⟨j,u,hl,hj,hs,hc,hv⟩⟩ := isolate h
-  · exact Or.inl ok
+  · exact Or.inl (by omega)
   right
   by_cases big : 210 ≤ j
   · have ht := Int.mul_nonneg (show 0 ≤ 2*(b-j) by omega) (show 0 ≤ 70-(b-j) by omega)
     rw [Int.mul_sub,Int.mul_right_comm 2 (b-j) 70] at ht
     omega
-  have ht := Int.mul_nonneg (show 0 ≤ 2*(210-j) by omega) (show 0 ≤ 100-(b-j) by omega)
+  have ht := Int.mul_nonneg (show 0 ≤ 2*(210-j) by omega) (show 0 ≤ 102-(b-j) by omega)
   have hb := Int.mul_nonneg (show 0 ≤ 2*(b-j) by omega) (show 0 ≤ 280-b by omega)
-  have eq : 2*(210-j)*(100-(b-j))+2*(b-j)*(280-b) =
-      200*(210-j)+140*(b-j)-2*(b-j)*(b-j) := by grind
-  have hh := Int.mul_nonneg (show 0 ≤ j-180 by omega) (show 0 ≤ 210-j by omega)
-  have he : (j-180)*(210-j) = 210*210-390*(210-j)-j*j := by grind
-  have lower : 22052 ≤ ceiling m := by unfold ceiling; omega
+  have eq : 2*(210-j)*(102-(b-j))+2*(b-j)*(280-b) =
+      204*(210-j)+140*(b-j)-2*(b-j)*(b-j) := by grind
+  have hh := Int.mul_nonneg (show 0 ≤ j-178 by omega) (show 0 ≤ 210-j by omega)
+  have he : (j-178)*(210-j) = 210*210-388*(210-j)-j*j := by grind
   omega
 
+theorem combine243 {C b M : Int} (h : Blocks C b M) (lower : 21014 ≤ C) (hsmall : b ≤ 271) :
+    M ≤ 89*b ∨ M ≤ C+44*(b-205) := by
+  obtain ⟨_,_,ok|⟨j,u,hl,hj,hs,hc,hv⟩⟩ := isolate h
+  · exact Or.inl (by omega)
+  right
+  by_cases big : 205 ≤ j
+  · have ht := Int.mul_nonneg (show 0 ≤ 2*(b-j) by omega) (show 0 ≤ 66-(b-j) by omega)
+    rw [Int.mul_sub,Int.mul_right_comm 2 (b-j) 66] at ht
+    omega
+  have ht := Int.mul_nonneg (show 0 ≤ 2*(205-j) by omega) (show 0 ≤ 102-(b-j) by omega)
+  have hb := Int.mul_nonneg (show 0 ≤ 2*(b-j) by omega) (show 0 ≤ 271-b by omega)
+  have eq : 2*(205-j)*(102-(b-j))+2*(b-j)*(271-b) =
+      204*(205-j)+132*(b-j)-2*(b-j)*(b-j) := by grind
+  have hh := Int.mul_nonneg (show 0 ≤ j-178 by omega) (show 0 ≤ 205-j by omega)
+  have he : (j-178)*(205-j) = 205*205-383*(205-j)-j*j := by grind
+  omega
+
+
 def money (n k : Int) : Int :=
-  if n ≤ 248 then 5*(2*(741*(n-bonus n)-5484)-k*(n-k-k+1))-80*((n-k)*k)
+  if n ≤ 245 then 5*(2*(739*(n-bonus n)-5476)-k*(n-k-k+1))-80*((n-k)*k)
+  else if n ≤ 248 then 5*(2*(741*(n-bonus n)-5484)-k*(n-k-k+1))-80*((n-k)*k)
   else OrchardSparse.money n k
 
 def Account (n k x : Int) : Prop :=
   let m := n-k
   let U := k*(m-k+1)
   ∃ S g z J b v L M : Int, U+g ≤ S ∧ 0 ≤ g ∧ g+2*z ≤ E n ∧
-    4*J ≤ (if n ≤ 248 then 370*(n-bonus n)-2740 else 377*(n-bonus n)-2768) ∧
+    4*J ≤ (if n ≤ 245 then 369*(n-bonus n)-2736
+           else if n ≤ 248 then 370*(n-bonus n)-2740 else 377*(n-bonus n)-2768) ∧
     40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+z) ∧
     x*(m-x) ≤ m+S ∧ (x-2*k-2)*(m-x) ≤ g ∧
-    0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ Blocks (ceiling m) b M
+    0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ Blocks (ceiling n m) b M
+
+def M (n k : Int) := (if n ≤ 245 then 130 else 133)-k
 
 def priced (n k x : Int) : Bool :=
   let m := n-k
   let T := lower m k x
   let P := money n k-85*T
   let L := m*(m-1)-T
-  decide (186 ≤ m ∧ m ≤ 195 ∧ 55 ≤ k ∧ k ≤ 64 ∧ 56 ≤ m-x ∧ m-x ≤ 78 ∧
+  decide (182 ≤ m ∧ m ≤ 195 ∧ 54 ≤ k ∧ k ≤ 64 ∧ 55 ≤ m-x ∧ m-x ≤ 78 ∧
     m-(m-x+1)/2 ≤ 159 ∧ 4*cap n k+1452 < m*m ∧
-    cap n k < (134-k)*(m-134+k) ∧
-    P < 281*720 ∧ 98*P < 720*L ∧ 55*P+720*(ceiling m-47*210) < 720*L)
+    cap n k < (M n k+1)*(m-M n k-1) ∧
+    ((22052 ≤ ceiling n m ∧ P < 281*720 ∧ 98*P < 720*L ∧ 55*P+720*(ceiling n m-47*210) < 720*L) ∨
+     (21014 ≤ ceiling n m ∧ P < 272*720 ∧ 97*P < 720*L ∧ 52*P+720*(ceiling n m-44*205) < 720*L)))
 
 theorem exclude (n k x : Int) (ht : priced n k x = true) : ¬ Account n k x := by
   rintro ⟨S,g,z,J,b,v,L,M,hS,hg,hz,hJ,hpay,hx,hx',hv,hL,hM,h⟩
@@ -148,11 +170,14 @@ theorem exclude (n k x : Int) (ht : priced n k x = true) : ¬ Account n k x := b
   rw [Int.mul_assoc 40 (n-k)] at hpay
   have h₂ : 720*b+72*v ≤ money n k-85*S := by
     unfold money OrchardSparse.money
-    split <;> split at hJ <;> omega
+    repeat' first | omega | split | split at hJ
   have h₃ : lower (n-k) k x ≤ S := by unfold lower; omega
   unfold lower at h₃
-  have h₄ := combine h (by omega)
-  omega
+  rcases h₁ with ⟨_,_,_,_,_,_,_,_,_,old|newRange⟩
+  · have h₄ := combine h old.1 (by omega)
+    omega
+  · have h₄ := combine243 h newRange.1 (by omega)
+    omega
 
 /-- The two Cauchy estimates, for completions in the retained set
     and in the holes, are given after clearing denominators. -/
@@ -190,9 +215,8 @@ theorem energy (u r M D : Int) (hu : 0 < u) (hr : 0 ≤ r) (hm : 0 < M)
     omega
   omega
 
-def M (k : Int) := 133-k
 def rad (n k : Int) :=
-  (6*cap n k+4*(n-k)*M k)/(9*(n-k-6-M k))
+  (6*cap n k+4*(n-k)*M n k)/(9*(n-k-6-M n k))
 def start (n k : Int) := base (n-k) k+6*min 0 (n-4*k-6)
 
 def scan (n k : Int) : Bool :=
@@ -200,10 +224,10 @@ def scan (n k : Int) : Bool :=
   let d := cap n k
   let g := omitted n k
   let v := rad n k
-  decide (186 ≤ m ∧ 43 ≤ k ∧ k ≤ 64 ∧ d < (m-6)*(m-12) ∧
+  decide (182 ≤ m ∧ 40 ≤ k ∧ k ≤ 64 ∧ d < (m-6)*(m-12) ∧
       0 ≤ g ∧ g < 7*(m-8-d/m-k-1) ∧ 0 < v ∧ 0 < start n k ∧
-      0 < start n k+v*(2*m-3*k-33-2*v) ∧ 0 < M k ∧ 2*M k < m-8) &&
-    (numbers (M k+1) (m-9)).all
+      0 < start n k+v*(2*m-3*k-33-2*v) ∧ 0 < M n k ∧ 2*M n k < m-8) &&
+    (numbers (M n k+1) (m-9)).all
       (fun x => decide (d < x*(m-x) ∨ g < (x-2*k-2)*(m-x)) || priced n k x)
 
 def test (n k : Int) : Bool :=
@@ -211,10 +235,10 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 246 251).all (fun n =>
+theorem checked : (numbers 243 251).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
-theorem classify (n k d g : Int) (hl : 246 ≤ n) (hu : n ≤ 251)
+theorem classify (n k d g : Int) (hl : 243 ≤ n) (hu : n ≤ 251)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -239,10 +263,10 @@ theorem classify (n k d g : Int) (hl : 246 ≤ n) (hu : n ≤ 251)
 theorem gap (n k x : Int) (ht : scan n k = true)
     (hd : x*(n-k-x) ≤ cap n k)
     (he : (x-2*k-2)*(n-k-x) ≤ omitted n k)
-    (hs : 186 ≤ n-k → n-k ≤ 195 → 55 ≤ k → k ≤ 64 →
-      56 ≤ n-k-x → n-k-x ≤ 78 → n-k-(n-k-x+1)/2 ≤ 159 →
-      4*cap n k+1452 < (n-k)*(n-k) → cap n k < (134-k)*(n-k-134+k) → Account n k x) :
-    x ≤ M k ∨ n-k-8 ≤ x := by
+    (hs : 182 ≤ n-k → n-k ≤ 195 → 54 ≤ k → k ≤ 64 →
+      55 ≤ n-k-x → n-k-x ≤ 78 → n-k-(n-k-x+1)/2 ≤ 159 →
+      4*cap n k+1452 < (n-k)*(n-k) → cap n k < (M n k+1)*(n-k-M n k-1) → Account n k x) :
+    x ≤ M n k ∨ n-k-8 ≤ x := by
   apply Classical.byContradiction
   intro hh
   have h := List.all_eq_true.mp (Bool.and_eq_true_iff.mp ht).2 x
@@ -258,18 +282,18 @@ theorem gap (n k x : Int) (ht : scan n k = true)
 
 theorem reinsertion (n k s r : Int) (ht : scan n k = true)
     (hs : 0 ≤ s) (hs' : s ≤ 6) (hr : 0 ≤ r)
-    (h : Energy (n-k-s) r (M k) (cap n k)) : 0 < margin (n-k-s) (k+s) r := by
+    (h : Energy (n-k-s) r (M n k) (cap n k)) : 0 < margin (n-k-s) (k+s) r := by
   let m := n-k
   let v := rad n k
   obtain ⟨hm,hk,hk',_,_,_,hv,hb,hv',h₀,hsmall⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
   have hm' : m = n-k := rfl
   have h₁ : r ≤ v := by
-    apply (Int.le_ediv_iff_mul_le (show 0 < 9*(n-k-6-M k) by omega)).2
+    apply (Int.le_ediv_iff_mul_le (show 0 < 9*(n-k-6-M n k) by omega)).2
     have ha := energy _ _ _ _ (by omega) hr h₀ h
     have hc := Int.mul_nonneg (show 0 ≤ 6-s by omega) hr
-    have hd := Int.mul_nonneg hs (show 0 ≤ M k by omega)
-    have he : r*(9*(n-k-6-M k)) = 9*r*(n-k-s-M k)-9*((6-s)*r) := by grind
-    have hf : 4*(n-k-s)*M k = 4*(n-k)*M k-4*(s*M k) := by grind
+    have hd := Int.mul_nonneg hs (show 0 ≤ M n k by omega)
+    have he : r*(9*(n-k-6-M n k)) = 9*r*(n-k-s-M n k)-9*((6-s)*r) := by grind
+    have hf : 4*(n-k-s)*M n k = 4*(n-k)*M n k-4*(s*M n k) := by grind
     omega
   have h₂ : 6*min 0 (n-4*k-6) ≤ s*(n-4*k+6-2*s) := by
     have ha := Int.mul_nonneg hs (show 0 ≤ n-4*k+6-2*s-min 0 (n-4*k-6) by omega)
@@ -298,6 +322,7 @@ end OrchardDensity
 #print axioms OrchardDensity.two_cycles
 #print axioms OrchardDensity.populations
 #print axioms OrchardDensity.combine
+#print axioms OrchardDensity.combine243
 #print axioms OrchardDensity.exclude
 #print axioms OrchardDensity.energy
 #print axioms OrchardDensity.checked

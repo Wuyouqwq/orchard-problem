@@ -1,18 +1,18 @@
-# The real orchard problem from 246
+# The real orchard problem from 243
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_246.lean) holds for every
-integer $n\ge246$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_243.lean) holds for every
+integer $n\ge243$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
-245 nor the proposed optimal threshold is settled by this argument.
+242 nor the proposed optimal threshold is settled by this argument.
 
 ## Reading the proof
 
@@ -24,10 +24,11 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
-| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [first 3 rows](every-scale-n.csv) |
-| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 4–6](every-scale-n.csv) |
-| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 7–9](every-scale-n.csv) |
-| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 10–12](every-scale-n.csv) |
+| 243–245 | [A separate bound on large classes](threshold-243.md) | [243](orchard_243.lean) | [first 3 rows](every-scale-n.csv) |
+| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [rows 4–6](every-scale-n.csv) |
+| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 7–9](every-scale-n.csv) |
+| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 10–12](every-scale-n.csv) |
+| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 13–15](every-scale-n.csv) |
 | 258–260 | [Scaled nine-unit cover](threshold-258.md) | [258](orchard_258.lean) | [last 3 rows](every-scale-n.csv) |
 | 261–263 | [Ordinary centers and a projective obstruction](threshold-261.md) | [261](orchard_261.lean) | [first 3 rows](every-credit-n.csv) |
 | 264–266 | [Complementary cuts](credit.md) and [restored cosets](augmented.md) | [264](orchard_264.lean) | [last 3 rows](every-credit-n.csv) |
@@ -37,10 +38,10 @@ are retained to allow separate checks.
 | 1400 onward | [The infinite tail](threshold-282.md#the-infinite-tail) | [universal integer proof](orchard_all.lean) | No truncation |
 
 The [matrix reduction](orchard_reduction.lean) is used from 267
-onwards, with the same finite-family argument also used in the six
+onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_246`. The theorems
-`conditional_upper_246` and `conditional_maximum_246`
+`OrchardScale.exclude_from_243`. The theorems
+`conditional_upper_243` and `conditional_maximum_243`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. In particular, proofs of auxiliary inequalities can be checked
@@ -79,8 +80,8 @@ evaluation in the reported axiom lists. No precompiled module is
 needed. Windows users with Lean in WSL can run the same sequence with
 `pwsh -NoProfile -File triples/verify.ps1 -History`.
 
-On the five CSV reports the expected total is 1,154 consecutive
-integers, 480,350 size cases and 143,084 positive quadratic checks.
+On the five CSV reports the expected total is 1,157 consecutive
+integers, 509,408 size cases and 146,627 positive quadratic checks.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence

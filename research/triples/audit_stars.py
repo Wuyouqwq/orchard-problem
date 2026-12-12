@@ -336,7 +336,55 @@ def two_losses(H):
         count['full neighbors available']+=1
 
 
-def linked_ends(H,cover,boost=False):
+def middle_flags():
+    # At a middle incidence of a double assign two outer tokens.
+    # All prices below are in the sum of the two cut systems.
+    for H,cover in [(Q(9,2),True),(Q(11),False),(Q(31,2),False)]:
+        per=H if cover else H-2
+        s=(per-3)/4
+        r=per/2-s
+        target=Q(3,8) if cover else Q(3,2)
+        # Single middle flag. Its own incidence is never a primary.
+        for primaries in (0,1):
+            need((2-primaries)*s>=target and per/2>=target)
+        credit=Q(1,2) if cover else Q(3)
+        for claims in (1,2):
+            need(2*r>=credit*claims)
+        # A run of at most three G letters is skipped in the
+        # six-column account. For the five-column cover a single
+        # cut may have a credit on each side. Two coincident cuts
+        # have enough spare for four claims.
+        if not cover:need(per>=9)
+        need(2*(per-(2 if cover else 1)*credit)>=per)
+        for distance in (1,2,3):
+            paid=distance+1 if cover else 3*(distance-1)
+            need(paid+credit<=per)
+            for earlier in range(1,distance):
+                paid=earlier+1 if cover else 3*(earlier-1)
+                need(paid+2*credit<=per)
+        if cover:
+            need(2*credit>=2*target)
+            continue
+        # For each nonsingle endpoint use a single owner if there
+        # are several incident doubles. At an assigned middle its
+        # outer token is active, inactive with two credits (short
+        # run), or inactive with one (spare after its first credit).
+        for middles in (1,2):
+            for debts in range(middles+1):
+                for state in product(('cut','short','spare'),repeat=debts):
+                    bill=6*debts
+                    remaining=2*credit*middles
+                    for mode in state:
+                        if mode=='spare':
+                            need(2*r-credit>=3)
+                            remaining+=3
+                        else:
+                            bill-=3
+                    need(remaining>=bill+2*target*middles)
+                    count['middle double payments']+=1
+
+
+def linked_ends(H,cover,boost=False,middle=False):
     # Re-evaluate affected exterior blocks with the two possible
     # rates for a free end. The surviving cases have either a shared
     # missing apex, or one or two isolated middle letters.
@@ -347,6 +395,7 @@ def linked_ends(H,cover,boost=False):
     gap=Q(7,8) if cover else r
     beta=Q(5,2) if boost else Q(19,8) if cover else r+6
     R=3+2*(H-2)+cover+q+r
+    if middle:R-=Q(3,8) if cover else Q(3,2)
     for inner in product((0,1),repeat=7):
         if all(inner):continue
         slots=(1,)+inner+(1,)
@@ -381,6 +430,16 @@ def linked_ends(H,cover,boost=False):
                 # there is a second free end precisely when needed.
                 cost=3+3*(H-2)/2+cover+r/2+(r/2 if at_h else q)
                 cost+=beta-(2-at_e-at_h)*gap
+                if middle:
+                    # If there is another special center, an isolated
+                    # arrival is possible only from its A end. With A
+                    # on the isolated side use the opposite split rule.
+                    if not at_e:cost-=r/2
+                    else:cost-=gap if at_h else min(gap,2*s)
+                    # Without a second debt use the full split price
+                    # with no reservation at the isolated letter.
+                    free=R-(3+3*(H-2)/2+cover+r/2+q)
+                    need(saved+q-r-extra+2*s+free>=beta)
                 need(cost<=R)
                 given=2*s if at_e else R-cost
                 need(saved+q-r-extra+2*s+given>=beta)
@@ -393,21 +452,21 @@ def linked_ends(H,cover,boost=False):
         cost=baseline+(r/2 if paired else q)
         cost+=beta-(2-isolated-paired)*gap
         if isolated and paired:cost-=gap
-        if isolated and not paired:cost-=2*s
+        if isolated and not paired:cost-=min(gap,2*s) if middle else 2*s
         need(cost<=R)
         count['opposite Y payments']+=1
 
 
-def paired_faces(boost=0):
+def paired_faces(boost=0,middle=False):
     # Count requests and sectors with the prices scaled by 16.
     fee=13+2*boost
     single=34+boost
-    R=210
-    B=91+boost
+    R=204 if middle else 210
+    B=91+boost-6*middle
     T=124
     U=98
     G=138
-    Q0=68
+    Q0=56 if middle else 68
     need(B+U+single-R==fee and Q0+U+single<=R)
     need(G+single+fee<=R and 48+2*(single+fee)<=R)
     need(5*(2*B+T-R+fee)<=3*R)
@@ -443,6 +502,10 @@ if __name__=='__main__':
     free_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:free_ends(h,False)
     for h in [Q(11),Q(31,2)]:two_losses(h)
+    linked_ends(Q(9,2),True,True,True)
+    for h in [Q(11),Q(31,2)]:linked_ends(h,False,middle=True)
+    middle_flags()
+    paired_faces(1,True)
     linked_ends(Q(9,2),True,True)
     linked_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:linked_ends(h,False)

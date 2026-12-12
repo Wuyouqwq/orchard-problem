@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 243..266.
+"""Independent finite check of the augmented coset proof for 240..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -37,11 +37,13 @@ def check(n, k, count, minima):
     if n<255:price=84*(n-extra)-616
     if n<249:price=-((5488-742*(n-extra))//9)
     if n<246:price=-((5480-740*(n-extra))//9)
+    if n<243:price=-((5384-734*(n-extra))//9)
     if n<258 and (n>=255 or k>=55):
         # Eliminate g+v before the internal g is bounded by x-lower.
         price=Q(377*(n-extra),4)-692 if n<255 else Q(379*(n-extra),4)-694
         if n<249:price=Q(185*(n-extra),2)-685
         if n<246:price=Q(369*(n-extra),4)-684
+        if n<243:price=Q(183*(n-extra),2)-672
         def cost(x):
             return k*m+Q(9*x,8)-Q(n-4-extra,8)-Q(x-lower,16)+9*(m*(m-1)-x)/(rate+8)
     if cost(lower) > price:
@@ -63,7 +65,8 @@ def check(n, k, count, minima):
     g = min(low-lower,all_bad)
     tail=7 if 252<=n<255 else 8
     M = (130 if n<246 else 133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
-    assert 2*M < m-tail and m >= (182 if n<246 else 186 if n<252 else 191) and (40 if n<246 else 43 if n<249 else 44) <= k <= 64
+    if n<243:M=(131 if k<=54 else 129)-k
+    assert 2*M < m-tail and m >= (179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -79,7 +82,7 @@ def check(n, k, count, minima):
                 continue
             minima['gap'] = min(minima['gap'], (result,n,k,x))
     per = m-tail-d//m-k-1
-    limit=6 if n<252 else 5
+    limit=5 if n<=242 and k<=54 else 6 if n<252 else 5
     assert per > 0 and g//per <= limit
     assert d < (m-limit)*(m-2*limit)
     for s in range(limit+1):
@@ -95,7 +98,7 @@ def check(n, k, count, minima):
                 if r and (u+r)*B<=u*u*r and u*u*r*r*(u-M)>2*r*u*u*B-(u+r)*B*B:
                     continue
                 count['energy survivors']+=1
-                assert r*9*(m-6-M)<=6*d+4*m*M
+                assert r*9*(m-limit-M)<=6*d+4*m*M
             # Independent elimination. T(B) may lose D_B. Triple lines
             # involving the outsiders pay through t_2 and t_4 of the
             # augmented set. Drop the nonpositive -(3z-f)/2.
@@ -107,7 +110,7 @@ def check(n, k, count, minima):
     R = (m-5)*M//(m-5-M)
     base = m*k-k*k-9*m-3*k+13
     if n<252:
-        R=(6*d+4*m*M)//(9*(m-6-M))
+        R=(6*d+4*m*M)//(9*(m-limit-M))
         base+=6*min(0,n-4*k-6)
     else:
         assert n-4*k+6-10 >= 0
@@ -119,7 +122,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(243,267):
+    for n in range(240,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

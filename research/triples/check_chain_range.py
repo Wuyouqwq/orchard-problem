@@ -41,6 +41,7 @@ def bound(n,a,x,scaled=False):
     if scaled and n<=254:budget=(377*(n-d)-2768)//2
     if scaled and n<=248:budget=185*(n-d)-1370
     if scaled and n<=245:budget=(369*(n-d)-2736)//2
+    if scaled and n<=242:budget=183*(n-d)-1344
     return (budget-2*a*k-2*f)//9
 
 
@@ -51,6 +52,7 @@ def top2(n,a,scaled=False):
     if scaled and n<=254:budget=(377*(n-d)-2768)//4
     if scaled and n<=248:budget=(185*(n-d)-1370)//2
     if scaled and n<=245:budget=(369*(n-d)-2736)//4
+    if scaled and n<=242:budget=(183*(n-d)-1344)//2
     return (budget-a*(n-a)-162)//(a-9)
 
 

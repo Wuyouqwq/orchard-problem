@@ -13,9 +13,10 @@ set_option maxHeartbeats 320000000
 set_option maxRecDepth 64000
 
 def refN (n : Int) : Int := if n ≤ 263 then 262 else 265
-def off (n : Int) : Int := if n ≤ 248 then 18 else if n ≤ 251 then 15 else if n ≤ 254 then 12 else if n ≤ 257 then 9 else if n ≤ 263 then 6 else 3
-def gain (n : Int) := off n * (n-4)
-def H18 (n : Int) := OrchardMesh.H18 n + off n*(n-4-delta n)
+def off (n : Int) : Int := if n ≤ 242 then 21 else if n ≤ 248 then 18 else if n ≤ 251 then 15 else if n ≤ 254 then 12 else if n ≤ 257 then 9 else if n ≤ 263 then 6 else 3
+def correction (n : Int) : Int := if n ≤ 242 then 36 else 0
+def gain (n : Int) := off n * (n-4) - correction n
+def H18 (n : Int) := OrchardMesh.H18 n + off n*(n-4-delta n) - correction n
 def loss (n a : Int) := 12*Z n a-7*H18 n
 
 def adjust (ref : Int) (r : Piece) : Piece := {r with reserve := r.reserve-gain ref}
@@ -52,7 +53,7 @@ theorem first_shift (n p : Int) (hl : 261 ≤ n) (hu : n ≤ 266) (hp : 1800 ≤
       200*(n*n-45*n+266)-p*(19*n-142)+(8800+19*p)*delta n +
       200*off n*(n-4-delta n) := by
   rcases show n = 261 ∨ n = 262 ∨ n = 263 ∨ n = 264 ∨ n = 265 ∨ n = 266 by omega with
-      rfl|rfl|rfl|rfl|rfl|rfl <;> simp [delta, gain, refN, off, Int.max_def] <;> omega
+      rfl|rfl|rfl|rfl|rfl|rfl <;> simp [delta, gain, correction, refN, off, Int.max_def] <;> omega
 
 theorem payments_checked : boxes.all payable = true := by decide +kernel
 theorem rows_checked : boxes.all (fun q => (net q).parts.all (rowOK (net q))) = true := by

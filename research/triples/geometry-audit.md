@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_243.lean) applies to integers and
+zero. The [entry module](orchard_240.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -87,7 +87,7 @@ do not, by themselves, build a matrix or a bill from real points.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 243–263 the two isolated letters with an
+   least four away. For 240–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -114,6 +114,10 @@ do not, by themselves, build a matrix or a bill from real points.
    order of the five vertices on each support and that the released
    allowances are used only at this pair. The [local tests](check_paired.py)
    check inequalities under these incidence assumptions.
+   For [240–242](threshold-240.md#a-saving-at-every-four-letter-block)
+   check which system skips the middle endpoint, and which token can
+   release its spare when it is inactive. At the intervening split
+   corner verify the missing arrival before removing its half price.
 
 4. **Cubic labels.** In a [class](labels.md) the step is unsigned
    until a sign is fixed for the whole class. It is read off the same
@@ -139,6 +143,9 @@ do not, by themselves, build a matrix or a bill from real points.
    treats one large incomplete run, two dense orbits, and a class of
    two complete orbits separately. The [energy proof](orchard_density.lean)
    assumes Cauchy for completions inside the coset and in its holes.
+   For [two short runs](threshold-240.md#two-incomplete-runs), verify
+   that the complete-orbit pivot keeps an integer sum throughout the
+   path. The two incomplete ranks and that sum count different entries.
    The averaging and grouping still require the real cubic reduction.
 
 5. **Summation.** Joins share a first row only when a transverse
@@ -151,7 +158,7 @@ do not, by themselves, build a matrix or a bill from real points.
    Take positive parts in each system, then average. Preserve the
    extra half-unit when a budget is odd. In the repeat-charge tables
    use separate hulls on $j\le a$ and $j>a$.
-   At [243–245](threshold-243.md#split-off-one-class) the chains with
+   At [240–245](threshold-243.md#split-off-one-class) the chains with
    just one complete orbit need a closed coset. Check the completion
    relation from one actual triple before using the zero-hole margin.
    The [class proof](orchard_isolated.lean) uses this margin, the
@@ -185,7 +192,7 @@ do not, by themselves, build a matrix or a bill from real points.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 243 through 1399.
+subintervals and require an exact concatenation to 240 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

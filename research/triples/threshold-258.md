@@ -177,4 +177,6 @@ Run either script with the option `--scale`.
 
 No general-position assumption is used. All numerical conclusions
 are conditional on the stated geometric and combinatorial reductions.
-Nothing here rules out $n=257$ or asserts optimality of 258.
+The [next step](threshold-255.md) treats $255,256,257$ with different
+prices. Both blocks are included by the current scale option. The
+counts above refer only to the second block.

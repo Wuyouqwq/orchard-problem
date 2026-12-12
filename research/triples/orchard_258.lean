@@ -11,13 +11,13 @@ def First (n : Int) : Prop :=
   ∃ A x : Int, 0 ≤ A ∧ A ≤ 160 ∧ 33 ≤ x ∧ x ≤ 160 ∧
     if 156 ≤ A then ∃ O v, Payment n A O v
     else if 148 ≤ A ∧ x ≤ 40 then Direct n A else
-      Bills (max n 259) (fun ps b =>
-        ∃ q ∈ boxes, active q (key A) 259 260 = true ∧
+      Bills (max n (refN n)) (fun ps b =>
+        ∃ q ∈ boxes, active q (key A) (refN n) (refN n+1) = true ∧
           q.loX ≤ x ∧ x ≤ q.hiX ∧ payable q = true ∧
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 258 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 255 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs
@@ -29,8 +29,9 @@ theorem first_exclusion (n : Int) (hl : 258 ≤ n) (hu : n ≤ 260) : ¬ First n
     exact direct_exclusion n A hl hu h.1 ha' hs
   · rename_i h
     obtain ⟨T,c,ht,hc,hq⟩ := OrchardIncidence.paid hs
-    obtain ⟨q,hb,active',lo,hi,hr,hlast,hp⟩ := place A x ha' hx hy h
-    exact inconsistent q (max n 259) T c hb (by omega) (by omega) hc ht
+    obtain ⟨q,hb,active',lo,hi,hr,hlast,hp⟩ := place n A x ha' hx hy h
+    have hmax : max n (refN n) ≤ refN n+1 := by unfold refN; split <;> omega
+    exact inconsistent q (max n (refN n)) T c hb (by omega) (by omega) hc ht
       (fun r hmem => hq _ _ ⟨q,hb,active',lo,hi,hp,r,hmem,rfl,rfl⟩)
 
 def Input (n : Int) := if n ≤ 260 then First n else OrchardCredit.Input n
@@ -38,7 +39,7 @@ def Input (n : Int) := if n ≤ 260 then First n else OrchardCredit.Input n
 theorem exclude_from_258 (n : Int) (hn : 258 ≤ n) : ¬ Input n := by
   unfold Input
   split
-  · exact first_exclusion _ hn (by omega)
+  · exact first_exclusion _ (by omega) (by omega)
   · exact OrchardCredit.exclude_from_261 _ (by omega)
 
 theorem conditional_upper_258 (n triples : Int) (hn : 258 ≤ n)

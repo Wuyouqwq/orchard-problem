@@ -1,18 +1,18 @@
-# The real orchard problem from 258
+# The real orchard problem from 255
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_258.lean) holds for every
-integer $n\ge258$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_255.lean) holds for every
+integer $n\ge255$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the first unverified value
-257 nor the proposed optimal threshold is settled by this argument.
+254 nor the proposed optimal threshold is settled by this argument.
 
 ## Reading the proof
 
@@ -24,7 +24,8 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
-| 258–260 | [Scaled nine-unit cover](threshold-258.md) | [258](orchard_258.lean) | [3 rows](every-scale-n.csv) |
+| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [first 3 rows](every-scale-n.csv) |
+| 258–260 | [Scaled nine-unit cover](threshold-258.md) | [258](orchard_258.lean) | [last 3 rows](every-scale-n.csv) |
 | 261–263 | [Ordinary centers and a projective obstruction](threshold-261.md) | [261](orchard_261.lean) | [first 3 rows](every-credit-n.csv) |
 | 264–266 | [Complementary cuts](credit.md) and [restored cosets](augmented.md) | [264](orchard_264.lean) | [last 3 rows](every-credit-n.csv) |
 | 267–269 | [Near-complete grids and mixed triples](threshold-267.md) | [267](orchard_267.lean) | [3 rows](every-mesh-n.csv) |
@@ -33,10 +34,10 @@ are retained to allow separate checks.
 | 1400 onward | [The infinite tail](threshold-282.md#the-infinite-tail) | [universal integer proof](orchard_all.lean) | No truncation |
 
 The [matrix reduction](orchard_reduction.lean) is used from 267
-onwards, with the same finite-family argument also used in the two
+onwards, with the same finite-family argument also used in the three
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_258`. The theorems
-`conditional_upper_258` and `conditional_maximum_258`
+`OrchardScale.exclude_from_255`. The theorems
+`conditional_upper_255` and `conditional_maximum_255`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. In particular, proofs of auxiliary inequalities can be checked
@@ -75,8 +76,8 @@ evaluation in the reported axiom lists. No precompiled module is
 needed. Windows users with Lean in WSL can run the same sequence with
 `pwsh -NoProfile -File triples/verify.ps1 -History`.
 
-On the five CSV reports the expected total is 1,142 consecutive
-integers, 367,166 size cases and 125,903 positive quadratic checks.
+On the five CSV reports the expected total is 1,145 consecutive
+integers, 395,462 size cases and 131,924 positive quadratic checks.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence

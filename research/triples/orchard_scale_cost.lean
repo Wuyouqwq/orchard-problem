@@ -12,12 +12,13 @@ open OrchardNear (belongs)
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 7000
 
-def J2 (n : Int) := 191*(n-delta n)-1394
+/-- The sum of the two prices is integral even when their mean is not. -/
+def J2 (n : Int) := if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def W (a : Int) := 9*a+21
 def U (n a : Int) := (n-a)*(a-(n-a)+1)
 def den (a : Int) := 9*(W a-120)
 def spare (n a : Int) :=
-  (9*(85*(n-delta n)-620)-8*a*(n-a))*W a-1080*a*(a-1)-den a*U n a
+  (4*J2 n+n-delta n-4-8*a*(n-a))*W a-1080*a*(a-1)-den a*U n a
 
 /-- The complementary mixed count for x ≤ 40. The positive curves other
     than the largest have size at most 49 and rate at most 23. -/
@@ -54,7 +55,7 @@ theorem paid (n a O v : Int) (ha : 148 ≤ a) (h : Payment n a O v) :
       2160*(W a*b+45*v-15*L) + 32400*(L+S-2*a*(a-1)) +
       3*((42*w-28800)*v+90*(w-120)*(S-2*U n a-O-g) +
           (85*w-10800)*g+5*w*(4*(n-delta n-4)-g-2*z)) := by
-    unfold spare den J2
+    unfold spare den
     dsimp [w]
     grind
   omega
@@ -73,13 +74,13 @@ def directOK (n a : Int) : Bool :=
 theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
     z.hull.all (fun h => decide (h.2 ≤ 23*h.1))) = true := by decide +kernel
 
-theorem direct_checked : (ints 258 260).all (fun n =>
+theorem direct_checked : (ints 255 260).all (fun n =>
     (ints 148 155).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 258 260).all (fun n =>
+theorem cost_checked : (ints 255 260).all (fun n =>
     (ints 156 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 258 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 255 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : 156 ≤ a → Payment n a O v) : a ≤ 155 := by
   by_cases small : a ≤ 155
   · exact small
@@ -95,7 +96,7 @@ def Direct (n a : Int) : Prop :=
   ∃ B e e' Y O v : Int, Payment n a O v ∧ 0 ≤ Y ∧ Y ≤ v ∧
     B+Y+O ≤ 2*Z n a ∧ 2*H18 n ≤ e+e' ∧ 10000*e ≤ c a*B ∧ 3*e' ≤ 3*Y+5*O
 
-theorem direct_exclusion (n a : Int) (hl : 258 ≤ n) (hu : n ≤ 260)
+theorem direct_exclusion (n a : Int) (hl : 255 ≤ n) (hu : n ≤ 260)
     (hb : 148 ≤ a) (ha : a ≤ 155) : ¬ Direct n a := by
   rintro ⟨B,e,e',Y,O,v,h,hy,hv,hZ,hH,he,he'⟩
   have hsp := paid _ _ _ _ hb h

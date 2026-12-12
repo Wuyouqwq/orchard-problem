@@ -115,4 +115,5 @@ of outlier and hole counts, and evaluates (1) without the endpoint
 relaxation. Its least margin is 1322. The 597 pairs $(n,k)$ for $261,\ldots,266$
 split into 255 uniform cases, 236 payment exclusions and 106 coset cases.
 The combined check also covers $258,\ldots,260$ with the different
-[price and loss cutoff](threshold-258.md).
+[price and loss cutoff](threshold-258.md). The current check extends
+to $255,256,257$ using the [internal nontriple bound](threshold-255.md).

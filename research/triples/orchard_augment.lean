@@ -48,13 +48,59 @@ theorem scaled_price (n m k S b v g w J : Int) (hu : n ≤ 260)
   unfold E at hnon
   omega
 
+def minimum (n k : Int) := max 0 (k*(n-k-k+1))
+
+/-- Keep the dependence on the internal nontriple count until the
+    last elimination. The factor 17 comes from 9 minus one half. -/
+def available (n k : Int) := 2*(759*(n-OrchardNear.bonus n)-5556)-minimum n k
+
+def charge (n k S b v : Int) : Prop :=
+  if n ≤ 257 then 80*(n-k)*k+85*S+720*b+72*v ≤ 5*available n k
+  else 40*(n-k)*k+45*S+360*b+36*v ≤ 45*price8 n
+
+theorem internal_price (n k S b v g w J : Int) (hu : n ≤ 257)
+    (hprice : 4*J ≤ 379*(n-OrchardNear.bonus n)-2776)
+    (hbad : g+2*w ≤ E n) (hS : minimum n k+g ≤ S)
+    (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
+    charge n k S b v := by
+  unfold charge available
+  rw [ite_eq_left hu]
+  unfold E at hbad
+  rw [Int.mul_assoc 40 (n-k) k] at hcover
+  rw [Int.mul_assoc 80 (n-k) k]
+  omega
+
 def bound (n k : Int) : Int :=
   let m := n-k
-  ((9*price8 n-8*m*k)*W m-1080*m*(m-1))/(9*(W m-120))
-def minimum (n k : Int) := max 0 (k*(n-k-k+1))
+  if n ≤ 257 then ((available n k-16*m*k)*W m-2160*m*(m-1))/(17*W m-2160)
+  else ((9*price8 n-8*m*k)*W m-1080*m*(m-1))/(9*(W m-120))
+
+theorem eliminate (n k S b v L : Int) (hw : 450 ≤ W (n-k)) (hv : 0 ≤ v)
+    (hJ : charge n k S b v) (hL : (n-k)*(n-k-1) ≤ L+S)
+    (hM : 15*L ≤ W (n-k)*b+45*v) : S ≤ bound n k := by
+  unfold charge at hJ
+  unfold bound
+  dsimp only
+  split at hJ
+  · rw [ite_eq_left (by assumption)]
+    let m := n-k
+    let w := W (n-k)
+    apply (Int.le_ediv_iff_mul_le (show 0 < 17*w-2160 by unfold w; omega)).2
+    have ha := Int.mul_nonneg (show 0 ≤ w by unfold w; omega)
+      (show 0 ≤ 5*available n k-(80*m*k+85*S+720*b+72*v) by unfold m; omega)
+    have hb := Int.mul_nonneg (show 0 ≤ 72*w-32400 by unfold w; omega) hv
+    have he : 5*((available n k-16*m*k)*w-2160*m*(m-1)-S*(17*w-2160)) =
+        w*(5*available n k-(80*m*k+85*S+720*b+72*v)) + 720*(w*b+45*v-15*L) +
+        (72*w-32400)*v + 10800*(L+S-m*(m-1)) := by grind
+    unfold m w at *
+    omega
+  · rw [ite_eq_right (by assumption)]
+    exact price_clear _ _ _ _ _ _ _ _ hw hv hJ hL hM
+
 def omitted (n k : Int) := min (E n) (bound n k-minimum n k)
 def cap (n k : Int) := n-k+min (bound n k) ((n-k)*k+E n)
-def M (n k : Int) := if n ≤ 260 then 132-k else 133-k
+def M (n k : Int) :=
+  (if n ≤ 255 then 130 else if n ≤ 257 then 131 else if n ≤ 260 then 132 else 133) - k
 def rad (n k : Int) := (n-k-5)*M n k / (n-k-5-M n k)
 def base (m k : Int) := m*k-k*k-9*m-3*k+13
 
@@ -63,7 +109,7 @@ def scan (n k : Int) : Bool :=
   let v := rad n k
   let d := cap n k
   let e := omitted n k
-  decide (196 ≤ m ∧ 45 ≤ k ∧ k ≤ 64 ∧ 4*k+4 ≤ n ∧ d < (m-5)*(m-10) ∧
+  decide (194 ≤ m ∧ 45 ≤ k ∧ k ≤ 64 ∧ 4*k+4 ≤ n ∧ d < (m-5)*(m-10) ∧
       0 ≤ e ∧ e < 6*(m-8-d/m-k-1) ∧ 0 < v ∧ 0 < base m k ∧
       0 < base m k+v*(2*m-3*k-28-2*v)) &&
     (numbers (M n k+1) (m-9)).all
@@ -74,15 +120,15 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 258 266).all (fun n =>
+theorem checked : (numbers 255 266).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
 structure Cover (n k d g : Int) : Prop where
   count : ∃ S b v L : Int, minimum n k+g ≤ S ∧ 0 ≤ g ∧ g ≤ E n ∧
-    S ≤ (n-k)*k+E n ∧ 0 ≤ v ∧ 40*(n-k)*k+45*S+360*b+36*v ≤ 45*price8 n ∧
+    S ≤ (n-k)*k+E n ∧ 0 ≤ v ∧ charge n k S b v ∧
     (n-k)*(n-k-1) ≤ L+S ∧ 15*L ≤ W (n-k)*b+45*v ∧ d ≤ n-k+S
 
-theorem classify (n k d g : Int) (hl : 258 ≤ n) (hu : n ≤ 266)
+theorem classify (n k d g : Int) (hl : 255 ≤ n) (hu : n ≤ 266)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -93,7 +139,7 @@ theorem classify (n k d g : Int) (hl : 258 ≤ n) (hu : n ≤ 266)
     split
     · omega
     · split <;> omega
-  have hb : S ≤ bound n k := price_clear _ _ _ _ _ _ _ _ hw hv hJ hL hM
+  have hb : S ≤ bound n k := eliminate _ _ _ _ _ _ hw hv hJ hL hM
   have ht := List.all_eq_true.mp (List.all_eq_true.mp checked n (belongs hl hu))
     k (belongs (by omega) (by omega))
   unfold test at ht
@@ -114,14 +160,20 @@ theorem gap (n k x : Int) (ht : scan n k = true)
     (belongs (by omega) (by omega)))
   omega
 
-theorem reinsertion (n k s r : Int) (hl : 258 ≤ n) (ht : scan n k = true)
+theorem reinsertion (n k s r : Int) (hl : 255 ≤ n) (ht : scan n k = true)
     (hs : 0 ≤ s) (hs' : s ≤ 5) (hr : 0 ≤ r)
     (havg : (n-k-s)*r ≤ (n-k-s+r)*M n k) : 0 < margin (n-k-s) (k+s) r := by
   let m := n-k
   let v := rad n k
   obtain ⟨hm,hk,hk',hfour,_,_,_,hv,hb,hv'⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
   have hm' : m = n-k := rfl
-  have h₀ : 132-k ≤ M n k ∧ M n k ≤ 133-k := by unfold M; split <;> omega
+  have h₀ : 130-k ≤ M n k ∧ M n k ≤ 133-k := by
+    unfold M
+    split
+    · omega
+    · split
+      · omega
+      · split <;> omega
   have h₁ : r ≤ v := by
     apply (Int.le_ediv_iff_mul_le (show 0 < n-k-5-M n k by omega)).2
     by_cases small : r ≤ M n k
@@ -153,6 +205,8 @@ theorem reinsertion (n k s r : Int) (hl : 258 ≤ n) (ht : scan n k = true)
 end OrchardAugment
 #print axioms OrchardAugment.augmented
 #print axioms OrchardAugment.scaled_price
+#print axioms OrchardAugment.internal_price
+#print axioms OrchardAugment.eliminate
 #print axioms OrchardAugment.checked
 #print axioms OrchardAugment.classify
 #print axioms OrchardAugment.gap

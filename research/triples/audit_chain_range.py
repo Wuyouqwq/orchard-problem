@@ -1,4 +1,4 @@
-"""Recheck each size 246..281 without imports from other project files.
+"""Recheck each size 243..281 without imports from other project files.
 
 In particular this does not assume monotonicity in n, the transformed polynomial,
 a particular division rounding convention, or the reference partition.
@@ -66,6 +66,7 @@ def inspected(n,a,x):
     if n<258:budget2-=Q(3,2)*(n0-4)
     if n<255:budget2-=n0-4
     if n<249:budget2-=Q(7,2)*(n0-4)
+    if n<246:budget2-=Q(n0-4,2)
     cap=max(0,(budget2-2*payment)//9)
     must(9*(cap+1)+2*payment>budget2)
     if cap>0:must(9*cap+2*payment<=budget2)
@@ -82,6 +83,24 @@ def prove(f,a,b,c,level=0):
     must(level<40,'subdivision too deep',f)
     prove(f,a,c,(3*a+6*c-b)/8,level+1)
     prove(f,c,b,(3*b+6*c-a)/8,level+1)
+
+
+@cache
+def direction_caps(n,a):
+    # Relax each class separately and take the best partition for each
+    # exact chain count. For 245 or more chains the pure count suffices.
+    rate=3*a-(33 if a>=148 else 23)
+    h=max(x for x in range(1,a+1)
+          if x*(n-x)-(n-x)**2-9*x-3*(n-x)+13<=0)
+    pair=max(3*x*(x-7) for x in range(1,a//2+1))
+    best=[0]
+    for j in range(1,245):
+        row=(j*j+3)//2
+        full=min(row,(3*h-23)*j//5)
+        partial=min(row,(3*(a-8)**2+12)//4,rate*j//5)
+        two=min(2*j*j//3,pair,rate*j//5)
+        best.append(max([full,partial,two]+[best[j-i]+best[i] for i in range(1,j//2+1)]))
+    return best
 
 
 def inspect_all(mesh=False,credit=False,scale=False):
@@ -152,6 +171,8 @@ def inspect_all(mesh=False,credit=False,scale=False):
         must(upper<H,'direct',n,a,upper,H)
         COUNT['direct bounds']+=1
 
+    split_slack=[]
+
     def scaled(n,a):
         # Eliminate b separately using the two original price-nine bills.
         # The pure outsider count and the two kinds of omissions can differ.
@@ -161,9 +182,10 @@ def inspect_all(mesh=False,credit=False,scale=False):
         if n<258:raw-=Q(3,4)*(q-4)
         if n<255:raw-=Q(q-4,2)
         if n<249:raw-=Q(7,4)*(q-4)
+        if n<246:raw-=Q(q-4,4)
         U=k*(a-k+1)
         l=a*(a-1)-U
-        rho=Q(3*a-33,5)
+        rho=Q(3*a-(33 if a>=148 else 23),5)
         # Eliminate the uncovered cross count v using v+g/2 <= q-4.
         # g is the number of ordered A-A nontriple partners.
         remain=raw-Q(9,8)*U+Q(q-4,8)-9*l/(rho+8)
@@ -175,6 +197,18 @@ def inspect_all(mesh=False,credit=False,scale=False):
             COUNT['large size payment']+=1
             return
         Z,H=at_eighteen(n,a)
+        if n<246:
+            # Price the shared pure budget at one half. Keep the original
+            # slopes on O and missing directions in the remaining account.
+            options=[(Z-22*245,245)]
+            for j,y in enumerate(direction_caps(n,a)):
+                options.append((Q(min(y,Z-4*j)+Z,2)-20*j,j))
+            primary,j=max(options)
+            amount=primary+max(0,remain)*max(Q(17,14)/omission,Q(1,2)/missing)
+            must(amount<H,n,a,j,amount,H)
+            COUNT['direct bounds']+=1
+            split_slack.append((H-amount,n,a,j))
+            return
         c=max(Q(w-18*j,w+4*j) for j,w in terms[a] if j)
         secondary=max(Q(w,j) for i in range(42,50) for j,w in terms[i] if j)
         must(secondary<=23)
@@ -184,8 +218,8 @@ def inspect_all(mesh=False,credit=False,scale=False):
         must(upper<H,n,a,upper,H)
         COUNT['direct bounds']+=1
 
-    start=88 if scale else 90
-    for n in (range(246,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
+    for n in (range(243,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
+        start=86 if n<246 else 88 if scale else 90
         upper=150 if n<249 else 154 if n<252 else 153 if n<255 else 155
         picked=[r for r in rows if r[0]-1<=n<=r[1]]
         cases=Counter()
@@ -227,7 +261,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 p=Q(price,100)
                 actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4
                 # Euler subtracts 24R in the price bound.
-                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
+                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
                 must(actual-money>=need>0,n,row,need,actual-money)
                 demand.append(need)
                 tested=False
@@ -243,7 +277,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 if not tested:zero+=1
             must(edge>=9 and area(edge,nref,u)<=0,n,prefix,edge)
         if scale:
-            for a in range(148,161):
+            for a in range(143 if n<246 else 148,161):
                 scaled(n,a)
                 for x in range(33,(43 if n<252 else 41) if a<=upper else 161):cases[a,x]+=1
         elif mesh:
@@ -257,6 +291,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
         COUNT['unshifted quadratics']+=ntests
         COUNT['zero rows']+=zero
         info.append([n,len(picked),len(cases),raw,ntests,zero,str(min(demand)),'PASS'])
+    if split_slack:print('least independent partition slack',min(split_slack))
     with OUT.open('w',encoding='ascii',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow('n rows cases reserves quadratics zero minimum_demand result'.split())

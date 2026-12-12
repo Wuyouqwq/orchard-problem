@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 246..266.
+"""Independent finite check of the augmented coset proof for 243..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -36,10 +36,12 @@ def check(n, k, count, minima):
     cost = lambda x: Q(8*m*k,9)+x+Q(8,rate+8)*(m*(m-1)-x)
     if n<255:price=84*(n-extra)-616
     if n<249:price=-((5488-742*(n-extra))//9)
+    if n<246:price=-((5480-740*(n-extra))//9)
     if n<258 and (n>=255 or k>=55):
         # Eliminate g+v before the internal g is bounded by x-lower.
         price=Q(377*(n-extra),4)-692 if n<255 else Q(379*(n-extra),4)-694
         if n<249:price=Q(185*(n-extra),2)-685
+        if n<246:price=Q(369*(n-extra),4)-684
         def cost(x):
             return k*m+Q(9*x,8)-Q(n-4-extra,8)-Q(x-lower,16)+9*(m*(m-1)-x)/(rate+8)
     if cost(lower) > price:
@@ -60,8 +62,8 @@ def check(n, k, count, minima):
     d = m+low
     g = min(low-lower,all_bad)
     tail=7 if 252<=n<255 else 8
-    M = (133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
-    assert 2*M < m-tail and m >= (186 if n<252 else 191) and (43 if n<249 else 44) <= k <= 64
+    M = (130 if n<246 else 133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
+    assert 2*M < m-tail and m >= (182 if n<246 else 186 if n<252 else 191) and (40 if n<246 else 43 if n<249 else 44) <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -117,7 +119,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(246,267):
+    for n in range(243,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

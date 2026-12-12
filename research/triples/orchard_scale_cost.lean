@@ -14,7 +14,8 @@ set_option maxRecDepth 7000
 
 /-- The sum of the two prices is integral even when their mean is not. -/
 def J2 (n : Int) :=
-  if n ≤ 248 then 185*(n-delta n)-1370
+  if n ≤ 245 then (369*(n-delta n)-2736)/2
+  else if n ≤ 248 then 185*(n-delta n)-1370
   else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def largest (n : Int) : Int :=
@@ -25,7 +26,7 @@ theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
     21*e ≤ 21*Y+ratio n*O := by unfold ratio; rw [ite_eq_left hn]; omega
 theorem rate_40 (n e Y O : Int) (hn : 252 ≤ n) (he : 3*e ≤ 3*Y+5*O) :
     21*e ≤ 21*Y+ratio n*O := by unfold ratio; rw [ite_eq_right (by omega)]; omega
-def W (a : Int) := 9*a+21
+def W (a : Int) := 9*a+(if a < 148 then 51 else 21)
 def U (n a : Int) := (n-a)*(a-(n-a)+1)
 def den (a : Int) := 9*(W a-120)
 def spare (n a : Int) :=
@@ -48,27 +49,36 @@ def Payment (n a O v : Int) : Prop :=
     2*U n a+O+g ≤ S ∧ 80*a*k+45*S+360*b+36*v ≤ 40*J2 n+5*(g+z) ∧
     2*a*(a-1) ≤ L+S ∧ 15*L ≤ W a*b+45*v
 
-theorem paid (n a O v : Int) (ha : 148 ≤ a) (h : Payment n a O v) :
-    (3*O+v)*den a ≤ 6*spare n a := by
+theorem half_paid (n a O v : Int) (ha : 143 ≤ a) (h : Payment n a O v) :
+    (2*O+v)*den a ≤ 4*spare n a := by
   obtain ⟨S,g,z,L,b,_,hv,hg,hbad,hS,hJ,hL,hM⟩ := h
   let w := W a
-  have hw : 1200 ≤ w := by unfold w W; omega
+  have hw : 1200 ≤ w := by unfold w W; split <;> omega
   have h₁ := Int.mul_nonneg (show 0 ≤ w by omega)
     (show 0 ≤ 40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v) by omega)
-  have h₂ := Int.mul_nonneg (show 0 ≤ 42*w-28800 by omega) hv
+  have h₂ := Int.mul_nonneg (show 0 ≤ 27*w-27000 by omega) hv
   have h₃ := Int.mul_nonneg (show 0 ≤ 90*(w-120) by omega)
     (show 0 ≤ S-2*U n a-O-g by omega)
   have h₄ := Int.mul_nonneg (show 0 ≤ 85*w-10800 by omega) hg
   have h₅ := Int.mul_nonneg (show 0 ≤ 5*w by omega)
     (show 0 ≤ 4*(n-delta n-4)-g-2*z by omega)
-  have eq : 10*(6*spare n a-(3*O+v)*den a) =
-      6*(w*(40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v))) +
-      2160*(W a*b+45*v-15*L) + 32400*(L+S-2*a*(a-1)) +
-      3*((42*w-28800)*v+90*(w-120)*(S-2*U n a-O-g) +
+  have eq : 5*(4*spare n a-(2*O+v)*den a) =
+      2*(w*(40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v))) +
+      720*(W a*b+45*v-15*L) + 10800*(L+S-2*a*(a-1)) +
+      ((27*w-27000)*v+90*(w-120)*(S-2*U n a-O-g) +
           (85*w-10800)*g+5*w*(4*(n-delta n-4)-g-2*z)) := by
     unfold spare den
     dsimp [w]
     grind
+  omega
+
+theorem paid (n a O v : Int) (ha : 148 ≤ a) (h : Payment n a O v) :
+    (3*O+v)*den a ≤ 6*spare n a := by
+  have hp := half_paid n a O v (by omega) h
+  obtain ⟨_,_,_,_,_,_,hv,_⟩ := h
+  have := Int.mul_nonneg hv (show 0 ≤ den a by unfold den W; split <;> omega)
+  rw [show (3*O+v)*den a = 3*(O*den a)+v*den a by grind]
+  rw [show (2*O+v)*den a = 2*(O*den a)+v*den a by grind] at hp
   omega
 
 def c (a : Int) : Int :=
@@ -88,10 +98,10 @@ theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
 theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 246 260).all (fun n =>
+theorem cost_checked : (ints 243 260).all (fun n =>
     (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 246 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 243 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small
@@ -101,7 +111,7 @@ theorem reduce_size (n a O v : Int) (hl : 246 ≤ n) (hu : n ≤ 260) (ha : 160 
   have hn := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp cost_checked n
     (belongs hl hu)) a (belongs (by omega) ha))
   obtain ⟨_,_,_,_,_,ho,hv,_⟩ := hc
-  have := Int.mul_nonneg (show 0 ≤ 3*O+v by omega) (show 0 ≤ den a by unfold den W; omega)
+  have := Int.mul_nonneg (show 0 ≤ 3*O+v by omega) (show 0 ≤ den a by unfold den W; split <;> omega)
   omega
 
 def Direct (n a : Int) : Prop :=
@@ -128,7 +138,7 @@ theorem direct_exclusion (n a : Int) (hl : 246 ≤ n) (hu : n ≤ 260)
     grind
   have h₄ := Int.mul_le_mul_of_nonneg_right
     (show 6*(210000*H18 n-21*p*Z n a) ≤ (10000*ratio n-21*p)*(3*O+v) by omega)
-    (show 0 ≤ den a by unfold den W; omega)
+    (show 0 ≤ den a by unfold den W; split <;> omega)
   have h₅ := Int.mul_le_mul_of_nonneg_left hsp (show 0 ≤ 10000*ratio n-21*p by unfold p; omega)
   rw [Int.mul_assoc 6, Int.mul_assoc (10000*ratio n-21*p)] at h₄
   rw [show (10000*ratio n-21*p)*(6*spare n a) = 6*((10000*ratio n-21*c a)*spare n a) by unfold p; grind] at h₅
@@ -139,6 +149,7 @@ end OrchardScale
 #print axioms OrchardScale.rate_42
 #print axioms OrchardScale.rate_40
 #print axioms OrchardScale.mixed
+#print axioms OrchardScale.half_paid
 #print axioms OrchardScale.paid
 #print axioms OrchardScale.small_rates
 #print axioms OrchardScale.direct_checked

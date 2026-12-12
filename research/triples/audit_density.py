@@ -1,4 +1,4 @@
-"""Replay the integer orbit counts for intermediate overlaps at 246..251.
+"""Replay the integer orbit counts for intermediate overlaps at 243..251.
 
 Use the actual cardinalities in the split and complete models. Combine
 path counts by dynamic programming instead of isolating one large class.
@@ -45,7 +45,7 @@ def partition(capacity,full_rate):
 def overlap(n,k,x,M,d,g):
     m=n-k
     y=m-x
-    check(186<=m<=195 and 55<=k<=64 and 56<=y<=78 and M<=78)
+    check(182<=m<=195 and 54<=k<=64 and 55<=y<=78 and M<=78)
     check(d<(M+1)*(m-M-1))
     check(4*d+1452<m*m and m-(y+1)//2<=159)
     # The step of a single long run would generate only low losses.
@@ -74,12 +74,13 @@ def overlap(n,k,x,M,d,g):
     size=max(b*r for b in (1,2) for r in range(1,m//b+1)
              if y>=r or y<=2*(m-b*r))
     rate=max(409,3*size-33)
-    check(size<=159 and rate<=450)
+    check(size<=159 and rate<=445)
     best=partition(partial,rate)
     U=k*(m-k+1)
     S=max(x*y-m,U+max(0,(x-2*k-2)*y))
     Qn=n-2*(n%3==0)
     price=Q(185*Qn,2)-685 if n<249 else Q(377*Qn,4)-692
+    if n<246:price=Q(369*Qn,4)-684
     left=price-m*k-Q(9*S,8)+Q(2*(Qn-4)+S-U,16)
     check(0<=left//9<=280 and 3*Q(17,16)>Q(9,10))
     diff,b=min((m*(m-1)-S-8*b-best[b]-3*Q(10,9)*(left-9*b),b)

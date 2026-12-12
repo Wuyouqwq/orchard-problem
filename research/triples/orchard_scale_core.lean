@@ -1,7 +1,7 @@
 import triples.orchard_scale_cost
 import triples.orchard_scale_data
 
-/- Price-nine payments at 246..260. Each three-size block has its
+/- Price-nine payments at 243..260. Each three-size block has its
    own reference demand and cap on the largest smooth curve. -/
 namespace OrchardScale
 open OrchardRange (Profile)
@@ -13,15 +13,17 @@ set_option maxHeartbeats 320000000
 set_option maxRecDepth 64000
 
 def refN (n : Int) : Int := 3*(n/3)+1
-def frames : List Int := [247,250,253,256,259]
+def frames : List Int := [244,247,250,253,256,259]
 def second (n a : Int) : Int := (J2 n / 2 - a*(n-a) - 162)/(a-9)
 def limit (q : Box) (a : Int) : Int :=
   (ints (q.ref-1) q.last).foldl (fun v n =>
     (ints q.loX q.hiX).foldl (fun w x =>
       max w ((J2 n-2*a*(n-a)-2*residual n a x)/9)) v) 0
 
-def startAt (cut a : Int) := if 148 ≤ a then cut+1 else 33
-def key (a : Int) : Int := if a ≤ 87 then 0 else a
+def low (n : Int) : Int := if n ≤ 245 then 86 else 88
+def pivot (n : Int) : Int := if n ≤ 245 then 143 else 148
+def startAt (n a : Int) := if pivot n ≤ a then xend n+1 else 33
+def key (n a : Int) : Int := if a < low n then 0 else a
 
 def sizeOK (q : Box) (a : Int) : Bool :=
   let N := ints (q.ref-1) q.last
@@ -38,10 +40,10 @@ def payable (q : Box) : Bool :=
   q.parts.all (fun r => decide (1800 ≤ r.price ∧ r.price ≤ 2700 ∧
     0 ≤ r.reserve ∧ 0 ≤ r.tax)) &&
   (if q.firstA = 0 then
-     decide (q.lastA = 0 ∧ q.top = 87) &&
+     decide (q.lastA = 0 ∧ q.top = low q.ref-1) &&
        q.parts.all (fun r => decide (r.reserve = 0 ∧ r.tax = 0))
    else
-     decide (88 ≤ q.firstA ∧ q.firstA ≤ q.lastA ∧ q.lastA ≤ largest q.ref ∧
+     decide (low q.ref ≤ q.firstA ∧ q.firstA ≤ q.lastA ∧ q.lastA ≤ largest q.ref ∧
        9*q.last < q.firstA*q.firstA) && (ints q.firstA q.lastA).all (sizeOK q))
 
 def shifted (n : Int) : Bool :=
@@ -51,9 +53,9 @@ def shifted (n : Int) : Bool :=
       200*(n*n-45*n+266)-1800*(19*n-142)+(8800+19*1800)*delta n +
       200*OrchardCredit.off n*(n-4-delta n))
 
-theorem shifted_checked : (ints 246 260).all shifted = true := by decide +kernel
+theorem shifted_checked : (ints 243 260).all shifted = true := by decide +kernel
 
-theorem first_shift (n p : Int) (hl : 246 ≤ n) (hu : n ≤ 260) (hp : 1800 ≤ p) :
+theorem first_shift (n p : Int) (hl : 243 ≤ n) (hu : n ≤ 260) (hp : 1800 ≤ p) :
     let N := max n (refN n)
     200*(N*N-45*N+266+gain (refN n))-p*(19*N-142) ≤
       200*(n*n-45*n+266)-p*(19*n-142)+(8800+19*p)*delta n +
@@ -78,13 +80,14 @@ def passes (q : Box) : Bool :=
     below ensure that every box and every actual size has a block. -/
 def frameOK (N : Int) : Bool :=
   boxes.all (fun q => decide (q.ref ≠ N) || passes q) &&
-    (0 :: ints 88 (largest N)).all (fun a =>
-      coverX a N (N+1) boxes (startAt (xend N) a))
+    (0 :: ints (low N) (largest N)).all (fun a =>
+      coverX a N (N+1) boxes (startAt N a))
 
 theorem refs_checked : boxes.all (fun q => decide (q.ref ∈ frames)) = true := by decide +kernel
 
-theorem mapped : (ints 246 260).all (fun n =>
-    decide (refN n ∈ frames ∧ largest (refN n) = largest n ∧ xend (refN n) = xend n)) = true := by
+theorem mapped : (ints 243 260).all (fun n =>
+    decide (refN n ∈ frames ∧ largest (refN n) = largest n ∧ low (refN n) = low n ∧
+      pivot (refN n) = pivot n ∧ xend (refN n) = xend n)) = true := by
   decide +kernel
 
 end OrchardScale

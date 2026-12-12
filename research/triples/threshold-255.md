@@ -191,13 +191,14 @@ second-size tests respectively. At $N=\max(n,256)$ subtract
 $9(256-4)=2268$ from each gross reserve for the reference comparison.
 The divisibility term pays for the shift at $255$.
 
-The [scale table](bands_scale.csv) contains 23 new boxes with 76 rows
-followed by the original 28 boxes with 104 rows. The
+The 255–260 part of the [scale table](bands_scale.csv) contains 23
+new boxes with 76 rows followed by the original 28 boxes with 104 rows. The
 [direct verifier](check_mesh_range.py) with `--scale` checks 4,715
 reference comparisons over these two blocks. The
 [independent pass](audit_chain_range.py) recomputes all actual sizes
-from the unrounded prices. The [first three rows](every-scale-n.csv)
+from the unrounded prices. The [rows for 255–257](every-scale-n.csv)
 give 28,296 size cases, 87,288 reserve checks and 6,021 positive
 quadratics. The least positive demand in those three sizes is
 $373/20$. This establishes the numerical extension to 255 under
-the indicated hypotheses. It gives no exclusion at 254.
+the indicated hypotheses. The [next step](threshold-252.md) adds
+252–254. The current scale option verifies all three blocks.

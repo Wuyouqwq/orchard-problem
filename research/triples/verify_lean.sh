@@ -40,8 +40,8 @@ main=(
   scalar range coverage components determinant all
   chain_data chain_rows chain_boxes 270
   losses uniform near near_proof mesh_data mesh_rows mesh_boxes mixed 267
-  weights incidence reserve reduction augment credit_data credit 264 261
-  scale_data scale_cost scale 258 255
+  weights incidence reserve reduction sparse augment credit_data credit 264 261
+  scale_data scale_cost scale 258 255 252
 )
 for part in "${main[@]}"; do
   compile "triples/orchard_$part" "triples/orchard_$part.lean"

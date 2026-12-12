@@ -12,13 +12,14 @@ def bit(w,i):
     return (w>>(i%6))&1
 
 
-def corners(H,cover,complement=False,pentagon=False,refined=False):
+def corners(H,cover,complement=False,pentagon=False,refined=False,free=False):
+    require(not free or refined)
     require(not refined or (pentagon and (not cover or H==Q(9,2))))
     s=(H-3)/4
     if cover:
         q=H/2
         r=q-s
-        bonus=(2*s if refined else s)+Q(1,2) if pentagon else s
+        bonus=Q(3,2) if free else (2*s if refined else s)+Q(1,2) if pentagon else s
         R=3+2*(H-2)+1+q+r
         U=3+(H-2)/2+r
         require(H in (Q(4),Q(9,2)) and q>=2 and H>=4 and 2*s<=q)
@@ -29,7 +30,7 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
         q=(H-2)/2
         s=(H-5)/4
         r=q-s
-        bonus=r+Q(3,2)*refined if pentagon else s if complement else s-Q(3,2)
+        bonus=r+Q(3,2)*(refined+free) if pentagon else s if complement else s-Q(3,2)
         R=3+2*(H-2)+q+r
         U=3+(H-2)/2+r
         T=H+1+(q if pentagon else max(r+3,q))
@@ -45,7 +46,7 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
         else:
             require(8*s-4*(s+bonus)>=6)
         require(q>=Q(9,2) and H+1+q<=T)
-        require(3+3*(H-2)/2+q+r/2+Q(3,2)<=R-bonus)
+        require(3+3*(H-2)/2+q+r/2+Q(3,2)<=R-(bonus/2 if free else bonus))
         require(H+1+2*r<=R-bonus and U<=T)
     G=3+3*(H-2)/2+r
     P=R-G
@@ -58,7 +59,13 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
     A=1+G+T-F
     B1=1-R+2*G-F
     require(3<=U<=T<=G and G<=R-bonus)
-    if refined:
+    if free:
+        require(2*(G-T)>=bonus and G-U>=bonus and G-T+2*s>=bonus)
+        if not cover:
+            split=3+3*q+q+r/2+Q(3,2)
+            require(split+bonus/2<=R and split-q+r/2+bonus<=R)
+            require(8*s>=6*s+3)
+    elif refined:
         # A single remaining loss must be a middle ray. Two isolated G
         # letters then pay at most r unless one needs the three-D rule.
         require(2*(G-T)>=bonus and G-U>=bonus and G-(H+1+r)>=bonus)
@@ -74,6 +81,7 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
     require(B>=D>=unused and B>=Q0>=unused and d>=0)
     require(A>=max(B1,G) and A+T/2>=2*max(B1,G))
     single=(Q(13,8) if cover else D-Q(3,2)) if refined else Q(3,2) if cover else D
+    if free:single=Q(7,4) if cover else D-3
     double=2*D-single
     require(double>=single>=unused and 2*single+2*double==4*D)
     minslack=(10**9,)
@@ -100,7 +108,8 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
                 # are opposite. An unjoined end costs at most six directions.
                 require(total+3<=R*f.bit_count(),H,f,'common end')
     print('H, R, G, F, minimum mask slack',H,R,G,F,minslack[0])
-    for f in range(2,5): require(1-f*R+G+4*bonus+f*d<=F,H,f)
+    ordinary=max(G+2*bonus,4*bonus) if free else G+4*bonus
+    for f in range(2,5): require(1-f*R+ordinary+f*d<=F,H,f)
     require(1-R+2*G-2*B==F and 1-R+G+T/2-Q0-bonus==F and 1-R+T-bonus<=F)
     require(1+G-4*D==F and P>=single and 3+2*single<=R and U+B+single<=R)
     require((R-T if refined else P)-single>=bonus/2)
@@ -108,7 +117,10 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
     require(2*B+T-R<=3*R/5 and 2*B+T-R<=G)
     alpha=8*R+2*F
 
-    if refined:
+    if free:
+        if cover:require(alpha==Q(377,4) and 4*alpha+24*R==692)
+        else:require(alpha==19*H-6 and 4*alpha+24*R==142*H-66)
+    elif refined:
         if cover:require(alpha==Q(379,4) and 4*alpha+24*R==694)
         else:require(alpha==19*H-3 and 4*alpha+24*R==142*H-54)
     elif pentagon:
@@ -128,11 +140,11 @@ def corners(H,cover,complement=False,pentagon=False,refined=False):
         lin=8*R-2*(A+max(G,B1))
         def deduction(i):return (alpha-2)*comb(i,2)+lin*i-24*R
         rate=(74 if pentagon else 76) if H==4 else 75
-        require(deduction(4)>=((370 if pentagon else 384) if H==4 else 399 if refined else 400))
+        require(deduction(4)>=((370 if pentagon else 384) if H==4 else 392 if free else 399 if refined else 400))
         require(lin>=0 and alpha-2>=rate and deduction(5)>=10*rate)
         print('deduction',alpha-2,lin,-24*R,'at 4 and 5',deduction(4),deduction(5))
         return
-    for high,p in [(257 if refined else 305,18),(333,20),(383,23),(480,26),(700,34),(1399,50)]:
+    for high,p in [(254 if free else 257 if refined else 305,18),(333,20),(383,23),(480,26),(700,34),(1399,50)]:
         if pentagon and high>305:continue
         if 2*H<p+4:continue
         z=max(0,max(min((82-p)*m,high-4-p*m) for m in range(1,high)))
@@ -158,4 +170,7 @@ if __name__=='__main__':
     print('Single missing ray, n=255..257')
     corners(Q(9,2),True,True,True,True)
     for p in (18,27):corners(2+Q(p,2),False,True,True,True)
+    print('Unused singleton ends, n=252..254')
+    corners(Q(9,2),True,True,True,True,True)
+    for p in (18,27):corners(2+Q(p,2),False,True,True,True,True)
     print('local costs, ray masks and line deductions OK')

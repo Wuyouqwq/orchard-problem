@@ -178,5 +178,6 @@ Run either script with the option `--scale`.
 No general-position assumption is used. All numerical conclusions
 are conditional on the stated geometric and combinatorial reductions.
 The [next step](threshold-255.md) treats $255,256,257$ with different
-prices. Both blocks are included by the current scale option. The
-counts above refer only to the second block.
+prices. The [252 extension](threshold-252.md) adds three more sizes.
+The scale option verifies all three blocks. The counts above refer to
+258–260.

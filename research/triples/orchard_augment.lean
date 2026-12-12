@@ -1,4 +1,5 @@
 import triples.orchard_near_proof
+import triples.orchard_sparse
 
 /- Restore all holes at once. Melchior's inequality on the augmented
    real configuration turns a triple through a hole into a debit.
@@ -33,13 +34,24 @@ theorem augmented (u l r y q t z f D b n ans : Int)
 
 def W (m : Int) : Int := if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
 def price8 (n : Int) : Int :=
-  if n ≤ 260 then (766*(n-OrchardNear.bonus n)-5576)/9
+  if n ≤ 254 then 84*(n-OrchardNear.bonus n)-616
+  else if n ≤ 260 then (766*(n-OrchardNear.bonus n)-5576)/9
   else if n ≤ 263 then 86*(n-OrchardNear.bonus n)-626 else J8 n
 
 /-- The price-nine cover pays 9/8 per covered mixed direction at
     internal pivots. Only nontriple directions lose the eighth. -/
-theorem scaled_price (n m k S b v g w J : Int) (hu : n ≤ 260)
+theorem scaled_price (n m k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 260)
     (hprice : 2*J ≤ 191*(n-OrchardNear.bonus n)-1394)
+    (hnon : g+2*w ≤ E n) (hw : 0 ≤ w)
+    (hcover : 40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
+    40*m*k+45*S+360*b+36*v ≤ 45*price8 n := by
+  unfold price8
+  rw [ite_eq_right (show ¬ n ≤ 254 by omega), ite_eq_left hu]
+  unfold E at hnon
+  omega
+
+theorem first_price (n m k S b v g w J : Int) (hu : n ≤ 254)
+    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
     (hnon : g+2*w ≤ E n) (hw : 0 ≤ w)
     (hcover : 40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     40*m*k+45*S+360*b+36*v ≤ 45*price8 n := by
@@ -52,19 +64,33 @@ def minimum (n k : Int) := max 0 (k*(n-k-k+1))
 
 /-- Keep the dependence on the internal nontriple count until the
     last elimination. The factor 17 comes from 9 minus one half. -/
-def available (n k : Int) := 2*(759*(n-OrchardNear.bonus n)-5556)-minimum n k
+def available (n k : Int) :=
+  2*(if n ≤ 254 then 755*(n-OrchardNear.bonus n)-5540
+     else 759*(n-OrchardNear.bonus n)-5556)-minimum n k
 
 def charge (n k S b v : Int) : Prop :=
-  if n ≤ 257 then 80*(n-k)*k+85*S+720*b+72*v ≤ 5*available n k
+  if (255 ≤ n ∨ 55 ≤ k) ∧ n ≤ 257 then 80*(n-k)*k+85*S+720*b+72*v ≤ 5*available n k
   else 40*(n-k)*k+45*S+360*b+36*v ≤ 45*price8 n
 
-theorem internal_price (n k S b v g w J : Int) (hu : n ≤ 257)
+theorem internal_price (n k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 257)
     (hprice : 4*J ≤ 379*(n-OrchardNear.bonus n)-2776)
     (hbad : g+2*w ≤ E n) (hS : minimum n k+g ≤ S)
     (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     charge n k S b v := by
   unfold charge available
-  rw [ite_eq_left hu]
+  rw [ite_eq_left (And.intro (Or.inl hl) hu), ite_eq_right (show ¬n ≤ 254 by omega)]
+  unfold E at hbad
+  rw [Int.mul_assoc 40 (n-k) k] at hcover
+  rw [Int.mul_assoc 80 (n-k) k]
+  omega
+
+theorem sparse_price (n k S b v g w J : Int) (hk : 55 ≤ k) (hu : n ≤ 254)
+    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
+    (hbad : g+2*w ≤ E n) (hS : minimum n k+g ≤ S)
+    (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
+    charge n k S b v := by
+  unfold charge available
+  rw [ite_eq_left (And.intro (Or.inr hk) (show n ≤ 257 by omega)), ite_eq_left hu]
   unfold E at hbad
   rw [Int.mul_assoc 40 (n-k) k] at hcover
   rw [Int.mul_assoc 80 (n-k) k]
@@ -72,7 +98,7 @@ theorem internal_price (n k S b v g w J : Int) (hu : n ≤ 257)
 
 def bound (n k : Int) : Int :=
   let m := n-k
-  if n ≤ 257 then ((available n k-16*m*k)*W m-2160*m*(m-1))/(17*W m-2160)
+  if (255 ≤ n ∨ 55 ≤ k) ∧ n ≤ 257 then ((available n k-16*m*k)*W m-2160*m*(m-1))/(17*W m-2160)
   else ((9*price8 n-8*m*k)*W m-1080*m*(m-1))/(9*(W m-120))
 
 theorem eliminate (n k S b v L : Int) (hw : 450 ≤ W (n-k)) (hv : 0 ≤ v)
@@ -100,7 +126,8 @@ theorem eliminate (n k S b v L : Int) (hw : 450 ≤ W (n-k)) (hv : 0 ≤ v)
 def omitted (n k : Int) := min (E n) (bound n k-minimum n k)
 def cap (n k : Int) := n-k+min (bound n k) ((n-k)*k+E n)
 def M (n k : Int) :=
-  (if n ≤ 255 then 130 else if n ≤ 257 then 131 else if n ≤ 260 then 132 else 133) - k
+  (if n ≤ 252 then 128 else if n ≤ 254 then 129 else if n ≤ 255 then 130 else if n ≤ 257 then 131 else if n ≤ 260 then 132 else 133) - k
+def omittedTail (n : Int) := if n ≤ 254 then 7 else 8
 def rad (n k : Int) := (n-k-5)*M n k / (n-k-5-M n k)
 def base (m k : Int) := m*k-k*k-9*m-3*k+13
 
@@ -109,18 +136,20 @@ def scan (n k : Int) : Bool :=
   let v := rad n k
   let d := cap n k
   let e := omitted n k
-  decide (194 ≤ m ∧ 45 ≤ k ∧ k ≤ 64 ∧ 4*k+4 ≤ n ∧ d < (m-5)*(m-10) ∧
-      0 ≤ e ∧ e < 6*(m-8-d/m-k-1) ∧ 0 < v ∧ 0 < base m k ∧
-      0 < base m k+v*(2*m-3*k-28-2*v)) &&
-    (numbers (M n k+1) (m-9)).all
-      (fun x => decide (d < x*(m-x) ∨ e < (x-2*k-2)*(m-x)))
+  decide (191 ≤ m ∧ 44 ≤ k ∧ k ≤ 64 ∧ 4*k+4 ≤ n ∧ d < (m-5)*(m-10) ∧
+      0 ≤ e ∧ e < 6*(m-omittedTail n-d/m-k-1) ∧ 0 < v ∧ 0 < base m k ∧
+      0 < base m k+v*(2*m-3*k-28-2*v) ∧
+      0 ≤ M n k ∧ 2*M n k < m-omittedTail n) &&
+    (numbers (M n k+1) (m-omittedTail n-1)).all
+      (fun x => decide (d < x*(m-x) ∨ e < (x-2*k-2)*(m-x)) ||
+        (decide (n ≤ 254) && OrchardSparse.test n k x))
 
 def test (n k : Int) : Bool :=
   let m := n-k
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 255 266).all (fun n =>
+theorem checked : (numbers 252 266).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
 structure Cover (n k d g : Int) : Prop where
@@ -128,7 +157,7 @@ structure Cover (n k d g : Int) : Prop where
     S ≤ (n-k)*k+E n ∧ 0 ≤ v ∧ charge n k S b v ∧
     (n-k)*(n-k-1) ≤ L+S ∧ 15*L ≤ W (n-k)*b+45*v ∧ d ≤ n-k+S
 
-theorem classify (n k d g : Int) (hl : 255 ≤ n) (hu : n ≤ 266)
+theorem classify (n k d g : Int) (hl : 252 ≤ n) (hu : n ≤ 266)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -152,28 +181,32 @@ theorem classify (n k d g : Int) (hl : 255 ≤ n) (hu : n ≤ 266)
 
 theorem gap (n k x : Int) (ht : scan n k = true)
     (hd : x*(n-k-x) ≤ cap n k)
-    (he : (x-2*k-2)*(n-k-x) ≤ omitted n k) :
-    x ≤ M n k ∨ n-k-8 ≤ x := by
+    (he : (x-2*k-2)*(n-k-x) ≤ omitted n k)
+    (hs : n ≤ 254 → 191 ≤ n-k → n-k ≤ 195 → 64 ≤ n-k-x → n-k-x ≤ 71 →
+      OrchardSparse.Account n k x) :
+    x ≤ M n k ∨ n-k-omittedTail n ≤ x := by
   apply Classical.byContradiction
   intro hh
-  have := of_decide_eq_true (List.all_eq_true.mp (Bool.and_eq_true_iff.mp ht).2 x
-    (belongs (by omega) (by omega)))
-  omega
+  have h := List.all_eq_true.mp (Bool.and_eq_true_iff.mp ht).2 x
+    (belongs (by omega) (by omega))
+  rcases Bool.or_eq_true_iff.mp h with g|g
+  · have := of_decide_eq_true g
+    omega
+  obtain ⟨hn,hq⟩ := Bool.and_eq_true_iff.mp g
+  apply OrchardSparse.exclude _ _ _ hq
+  unfold OrchardSparse.test at hq
+  dsimp only at hq
+  have := of_decide_eq_true hq
+  exact hs (of_decide_eq_true hn) (by omega) (by omega) (by omega) (by omega)
 
-theorem reinsertion (n k s r : Int) (hl : 255 ≤ n) (ht : scan n k = true)
+theorem reinsertion (n k s r : Int) (ht : scan n k = true)
     (hs : 0 ≤ s) (hs' : s ≤ 5) (hr : 0 ≤ r)
     (havg : (n-k-s)*r ≤ (n-k-s+r)*M n k) : 0 < margin (n-k-s) (k+s) r := by
   let m := n-k
   let v := rad n k
-  obtain ⟨hm,hk,hk',hfour,_,_,_,hv,hb,hv'⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
+  obtain ⟨hm,hk,hk',hfour,_,_,_,hv,hb,hv',h₀,hsmall⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
   have hm' : m = n-k := rfl
-  have h₀ : 130-k ≤ M n k ∧ M n k ≤ 133-k := by
-    unfold M
-    split
-    · omega
-    · split
-      · omega
-      · split <;> omega
+  have ht' : 7 ≤ omittedTail n := by unfold omittedTail; split <;> omega
   have h₁ : r ≤ v := by
     apply (Int.le_ediv_iff_mul_le (show 0 < n-k-5-M n k by omega)).2
     by_cases small : r ≤ M n k
@@ -205,6 +238,8 @@ theorem reinsertion (n k s r : Int) (hl : 255 ≤ n) (ht : scan n k = true)
 end OrchardAugment
 #print axioms OrchardAugment.augmented
 #print axioms OrchardAugment.scaled_price
+#print axioms OrchardAugment.first_price
+#print axioms OrchardAugment.sparse_price
 #print axioms OrchardAugment.internal_price
 #print axioms OrchardAugment.eliminate
 #print axioms OrchardAugment.checked

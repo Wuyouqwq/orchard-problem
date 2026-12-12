@@ -10,7 +10,7 @@ theorem exclude_from_255 (n : Int) (hn : 255 ≤ n) : ¬ Input n := by
   · exact exclude_from_258 _ old
   unfold Input
   rw [ite_eq_left (by omega)]
-  exact first_exclusion _ hn (by omega)
+  exact first_exclusion _ (by omega) (by omega)
 
 theorem conditional_upper_255 (n triples : Int) (hn : 255 ≤ n)
     (reduction : n*(n-3)/6+1 < triples → Input n) :

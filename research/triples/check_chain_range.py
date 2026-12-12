@@ -33,11 +33,12 @@ def bound(n,a,x,scaled=False):
     hit=0 if x==33 else x
     mixed=max(0,a*k-k*(k-1))
     f=max(a*phi,(a-9)*hit+9*phi,mixed+(a*k-mixed+x-9)//(x-8))
-    require(phi<=54 and k<=191 and 4*phi<=399 and a*phi<=75*comb(17,2))
+    require(phi<=54 and k<=191 and 4*phi<=392 and a*phi<=75*comb(17,2))
     require(k<=(x-8)*phi and x>=33)
     d=2*(n%3==0)
     budget=(191*(n-d)-1394 if scaled else 193*(n-d)-1402)
     if scaled and n<=257:budget=(379*(n-d)-2776)//2
+    if scaled and n<=254:budget=(377*(n-d)-2768)//2
     return (budget-2*a*k-2*f)//9
 
 
@@ -45,6 +46,7 @@ def top2(n,a,scaled=False):
     d=2*(n%3==0)
     budget=(191*(n-d)//2-697 if scaled else 193*(n-d)//2-701)
     if scaled and n<=257:budget=(379*(n-d)-2776)//4
+    if scaled and n<=254:budget=(377*(n-d)-2768)//4
     return (budget-a*(n-a)-162)//(a-9)
 
 

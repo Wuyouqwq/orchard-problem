@@ -14,6 +14,7 @@ for a,g,m,w in read_csv("curves_mesh.csv"):
 
 def budget(n):
     b=n-2*(n%3==0)
+    if n<=254:return (377*b-2768)//2
     if n<=257:return (379*b-2776)//2
     return 191*b-1394 if n<=260 else 193*b-1402
 
@@ -60,7 +61,7 @@ def cost(a,l,r,N,HIGH):
     def value(n):
         delta=2*(n%3==0)
         Z=n*n-3*a*(n-a)-4-delta
-        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257))
+        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257)+(n<=254))
         return 12*Z-7*H
     loss=max(value(n) for n in range(N-1,HIGH+1))
     mix=loss*np.maximum.reduce([(w-p*m)/(5*w+174*m) for m,w in PP[a] if m])
@@ -76,7 +77,7 @@ def generate(N,HIGH,u,v,lx,rx):
     x=T[cap]-shift
     h=T[cap]-9
     reserve=np.ceil(np.maximum.reduce([cost(a,lx,rx,N,HIGH) for a in range(u,v+1)])-1.e-6) if u else 0*p
-    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258))
+    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258)+(N<255))
     D=2*N-45-9.5*p
     force=h[None,:]*E[:,cap]
     tlim=np.min(np.where(force>0,x[None,:]-np.sqrt(force / D[:,None]),1e5),axis=1)
@@ -124,7 +125,7 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    ans+=part(88,147,33,40)+part(88,155,41,160) if N<=259 else part(90,153,33,42)+part(90,160,43,160)
+    ans+=part(88,147,33,40)+part(88,153 if N==253 else 155,41,160) if N<=259 else part(90,153,33,42)+part(90,160,43,160)
     print('frame',N,H,len(ans),sum(map(len,ans)),guess.cache_info(),flush=True)
     guess.cache_clear()
     cost.cache_clear()
@@ -136,7 +137,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scale',action='store_true')
     scaled=parser.parse_args().scale
-    frames=((256,257),(259,260)) if scaled else ((262,263),(265,266))
+    frames=((253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
     rows=[row for frame in frames for box in boxes(*frame) for row in box]
     path=Path(__file__).with_name('bands_scale.csv' if scaled else 'bands_credit.csv')
     with path.open('w',newline='',encoding='ascii') as f:

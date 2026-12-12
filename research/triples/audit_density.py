@@ -1,4 +1,4 @@
-"""Replay the integer orbit counts for intermediate overlaps at 249..251.
+"""Replay the integer orbit counts for intermediate overlaps at 246..251.
 
 Use the actual cardinalities in the split and complete models. Combine
 path counts by dynamic programming instead of isolating one large class.
@@ -79,7 +79,8 @@ def overlap(n,k,x,M,d,g):
     U=k*(m-k+1)
     S=max(x*y-m,U+max(0,(x-2*k-2)*y))
     Qn=n-2*(n%3==0)
-    left=Q(377*Qn,4)-692-m*k-Q(9*S,8)+Q(2*(Qn-4)+S-U,16)
+    price=Q(185*Qn,2)-685 if n<249 else Q(377*Qn,4)-692
+    left=price-m*k-Q(9*S,8)+Q(2*(Qn-4)+S-U,16)
     check(0<=left//9<=280 and 3*Q(17,16)>Q(9,10))
     diff,b=min((m*(m-1)-S-8*b-best[b]-3*Q(10,9)*(left-9*b),b)
                for b in range(left//9+1))

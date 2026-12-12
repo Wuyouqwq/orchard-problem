@@ -1,6 +1,7 @@
 # Two missing rays and the conditional threshold 249
 
 The [numerical exclusion](orchard_249.lean) covers $n\ge249$.
+See the [246 extension](threshold-246.md) for the next three sizes.
 Here we take up $249,250,251$. Write $\delta=2[3\mid n]$ and $Q=n-\delta$.
 We keep the [nine-unit price at 252](threshold-252.md), including
 $\overline{J_9}\le377Q/4-692-392t_4-75X$ and the payment for at most

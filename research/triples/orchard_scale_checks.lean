@@ -1,0 +1,26 @@
+import triples.orchard_scale_core
+
+namespace OrchardScale
+set_option maxHeartbeats 150000000
+set_option maxRecDepth 64000
+
+theorem checked247 : frameOK 247 = true := by decide +kernel
+#print axioms OrchardScale.checked247
+
+theorem checked250 : frameOK 250 = true := by decide +kernel
+#print axioms OrchardScale.checked250
+
+theorem checked253 : frameOK 253 = true := by decide +kernel
+#print axioms OrchardScale.checked253
+
+theorem checked256 : frameOK 256 = true := by decide +kernel
+#print axioms OrchardScale.checked256
+
+theorem checked259 : frameOK 259 = true := by decide +kernel
+#print axioms OrchardScale.checked259
+
+theorem frames_checked : frames.all frameOK = true := by
+  simp [frames, checked247, checked250, checked253, checked256, checked259]
+
+end OrchardScale
+#print axioms OrchardScale.frames_checked

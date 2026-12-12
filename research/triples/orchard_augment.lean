@@ -34,7 +34,8 @@ theorem augmented (u l r y q t z f D b n ans : Int)
 
 def W (m : Int) : Int := if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
 def price8 (n : Int) : Int :=
-  if n ≤ 254 then 84*(n-OrchardNear.bonus n)-616
+  if n ≤ 248 then (742*(n-OrchardNear.bonus n)-5480)/9
+  else if n ≤ 254 then 84*(n-OrchardNear.bonus n)-616
   else if n ≤ 260 then (766*(n-OrchardNear.bonus n)-5576)/9
   else if n ≤ 263 then 86*(n-OrchardNear.bonus n)-626 else J8 n
 
@@ -46,12 +47,12 @@ theorem scaled_price (n m k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 260)
     (hcover : 40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     40*m*k+45*S+360*b+36*v ≤ 45*price8 n := by
   unfold price8
-  rw [ite_eq_right (show ¬ n ≤ 254 by omega), ite_eq_left hu]
+  rw [ite_eq_right (show ¬ n ≤ 248 by omega), ite_eq_right (show ¬ n ≤ 254 by omega), ite_eq_left hu]
   unfold E at hnon
   omega
 
-theorem first_price (n m k S b v g w J : Int) (hu : n ≤ 254)
-    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
+theorem paired_price (n m k S b v g w J : Int) (hu : n ≤ 248)
+    (hprice : 4*J ≤ 370*(n-OrchardNear.bonus n)-2740)
     (hnon : g+2*w ≤ E n) (hw : 0 ≤ w)
     (hcover : 40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     40*m*k+45*S+360*b+36*v ≤ 45*price8 n := by
@@ -60,12 +61,23 @@ theorem first_price (n m k S b v g w J : Int) (hu : n ≤ 254)
   unfold E at hnon
   omega
 
+theorem first_price (n m k S b v g w J : Int) (hl : 249 ≤ n) (hu : n ≤ 254)
+    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
+    (hnon : g+2*w ≤ E n) (hw : 0 ≤ w)
+    (hcover : 40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
+    40*m*k+45*S+360*b+36*v ≤ 45*price8 n := by
+  unfold price8
+  rw [ite_eq_right (by omega), ite_eq_left hu]
+  unfold E at hnon
+  omega
+
 def minimum (n k : Int) := max 0 (k*(n-k-k+1))
 
 /-- Keep the dependence on the internal nontriple count until the
     last elimination. The factor 17 comes from 9 minus one half. -/
 def available (n k : Int) :=
-  2*(if n ≤ 254 then 755*(n-OrchardNear.bonus n)-5540
+  2*(if n ≤ 248 then 741*(n-OrchardNear.bonus n)-5484
+     else if n ≤ 254 then 755*(n-OrchardNear.bonus n)-5540
      else 759*(n-OrchardNear.bonus n)-5556)-minimum n k
 
 def charge (n k S b v : Int) : Prop :=
@@ -78,19 +90,31 @@ theorem internal_price (n k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 257)
     (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     charge n k S b v := by
   unfold charge available
-  rw [ite_eq_left (And.intro (Or.inl hl) hu), ite_eq_right (show ¬n ≤ 254 by omega)]
+  rw [ite_eq_left (And.intro (Or.inl hl) hu), ite_eq_right (show ¬n ≤ 248 by omega), ite_eq_right (show ¬n ≤ 254 by omega)]
   unfold E at hbad
   rw [Int.mul_assoc 40 (n-k) k] at hcover
   rw [Int.mul_assoc 80 (n-k) k]
   omega
 
-theorem sparse_price (n k S b v g w J : Int) (hk : 55 ≤ k) (hu : n ≤ 254)
-    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
+theorem paired_internal (n k S b v g w J : Int) (hk : 55 ≤ k) (hu : n ≤ 248)
+    (hprice : 4*J ≤ 370*(n-OrchardNear.bonus n)-2740)
     (hbad : g+2*w ≤ E n) (hS : minimum n k+g ≤ S)
     (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
     charge n k S b v := by
   unfold charge available
   rw [ite_eq_left (And.intro (Or.inr hk) (show n ≤ 257 by omega)), ite_eq_left hu]
+  unfold E at hbad
+  rw [Int.mul_assoc 40 (n-k) k] at hcover
+  rw [Int.mul_assoc 80 (n-k) k]
+  omega
+
+theorem sparse_price (n k S b v g w J : Int) (hk : 55 ≤ k) (hl : 249 ≤ n) (hu : n ≤ 254)
+    (hprice : 4*J ≤ 377*(n-OrchardNear.bonus n)-2768)
+    (hbad : g+2*w ≤ E n) (hS : minimum n k+g ≤ S)
+    (hcover : 40*(n-k)*k+45*S+360*b+36*v ≤ 40*J+5*(g+w)) :
+    charge n k S b v := by
+  unfold charge available
+  rw [ite_eq_left (And.intro (Or.inr hk) (show n ≤ 257 by omega)), ite_eq_right (by omega), ite_eq_left hu]
   unfold E at hbad
   rw [Int.mul_assoc 40 (n-k) k] at hcover
   rw [Int.mul_assoc 80 (n-k) k]
@@ -238,6 +262,8 @@ theorem reinsertion (n k s r : Int) (ht : scan n k = true)
 end OrchardAugment
 #print axioms OrchardAugment.augmented
 #print axioms OrchardAugment.scaled_price
+#print axioms OrchardAugment.paired_price
+#print axioms OrchardAugment.paired_internal
 #print axioms OrchardAugment.first_price
 #print axioms OrchardAugment.sparse_price
 #print axioms OrchardAugment.internal_price

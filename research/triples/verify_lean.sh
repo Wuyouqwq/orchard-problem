@@ -41,10 +41,12 @@ main=(
   chain_data chain_rows chain_boxes 270
   losses uniform near near_proof mesh_data mesh_rows mesh_boxes mixed 267
   weights incidence reserve reduction sparse augment density credit_data credit 264 261
-  scale_data scale_cost scale 258 255 252 249
+  scale_data scale_cost scale_core scale_checks scale 258 255 252 249 246
 )
 for part in "${main[@]}"; do
-  compile "triples/orchard_$part" "triples/orchard_$part.lean"
+  options=()
+  if [[ "$part" == scale_checks ]]; then options=(-j1); fi
+  compile "triples/orchard_$part" "triples/orchard_$part.lean" "${options[@]}"
 done
 if ((history)); then
   compile orchard_descent orchard_descent.lean

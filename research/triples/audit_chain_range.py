@@ -1,4 +1,4 @@
-"""Recheck each size 243..281 without imports from other project files.
+"""Recheck each size 240..281 without imports from other project files.
 
 In particular this does not assume monotonicity in n, the transformed polynomial,
 a particular division rounding convention, or the reference partition.
@@ -67,6 +67,7 @@ def inspected(n,a,x):
     if n<255:budget2-=n0-4
     if n<249:budget2-=Q(7,2)*(n0-4)
     if n<246:budget2-=Q(n0-4,2)
+    if n<243:budget2-=Q(3,2)*(n0-4)-18
     cap=max(0,(budget2-2*payment)//9)
     must(9*(cap+1)+2*payment>budget2)
     if cap>0:must(9*cap+2*payment<=budget2)
@@ -138,7 +139,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
     @cache
     def at_eighteen(n,a):
         Z=a*(a-1)+(n-a)*(n-a-1)-a*(n-a)+n-4-2*(n%3==0)
-        H=n*(n-1)-(n-4-2*(n%3==0))*((197 if n<249 else 200 if n<252 else 203 if n<255 else 206 if n<258 else 209 if n<264 else 212) if credit else 215)+24*Q(11*11-7,4)
+        H=n*(n-1)-(n-4-2*(n%3==0))*((194 if n<243 else 197 if n<249 else 200 if n<252 else 203 if n<255 else 206 if n<258 else 209 if n<264 else 212) if credit else 215)+24*Q(11*11-7,4)-36*(n<243)
         return Z,H
 
     @cache
@@ -183,6 +184,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
         if n<255:raw-=Q(q-4,2)
         if n<249:raw-=Q(7,4)*(q-4)
         if n<246:raw-=Q(q-4,4)
+        if n<243:raw-=Q(3,4)*(q-4)-9
         U=k*(a-k+1)
         l=a*(a-1)-U
         rho=Q(3*a-(33 if a>=148 else 23),5)
@@ -192,7 +194,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
         omission=Q(9,8)-9/(rho+8)
         missing=Q(9,10)-27/(rho+8)
         must(omission>Q(1,16) and missing>0)
-        if a>(150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
+        if a>(149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
             must(remain<0,n,a)
             COUNT['large size payment']+=1
             return
@@ -218,9 +220,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
         must(upper<H,n,a,upper,H)
         COUNT['direct bounds']+=1
 
-    for n in (range(243,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
+    for n in (range(240,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
         start=86 if n<246 else 88 if scale else 90
-        upper=150 if n<249 else 154 if n<252 else 153 if n<255 else 155
+        upper=149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155
         picked=[r for r in rows if r[0]-1<=n<=r[1]]
         cases=Counter()
         raw=0
@@ -259,9 +261,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 must(left==edge<right)
                 edge=right
                 p=Q(price,100)
-                actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4
+                actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((23 if n<243 else 26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4-36*(n<243)
                 # Euler subtracts 24R in the price bound.
-                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
+                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(4941 if n<243 else 4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
                 must(actual-money>=need>0,n,row,need,actual-money)
                 demand.append(need)
                 tested=False

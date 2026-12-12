@@ -5,7 +5,8 @@ Write $\delta=2[3\mid n]$ and $Q=n-\delta$. We keep both systems of
 cuts and the [six-direction prices](threshold-246.md#prices), in
 particular $H_{18}=n^2-198n+1472+197\delta$. The real incidences
 behind the counts and the lower construction are still required.
-See the [review guide](geometry-audit.md).
+See the [review guide](geometry-audit.md). The [240 extension](threshold-240.md)
+also uses this single-class estimate for the smaller smooth sizes.
 
 ## Tightening the cover
 

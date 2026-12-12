@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 252..266.
+"""Independent finite check of the augmented coset proof for 249..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -7,6 +7,7 @@ integer s,r directly. No search for geometric configurations is used.
 from collections import Counter
 from fractions import Fraction as Q
 from audit_sparse import gap
+from audit_density import overlap
 
 if not __debug__:
     raise ValueError('verification requires assertions')
@@ -56,9 +57,9 @@ def check(n, k, count, minima):
             high = z
     d = m+low
     g = min(low-lower,all_bad)
-    tail=7 if n<255 else 8
-    M = (128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
-    assert 2*M < m-tail and m >= 191 and 44 <= k <= 64
+    tail=7 if 252<=n<255 else 8
+    M = (133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
+    assert 2*M < m-tail and m >= (186 if n<252 else 191) and 44 <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -67,19 +68,30 @@ def check(n, k, count, minima):
             result = max(one-d,two-g)
             if result<=0:
                 assert n<=254,(n,k,x,d,g)
-                delta,b=gap(n,k,x)
+                delta,b=overlap(n,k,x,M,d,g) if n<252 else gap(n,k,x)
+                if n<252:count['density']+=1
                 minima['orbit']=min(minima['orbit'],(delta,n,k,x,b))
                 count['orbit exclusions']+=1
                 continue
             minima['gap'] = min(minima['gap'], (result,n,k,x))
     per = m-tail-d//m-k-1
-    assert per > 0 and g//per <= 5
-    assert d < (m-5)*(m-10)
-    for s in range(6):
+    limit=6 if n<252 else 5
+    assert per > 0 and g//per <= limit
+    assert d < (m-limit)*(m-2*limit)
+    for s in range(limit+1):
         u = m-s
         ell = k+s
         for r in range(u*M//(u-M)+1):
             count['outliers and holes'] += 1
+            if n<252:
+                # Cauchy on the two kinds of completion. Minimize over
+                # the interval of permitted failure counts, with no tangent.
+                B=d-2*s*(u-s)
+                if B<0:continue
+                if r and (u+r)*B<=u*u*r and u*u*r*r*(u-M)>2*r*u*u*B-(u+r)*B*B:
+                    continue
+                count['energy survivors']+=1
+                assert r*9*(m-6-M)<=6*d+4*m*M
             # Independent elimination. T(B) may lose D_B. Triple lines
             # involving the outsiders pay through t_2 and t_4 of the
             # augmented set. Drop the nonpositive -(3z-f)/2.
@@ -87,11 +99,15 @@ def check(n, k, count, minima):
             diff = 2*(n*(n-3)+2-six)
             assert diff > 0,(n,k,s,r,diff)
             minima['reinsertion'] = min(minima['reinsertion'],(diff,n,k,s,r))
-            assert r <= (m-5)*M//(m-5-M)
+            if n>=252:assert r <= (m-5)*M//(m-5-M)
     R = (m-5)*M//(m-5-M)
     base = m*k-k*k-9*m-3*k+13
-    assert n-4*k+6-10 >= 0
-    end = min(base, base+R*(2*m-3*k-28-2*R))
+    if n<252:
+        R=(6*d+4*m*M)//(9*(m-6-M))
+        base+=6*min(0,n-4*k-6)
+    else:
+        assert n-4*k+6-10 >= 0
+    end = min(base, base+R*(2*m-3*k-3-5*limit-2*R))
     assert end > 0
     minima['endpoint'] = min(minima['endpoint'],(end,n,k,R))
 
@@ -99,7 +115,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(252,267):
+    for n in range(249,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

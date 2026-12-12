@@ -278,6 +278,64 @@ def free_ends(H,cover):
         count['ordinary sectors']+=1
 
 
+def two_losses(H):
+    """Resolve the remaining exterior masks and all no-request split costs."""
+    q=(H-2)/2
+    s=(H-5)/4
+    r=q-s
+    R=3+5*q+r
+    beta=r+Q(9,2)
+    half=beta/2
+    # An A end has three G neighbors. At two G neighbors the
+    # unpaid part falls by r. Fewer letters cannot leave any debt.
+    def unpaid(g):
+        return max(0,half-[3*q+r,2*q,r,0][g])
+    for a,b in product(range(4),repeat=2):
+        debt=unpaid(a)+unpaid(b)
+        accepted=a==b==3
+        pair=r/2 if accepted else q
+        split=3+3*q+pair+(r+3)/2
+        need(split+debt<=R)
+        # At an intervening vertex with a forced D flank the singleton
+        # costs at most r/2. It can make a further transfer of 3/2.
+        need(3+3*q+pair+r/2+debt+Q(3,2)<=R)
+        count['opposite split accounts']+=1
+    for mask in product((0,1),repeat=7):
+        if all(mask):continue
+        slots=(1,)+mask+(1,)
+        blocks=[slots[i:i+3] for i in range(0,8,2)]
+        losses=[i for i,b in enumerate(blocks) if sum(b)<3]
+        saved=sum([3*q+r,2*q,r,0][sum(b)] for b in blocks)
+        count['two-loss masks']+=1
+        if saved>=beta:continue
+        need(len(losses)<=2 and all(sum(blocks[i])==2 for i in losses))
+        if len(losses)==2 and losses[1]==losses[0]+1:
+            i,j=losses
+            if slots[2*j]==0:
+                # One arrival is certain from the other (full) side.
+                # Permit a second arrival, from the missing apex.
+                for p,t in product((1,2),repeat=2):
+                    need(saved+2*q-(p+t)*r/2>=beta)
+                count['shared missing apex']+=1
+            else:
+                need(blocks[i]==blocks[j]==(1,0,1))
+                # Four consecutive D rays at the shared G letter. No
+                # proposal from either length-two missing block.
+                need(saved+2*(q-(r+3)/2)>=beta)
+                count['adjacent missing middles']+=1
+            continue
+        i=losses[0]
+        need(blocks[i]==(1,0,1))
+        need(i==0 or sum(blocks[i-1])==3)
+        need(i==3 or sum(blocks[i+1])==3)
+        # Just one free end is needed. If the separated pair needs
+        # a reservation, also take 3/2 from the intervening D vertex.
+        for reservation in (0,1):
+            token=r+reservation*Q(3,2)
+            need(saved+2*s+q-token+reservation*Q(3,2)>=beta)
+        count['full neighbors available']+=1
+
+
 if __name__=='__main__':
     defects()
     marks()
@@ -291,4 +349,5 @@ if __name__=='__main__':
     for h in [Q(11),Q(31,2)]:missing_ray(h,False)
     free_ends(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:free_ends(h,False)
+    for h in [Q(11),Q(31,2)]:two_losses(h)
     print('symbolic local checks',dict(count))

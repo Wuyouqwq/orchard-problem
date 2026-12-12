@@ -201,4 +201,4 @@ give 28,296 size cases, 87,288 reserve checks and 6,021 positive
 quadratics. The least positive demand in those three sizes is
 $373/20$. This establishes the numerical extension to 255 under
 the indicated hypotheses. The [next step](threshold-252.md) adds
-252–254. The current scale option verifies all three blocks.
+252–254. The scale option includes all later extensions.

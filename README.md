@@ -8,7 +8,10 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 positive size. A [separate real example](Orchard/NineteenResult.lean)
 attains 52 lines on 19 points, proving that every continuous threshold
 is at least 20. The [real proof guide](docs/formalization/REAL.md)
-explains the exact line count. Run `python -B scripts/verify_real.py --cache`
+explains the exact line count. The [defect and edit lemmas](docs/formalization/DEFECTS.md)
+prove the residue budget for every real violation. For 20-point sets
+retaining at least 16 points of the fixed 19-point example, Lean gives
+an exact maximum of 55. Run `python -B scripts/verify_real.py --cache`
 with Lean 4.36.0 and Lake to build and inspect the declarations.
 
 The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed

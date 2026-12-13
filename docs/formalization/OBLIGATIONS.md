@@ -22,7 +22,7 @@ conjecture by implication.
 | D1-CHART | [Connected](../../Orchard/Chart.lean) | Choose an affine chart avoiding any given finite set of nonzero homogeneous vectors. Prove distinctness under nonproportionality, invariance under nonzero scaling and equivalence of the collinearity tests. |
 | D1-TRIG | [Connected](../../Orchard/CyclicPoints.lean) | Specialize [the cubic identity](../../research/triples/cubic.md) at $\pi j/n$. Derive that distinct triples are collinear exactly when their sum vanishes modulo $n$, and that there is no fourth original. |
 | D1-CYCLE | [Connected](../../Orchard/Lower.lean) | Count ordered solutions, subtract the union of the three coincidence events, prove the three-torsion count and six-to-one line count. Produce a finite real witness of size $n$ and exact value $F(n)$ for every $n>0$. |
-| D2-BUDGET | Draft | From an arbitrary set prove the pair partition, exact defect budget, vertex parity, maximum line cap and cut decompositions. Apply [`pair_budget`](../../research/triples/orchard_components.lean) without assuming its pair equality. |
+| D2-BUDGET | [Connected](DEFECTS.md) | [`Violates.budget`](../../Orchard/Budget.lean) supplies the signed pair equation. [`defects_cut`](../../Orchard/Cuts.lean) and [low degrees](../../Orchard/Sparse.lean) give cut identities, parity, leaves and isolated vertices. The line cap holds at $n\ge7$. |
 | D2-ORDER | Open | Construct the projective dual or antipodal lift, rotations, adjacent intersections, face walks and incidence multiplicities. Handle a pencil, a near-pencil, repeated edges and all infinite directions before using Euler or Melchior. |
 | D2-STARS | Draft | Obtain the six directions, [strips](../descent/one-sided-strips.md), regular vertices and [defect signs](../../research/triples/defect.md) from that same arrangement. |
 
@@ -43,6 +43,8 @@ conjecture by implication.
 | D6-UPPER | Open | Prove the upper bound directly for every finite real set in each covered interval. First close G-TAIL, then the late finite branch, then progressively earlier branches. |
 | D6-MAX | Open | Combine D1-CYCLE and D6-UPPER as an `IsGreatest` assertion and check the type, transitive axioms and clean rebuild. |
 | S-CONSTR | [Connected](REAL.md) | The cyclic lower bound holds at positive sizes. At 19 the separate example gives 52 and implies the threshold lower bound. |
+| S-EDIT | [Connected](DEFECTS.md) | Insertion, deletion, connector corrections and bounds for several edits apply to real configurations. |
+| S19-RETAIN | [Connected](../../Orchard/NineteenRetention.lean) | For each minimum retention from 16 to 19, the greatest triple count among 20-point sets retaining that many points of the specified example is 55. |
 | D7 | Replay and drafts | Close [S-CONSTR, S-CERT and S17–S23](SMALL_CASES.md) separately, with exact constructions, complete classifications and a proved checking procedure. |
 | E-OPT | Open | After formalizing existing results, prove a continuous equality and an actual failure one step below it. The [19-point example](SMALL_CASES.md) only forces $N\ge20$. |
 

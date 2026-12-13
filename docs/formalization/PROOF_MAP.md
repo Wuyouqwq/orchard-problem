@@ -30,7 +30,8 @@ Greatest value F(n) for real S of size n, n ≥ 75
 ```
 
 The [real construction](REAL.md) now discharges the entire existence
-branch and the affine pair partition. [The 19-point obstruction](../../Orchard/NineteenResult.lean)
+branch and the affine pair partition. [The defect counts](DEFECTS.md)
+connect this partition to the residue budget, local degrees and cuts. [The 19-point obstruction](../../Orchard/NineteenResult.lean)
 uses the same line-counting interface. The table describes the required
 steps, including those now proved. See [the ledger](OBLIGATIONS.md)
 for the status of each step.
@@ -42,7 +43,7 @@ for the status of each step.
 | D1-LINE, D1-COUNT | [Definition in the draft](../../README.md) | A pair determines its affine line. Deduplicate as sets of points, then filter by the exact size of the intersection. Prove that no outsider is counted. |
 | D1-CHART, D1-TRIG | [`OrchardRange.cubic_determinant`](../../research/triples/orchard_determinant.lean) holds over a grind commutative ring with three unit-circle equations | Choose a linear coordinate nonzero on the finite set. Prove that affine equality means proportionality and a zero determinant is exactly collinearity in the chart. |
 | D1-CYCLE | [Construction](../../research/triples/cubic.md) and [`OrchardRange.cyclic_count`](../../research/triples/orchard_components.lean) | Count the distinct ordered solutions using a three-torsion count, then pass to unoriented lines. The integer lemma alone only identifies the resulting expression. |
-| D2-BUDGET | [`OrchardRange.pair_budget`](../../research/triples/orchard_components.lean) | Supply $6T+2(O+6y+X)=n(n-1)$, where $X$ sums pairs on lines with at least five originals. A line of size four contributes six pairs to $6y$. |
+| D2-BUDGET | [`Orchard.Violates.budget`](../../Orchard/Budget.lean) uses [`OrchardRange.pair_budget`](../../research/triples/orchard_components.lean) | The real equation is $6T+2(O+6y+X)=n(n-1)$, where $X$ sums pairs on lines with at least five originals. A line of size four contributes six pairs to $6y$. |
 | D2-ORDER | [Defect graph](../../research/triples/defect.md), [order lemmas](../../research/triples/orchard_arc_gap.lean) and [six directions](../../research/triples/six.md) | Real signs, rotation, adjacency, faces, Euler surplus and local propagation. A folded cyclic word requires a geometric lift. |
 | D3-CURVE | [Affine results](../../research/triples/plane.md) and [smooth selection](../../research/triples/orchard_smooth.lean) | Construct the equations, distinguish equal curves, include every smooth original, and cover the reducible alternative. |
 | D3-GROUP | [Finite losses](../../research/triples/orchard_losses.lean), [Dyson transform](../../research/triples/orchard_transform.lean), [branches](../../research/triples/orchard_branches.lean) | Derive the group operation, correct flex and doubling fibres, real projection geometry and every parameter on an actual curve. |

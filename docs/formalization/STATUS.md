@@ -10,6 +10,8 @@
 | Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | No unconditional continuous real-plane threshold has yet been established by the Lean chain. |
 | Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete. The general upper bound remains separate. |
 | Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
+| Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Derive projective rotations, face walks and the price estimates. |
+| Sets retaining at least 16 points of the specified 19 | [Greatest value 55 at size 20](../../Orchard/NineteenRetention.lean) | Does not determine the unrestricted 20-point maximum. |
 | Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. No unconditional Lean proof of these upper bounds is claimed. |
 
 ## Real construction and obstruction
@@ -17,10 +19,12 @@
 The [real entry](../../Orchard.lean) was built from a Git tree export with
 no project build outputs and a new dependency directory, using the pinned
 manifest and official Mathlib cache. The manifest was unchanged.
-[The real verifier](../../scripts/verify_real.py) inspected 31 theorem
+[The real verifier](../../scripts/verify_real.py) inspected 82 theorem
 types and their transitive axioms in a fresh Lean process. All passed.
 The [proof guide](REAL.md) distinguishes the statement for positive sizes,
-the 19-point obstruction and the outstanding maximum problem.
+the 19-point obstruction and the outstanding maximum problem. The
+[defect and retention proofs](DEFECTS.md) use the same real line count.
+The full baseline audit below runs independently of this target.
 
 ## Checks on the 75 baseline and additions
 
@@ -54,11 +58,13 @@ All results below are local unless explicitly marked otherwise.
   preserve the archived LF bytes across platforms.
 
 The forward allocation suite reproduced the three hulls byte for byte
-and passed the additional label checks. The complete serial Std rebuild
-with nine historical routes and the reverse pass are tracked separately.
+and passed the additional label checks. The reverse integer allocations
+also passed. The serial rebuild from tracked sources passed all 135
+main-list files and nine historical routes. The [source audit](AUDIT.md)
+found 506 axiom reports across those 144 files, all within the allowlist.
 
 ## Next proof
 
-Use [the real ordered-pair partition](../../Orchard/PairCount.lean) to
-supply the exact numerical defect budget, local parity and the largest
-line bound for every real violation. See D2-BUDGET in [the ledger](OBLIGATIONS.md).
+Connect the real lines of a labelled smooth subset to the finite group
+completion count. Construct the cyclic orders needed by D2-ORDER in
+[the ledger](OBLIGATIONS.md).

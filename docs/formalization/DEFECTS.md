@@ -1,0 +1,117 @@
+# Real defect counts and edits
+
+[Real definitions](REAL.md) · [Ledger](OBLIGATIONS.md) · [Small cases](SMALL_CASES.md)
+
+## D2-BUDGET
+
+Take any finite set $S$ of real affine points. Write $n=|S|$, $T$ for
+its [exact three-point line count](../../Orchard/Basic.lean), $O$ for
+the ordinary count and $y$ for the four-point count. Define
+$$
+X=\sum_{r\ge5}\binom r2 t_r,\qquad e=O+6y+X.
+$$
+Here $t_r$ counts determined lines containing precisely $r$ points.
+The [pair partition](../../Orchard/PairCount.lean) yields
+$6T+2e=n(n-1)$ even for a pencil or an empty set. The
+[integer version](../../Orchard/Budget.lean) supplies the actual equation
+to `OrchardRange.pair_budget`. Thus a violation $T>F(n)$ implies
+$$
+e\le n-4-2[3\mid n].
+$$
+Every line containing $a\ne3$ originals consumes $\binom a2$ defective
+pairs. For $n\ge7$ a violation therefore gives $a(a-1)\le 2(n-4)$ on
+every line, including a three-point line. `Violates.maxLine_cap` applies
+to the maximum over the determined lines. Its value is defined to be zero
+if the family is empty.
+
+[Defective neighbours](../../Orchard/Degrees.lean) of $p$ are the other
+originals on lines through $p$ containing a number of originals different
+from three. For each $r\ge2$ the partners at multiplicity $r$ are counted
+$r-1$ per incident line. For every $p\in S$ this gives
+$$
+d(p)+2t_3(p)=n-1,\qquad \sum_p d(p)=2e,\qquad \sum_p t_3(p)=3T.
+$$
+In particular the parity of each degree is fixed. If there are no
+high lines the defect degree equals the number of ordinary lines
+through the point.
+
+For $A\subseteq S$, put $B=S\setminus A$. [The cut](../../Orchard/Cuts.lean)
+counts defective pairs with first point in $A$ and second point in $B$.
+Let $e_A$ count internal defective edges. All line sizes are still
+measured in $S$. Sectioning ordered pairs by the first endpoint and
+swapping endpoints give
+$$
+\sum_{p\in A}d(p)=2e_A+c(A),\qquad
+e=e_A+e_B+c(A),\qquad
+c(A)\equiv |A|(n-1)\pmod2.
+$$
+The two orientations of every internal edge are paired using the
+lexicographic order. For even $n$ every zero cut has an even-sized side.
+
+### Forced low degrees
+
+For $T\ge F(n)$, [`savings_eq`](../../Orchard/Sparse.lean) gives
+$e+b=n$ with $b=\gcd(n,3)+3(T-F(n))$. A violation forces $b\ge4$.
+For odd $n$ each positive degree is at least two, so at least $b$
+points have degree zero. For even $n$ every degree is one or at least
+three, forcing at least $n/2+b$ leaves. A leaf lies on $(n-2)/2$
+triples. Any such triple containing a nonleaf has the form `line p q`
+for some nonleaf $q$. These lines are at most as numerous as the
+nonleaves. This proves at least $b-1$ all-leaf triples through each leaf.
+
+These results supply the first degree estimates in
+[the signed defect analysis](../../research/triples/defect.md). The
+crossing identities, reduced graph and face structure require further
+geometric arguments.
+
+## S-EDIT and S19-RETAIN
+
+For a new point $p$, [the change in the triple count](../../Orchard/EditPoints.lean)
+is the number of old ordinary lines through $p$ less the number of old
+triple lines through $p$. Upon deletion of $p$, four-point lines through
+it become triples. For [two insertions](../../Orchard/EditPair.lean) the
+only interaction is the connector. If it contains $j$ old points, add
+the following correction to the sum of the two separate gains.
+
+| $j$ | 0 | 1 | 2 | 3 | at least 4 |
+|---|---|---|---|---|---|
+| Correction | 0 | 1 | −2 | 1 | 0 |
+
+For [a set of insertions](../../Orchard/EditFamily.lean), each earlier
+insertion can add at most one new ordinary line through a later one.
+A uniform cap $a$ on the original ordinary incidences at the $r$ new
+points therefore bounds the total gain by $ra+\binom r2$. This estimate
+also permits high lines in the resulting configuration.
+
+Fix the [19-point realization](../../Orchard/NineteenResult.lean) at
+any real root of its defining cubic. It has [15 ordinary lines](../../Orchard/NineteenEdges.lean)
+and [52 triples](../../Orchard/NineteenTripleList.lean). The central point
+belongs to six triples and all others to at least eight. At a point
+outside the set, [at most three ordinary lines](../../Orchard/NineteenExtension.lean)
+can meet. Moreover if two meet, [none of the original triples](../../Orchard/NineteenDisjoint.lean)
+passes through that point. The latter check tests the dual determinants
+of two ordinary lines with disjoint endpoints and each of the 52 triples.
+The finite checks use kernel reduction over the original integer
+coefficient algebra.
+
+Consider a set of 20 points retaining exactly $19-k$ originals. Delete
+the $k$ missing points first. For $k>0$ at least
+$8k-2-\binom k2$ triples disappear, allowing a correction for repeated
+counting at each pair of deleted points. No high lines existed. Through a
+new point there are now at most $\max(3,1+k)$ ordinary lines. Indeed if
+at least two original ordinary lines went through the point, none of
+the original triples through it could turn into another ordinary line.
+Otherwise each deletion can create at most one.
+
+Applying the insertion estimate gives [these bounds](../../Orchard/NineteenRetention.lean).
+
+| Exact number retained | 19 | 18 | 17 | 16 |
+|---|---|---|---|---|
+| Upper bound for $T$ | 55 | 53 | 51 | 55 |
+
+[Inserting $(-84,84)$](../../Orchard/NineteenBest.lean) attains 55 while
+retaining all 19 points. Thus `Nineteen.best_retaining` gives an exact
+greatest value of 55 for each **minimum** retention from 16 through 19.
+The table makes no claim of attainability at exact retention 16, 17 or
+18. This rules out 57 or more in this class. The unrestricted 20-point
+question remains in [the separate ledger](SMALL_CASES.md).

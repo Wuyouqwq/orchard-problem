@@ -5,8 +5,8 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 90**.
-The [Lean 4 theorem](research/triples/orchard_90.lean) excludes the
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 75**.
+The [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
 specified numerical input on this entire range. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
@@ -14,6 +14,18 @@ identifies the geometric, combinatorial and computational steps that
 still need independent review. The equality also requires the
 [real construction](research/triples/cubic.md).
 
+The [75–79 argument](research/triples/threshold-75.md) splits
+350 size pairs into [293 incidence cases](research/triples/every-path-n.csv),
+[16 cases using overlap on a primary curve](research/triples/path_middle.csv)
+and [41 angular cases](research/triples/fibres-75.md).
+A [bound on chords of an ordered segment](research/triples/segment.md)
+limits how many vertices a single class can carry.
+The [80–89 argument](research/triples/threshold-80.md) combines a
+boundary curvature estimate with a projective obstruction at an
+ordinary corner. The [per-size report](research/triples/every-curve-n.csv)
+covers 697 size pairs. For the 17 largest remaining pairs a
+[character on a cubic](research/triples/fibres-80.md) restricts
+the two ends of an arc and the position of a common partner.
 The [90–119 argument](research/triples/threshold-90.md) uses a cubic
 through eight intersections to complete a missing triangular sector.
 It also pairs the two ends of a boundary triangle. The [local
@@ -31,10 +43,10 @@ The [192–203 argument](research/triples/threshold-192.md) combines
 coverage and recognition on the same paths. It also uses adjacent
 mixed triples to force a cost at the two other pivots.
 
-The finite checks cover each of the 1,310 integers from 90 through
+The finite checks cover each of the 1,325 integers from 75 through
 1399. The [infinite tail](research/triples/orchard_all.lean) is a
 separate proof for arbitrary integers from 1400 on. The
-[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-90)
+[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-75)
 include the generation and independent recheck of the profile tables.
 The [defect graph](research/triples/defect.md) and the
 [affine geometry](research/triples/plane.md) have separate checks.
@@ -48,7 +60,7 @@ argument](research/triples/quarter.md) works at `m ≥ 70` and
 `m ≥ 4k + 14`. [Three reflections and a cyclic projection](research/triples/spectrum.md)
 give a second region `70m ≥ 239k + 10200` and tests using local
 defect degrees. They have [separate Lean checks](research/triples/verify_regions.py)
-and do not settle the full range below 90.
+and do not settle the full range below 75.
 
 ## Earlier manuscript results
 
@@ -81,7 +93,7 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/triples/](research/triples/) | Proposed threshold 90, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/](research/triples/) | Proposed threshold 75, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |

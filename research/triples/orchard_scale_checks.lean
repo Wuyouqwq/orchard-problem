@@ -4,6 +4,9 @@ namespace OrchardScale
 set_option maxHeartbeats 150000000
 set_option maxRecDepth 64000
 
+theorem checked232 : frameOK 232 = true := by decide +kernel
+#print axioms OrchardScale.checked232
+
 theorem checked235 : frameOK 235 = true := by decide +kernel
 #print axioms OrchardScale.checked235
 
@@ -32,7 +35,7 @@ theorem checked259 : frameOK 259 = true := by decide +kernel
 #print axioms OrchardScale.checked259
 
 theorem frames_checked : frames.all frameOK = true := by
-  simp [frames, checked235, checked238, checked241, checked244, checked247, checked250, checked253, checked256, checked259]
+  simp [frames, checked232, checked235, checked238, checked241, checked244, checked247, checked250, checked253, checked256, checked259]
 
 end OrchardScale
 #print axioms OrchardScale.frames_checked

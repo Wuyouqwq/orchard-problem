@@ -352,7 +352,7 @@ theorem classify (n k d g : Int) (hl : 240 ≤ n) (hu : n ≤ 251)
   unfold test at ht
   simp only [Bool.or_eq_true, decide_eq_true_eq] at ht
   rcases ht with (yes|no)|good
-  · exact Or.inl yes
+  · exact Or.inl (by unfold Small; omega)
   · omega
   · unfold cap omitted
     exact Or.inr ⟨good,by omega,by omega⟩

@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_216.lean) applies to integers and
+zero. The [entry module](orchard_180.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the five tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the nine tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -29,12 +29,28 @@ zero-one entries must work at all required prices. Each row is a
 distinct integral cubic. Its columns are the original points, with a
 one for each smooth original on the cubic. Overlap is at most nine by
 Bézout, even if one of the two cubics has a singular original. A family
-of curves of size at least 42 is finite since any ten originals in one
+of curves of size at least 25 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
 
-The hypothesis called `Bill` requires the permitted removal, the
+At 180–191, the [five-column entry](orchard_180.lean) takes the
+[smooth](orchard_branches.lean) or [quarter](quarter.md) alternative,
+a [single family with signed prices](orchard_five_bill.lean), or the
+[path and translation conditions](orchard_bridge_gap.lean). The
+latter include bounds at the listed support endpoints for every
+eligible chain count. The family includes sizes from 25. The external
+calculation of the short degree records is an input, as are the fees
+of the two padded label models.
+
+At 192–203 the family also includes sizes from 25. In the smaller branches the
+[raw counts](orchard_blend_bill.lean) supply the signed payment for the
+chosen price and the chain bounds on each row. Lean constructs the
+positive bill from them. In the larger branches the [local prices](orchard_rays.lean)
+take actual path counts, first-row demand capacities and neighbor
+counts as inputs.
+
+The hypothesis called `Bill` in the earlier intervals requires the permitted removal, the
 remaining positive profile terms, their size bounds and enough total
 payment at the indicated price. The lower bound on this payment is a
 real obligation of the proof. The weight, incidence parameter, its
@@ -95,7 +111,7 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 216–263 the two isolated letters with an
+   least four away. For 213–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -178,7 +194,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    that the complete-orbit pivot keeps an integer sum throughout the
    path. The two incomplete ranks and that sum count different entries.
    The averaging and grouping still require the real cubic reduction.
-   For [216–218](threshold-216.md), [219–221](threshold-219.md),
+   For [213–215](threshold-213.md), [216–218](threshold-216.md),
+   [219–221](threshold-219.md),
    [222–224](threshold-222.md) and
    [225–227](threshold-225.md),
    the [ranked estimates](ranked.md)
@@ -197,8 +214,9 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    the finite operation and translation identities. At [237–239](threshold-237.md)
    [234–236](threshold-234.md), [231–233](threshold-231.md)
    [228–230](threshold-228.md), [225–227](threshold-225.md),
-   [222–224](threshold-222.md), [219–221](threshold-219.md) and
-   [216–218](threshold-216.md), the large-cubic alternative includes the cross nontriples and the
+   [222–224](threshold-222.md), [219–221](threshold-219.md),
+   [216–218](threshold-216.md) and [213–215](threshold-213.md),
+   the large-cubic alternative includes the cross nontriples and the
    reduction either to an intermediate overlap or to a retained coset.
    In the latter case the energy input subtracts both ordered cross
    rectangles before checking reinsertion.
@@ -210,7 +228,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    In [mixed counts](mixed.md) a pure end blocks recognition and its
    inward ray can be counted at most once. The systems have the same
    price-independent cuts but can have different path counts.
-   At [216–218](threshold-216.md), [219–221](threshold-219.md)
+   At [213–215](threshold-213.md), [216–218](threshold-216.md),
+   [219–221](threshold-219.md)
    and [222–224](threshold-222.md)
    check that the short path used by
    the [opposite cut](opposite.md) has no competing credit. Verify
@@ -219,17 +238,24 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    Take positive parts in each system, then average. Preserve the
    extra half-unit when a budget is odd. In the repeat-charge tables
    use separate hulls on $j\le a$ and $j>a$.
-   For 216–221 check the [ordinary triangle](flanks.md) in both
+   For 213–221 check the [ordinary triangle](flanks.md) in both
    affine charts. The outer intersections require the triangles
    at the interior neighbor. Verify the priority for accepting a
    proposal, the unused ends of each singleton, and the separation
    of [the new credits](flank-prices.md) from the four-D cases.
    Check also that a G cut counted in halves pays the whole
    uncovered column when both incident paths are skipped.
-   At 216–218 inspect [the paired apex requests](relays.md).
+   At 213–218 inspect [the paired apex requests](relays.md).
    Verify the shared cost at an untouched regular neighbor, the
    allocation of each fee to its own double request and the single
    use of a duplicate payment at two transverse singletons.
+   At 213–215 check the arc choices at the [quadrilateral edge](forced-edge.md)
+   and the [payments](edge-prices.md) for paired and unproposed
+   flags. Check the tie at a two-letter recipient with an ordinary
+   apex. In the [direct comparison](threshold-213.md#restoring-the-cross-pairs)
+   keep the cross nontriples in the count of internal partners,
+   once in each system. In that block the secondary population calculation
+   starts at 87 exterior points.
    At [228–245](threshold-243.md#split-off-one-class) the chains with
    just one complete orbit need a closed coset. Check the completion
    relation from one actual triple before using the zero-hole margin.
@@ -237,6 +263,54 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    per-class rate and the bound for an incomplete or repeated orbit
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
+
+## Additional checks for 180 through 212
+
+* At [180–191](threshold-180.md), check the same [five-column
+  assignments](five-count.md) in both counts. In particular remove
+  the path paying for an opposite middle cut, include both first
+  rows even at ends and keep the fifth column in the folded projection
+  and empty-gap arguments. At a coassigned pair the third pivot
+  need not be assigned. Check label colours at that actual column.
+  In the large branch check the two adjacent columns at a recognized
+  heavy triple, then the injection of shifted triples into sectors
+  of pure exterior vertices. The [local tests](check_five.py) and
+  [independent sizes](audit_180.py) use the counts after these steps.
+  The [regional argument](quarter.md) needs an actual subgroup,
+  the retained energy count and reinsertion on the real set.
+* At [192–203](threshold-192.md) retain the price of every long path
+  in the two complementary systems. Check that skipped paths fund
+  the credits and that each assigned direction is used only once
+  per pivot. When a recognized reducible direction has a nonrich
+  target, the charge to that target uses its own assigned path.
+  For mixed coverage, check the two first rows at each end and the
+  limit of four pure exterior ends. For the large curve, check the
+  triangles on the two sides of an exterior edge, the distinct
+  first-row positions, and the assignment of a single missing ray
+  at a path end. These are geometric obligations of the new bounds.
+
+* At [210–212](threshold-210.md), check the payment from the far side
+  of a quadrilateral and the two possible enhanced rejections. The
+  allowance 4450 is used only through 129 positions. A complete pair
+  of order 65 requires 130 and gives 4466 at price 38.
+* At [207–209](threshold-207.md), distinguish the transfer from an
+  ordinary neighbor from the larger payment at a special center.
+  Check the sum of actual cover bills on the two systems and the use
+  of one cheaper system in the translation argument.
+* At [204–206](threshold-204.md), compare [two inward rays](contacts.md)
+  only on a cubic that is already fixed. Verify both sectors when the
+  rays are separated, assignment at shared ends and the new label
+  padding before using the [contact prices](check_contact.py). On
+  a pair of complete orbits, check the tangent direction and the
+  occupancy of open gaps on both components. The same pair must
+  control both systems in [the dual comparison](orchard_contact_charge.lean).
+  Check the two different uses of the original path count and the
+  chain count. For folded pencils retain two additional endpoints.
+* In the unremoved small case, the [integer column inequality](orchard_occupancy.lean)
+  and both scalar bills must use the same incidence family. The
+  [affine lemmas](plane.md) now supply the pair bound and smooth
+  eight-point closure given the equations. Selecting the real
+  equations, smooth originals and their payments still needs proof.
 
 ## Corrections found in the review
 
@@ -263,8 +337,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 216 through 1399.
+[finite checks](verify.py) read every integer in each of their nine
+subintervals and require an exact concatenation to 180 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

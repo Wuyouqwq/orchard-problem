@@ -41,7 +41,14 @@ main=(
   chain_data chain_rows chain_boxes 270
   losses uniform near near_proof mesh_data mesh_rows mesh_boxes mixed 267
   weights incidence reserve reduction sparse ring augment density diagonal branches credit_data credit 264 261
-  scale_data scale_cost isolated ranked joint fold peak scale_core scale_checks scale 258 255 252 249 246 243 240 237 234 231 228 225 222 219 216
+  scale_data scale_cost isolated ranked joint fold peak scale_core scale_checks scale 258 255 252 249 246 243 240 237 234 231 228 225 222 219 216 213 210
+  class_price trade support width96 sharp slice_data slice 207
+  contacts contact_classes contact_budget contact_width contact_turn
+  contact_charge contact_shape contact_test contact_data contact_rows contact_joint
+  occupancy tile_data tile 204
+  rays hundred hundred_gap blend_data blend_cost blend_check blend_bill 192
+  quarter five_data five_cost five_check five_bill five_exclude
+  bridge_paths bridge_data bridge_scan bridge_gap 180
 )
 for part in "${main[@]}"; do
   options=()

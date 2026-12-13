@@ -145,7 +145,9 @@ def lower (m k x : Int) :=
   max ((x-2)*(m-x)) (k*(m-k+1)+max 0 ((x-2*k-2)*(m-x)))
 
 def bill (n : Int) : Int :=
-  if n ≤ 218 then 168*(n-bonus n)-1242
+  if n ≤ 212 then 164*(n-bonus n)-1202
+  else if n ≤ 215 then 165*(n-bonus n)-1206
+  else if n ≤ 218 then 168*(n-bonus n)-1242
   else if n ≤ 221 then 170*(n-bonus n)-1250
   else if n ≤ 224 then 173*(n-bonus n)-1262
   else if n ≤ 230 then 175*(n-bonus n)-1282
@@ -215,7 +217,7 @@ theorem exclude (n k x : Int) (hr : rangeOK n k x = true) (ht : costOK n k x = t
   have h₄ := combine h hw (by omega)
   cases he : tight n k x <;> rw [he] at h₄ ha hq <;> simp only [rate, Bool.false_eq_true, ↓reduceIte] at h₄ ha <;> omega
 
-def M (n k : Int) := min ((if n ≤ 218 then 121 else if n ≤ 221 then 124 else if n ≤ 224 then 125 else if n ≤ 230 then 128 else if n ≤ 233 then 130 else if n ≤ 236 then 132 else 135)-k) ((n-k-9)/2)
+def M (n k : Int) := min ((if n ≤ 212 then 117 else if n ≤ 215 then 119 else if n ≤ 218 then 121 else if n ≤ 221 then 124 else if n ≤ 224 then 125 else if n ≤ 230 then 128 else if n ≤ 233 then 130 else if n ≤ 236 then 132 else 135)-k) ((n-k-9)/2)
 def retained (n k s : Int) := cap n k-2*s*(n-k-2*s)
 def rad (n k s : Int) :=
   let u := n-k-s
@@ -260,7 +262,7 @@ theorem classify (n k d g : Int) (hl : 228 ≤ n) (hu : n ≤ 239)
   unfold test at ht
   simp only [Bool.or_eq_true, decide_eq_true_eq] at ht
   rcases ht with (yes|no)|good
-  · exact Or.inl yes
+  · exact Or.inl (by unfold Small; omega)
   · omega
   · unfold cap omitted
     exact Or.inr ⟨good,by omega,by omega⟩
@@ -280,7 +282,7 @@ theorem gap (n k x : Int) (ht : scan n k = true)
   obtain ⟨hr,hc⟩ := Bool.and_eq_true_iff.mp g
   exact exclude n k x hr hc (hs hr)
 
-theorem endpoint_proof (n k s r : Int) (hm : 161 ≤ n-k)
+theorem endpoint_proof (n k s r : Int) (hm : 157 ≤ n-k)
     (h₀ : 0 < M n k) (hm' : 2*M n k < n-k-8) (ht : (numbers 0 6).all (endpoints n k) = true)
     (hs : 0 ≤ s) (hs' : s ≤ 6) (hr : 0 ≤ r)
     (h : Energy (n-k-s) r (M n k) (retained n k s)) :

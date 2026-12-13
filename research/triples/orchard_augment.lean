@@ -39,7 +39,9 @@ def W (n m : Int) : Int :=
   else if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
 def price8 (n : Int) : Int :=
   if n ≤ 248 then
-    if n ≤ 218 then (674*(n-OrchardNear.bonus n)-4968)/9
+    if n ≤ 212 then (658*(n-OrchardNear.bonus n)-4808)/9
+    else if n ≤ 215 then (662*(n-OrchardNear.bonus n)-4824)/9
+    else if n ≤ 218 then (674*(n-OrchardNear.bonus n)-4968)/9
     else if n ≤ 221 then (682*(n-OrchardNear.bonus n)-5000)/9
     else if n ≤ 224 then (694*(n-OrchardNear.bonus n)-5048)/9
     else if n ≤ 230 then (702*(n-OrchardNear.bonus n)-5128)/9
@@ -66,7 +68,9 @@ theorem scaled_price (n m k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 260)
   omega
 
 theorem paired_price (n m k S b v g w J : Int) (hu : n ≤ 248)
-    (hprice : 4*J ≤ if n ≤ 218 then 336*(n-OrchardNear.bonus n)-2484
+    (hprice : 4*J ≤ if n ≤ 212 then 328*(n-OrchardNear.bonus n)-2404
+      else if n ≤ 215 then 330*(n-OrchardNear.bonus n)-2412
+      else if n ≤ 218 then 336*(n-OrchardNear.bonus n)-2484
       else if n ≤ 221 then 340*(n-OrchardNear.bonus n)-2500
       else if n ≤ 224 then 346*(n-OrchardNear.bonus n)-2524
       else if n ≤ 230 then 350*(n-OrchardNear.bonus n)-2564
@@ -100,7 +104,9 @@ def minimum (n k : Int) := max 0 (k*(n-k-k+1))
     last elimination. The factor 17 comes from 9 minus one half. -/
 def available (n k : Int) :=
   2*(if n ≤ 248 then
-       if n ≤ 218 then 673*(n-OrchardNear.bonus n)-4972
+       if n ≤ 212 then 657*(n-OrchardNear.bonus n)-4812
+       else if n ≤ 215 then 661*(n-OrchardNear.bonus n)-4828
+       else if n ≤ 218 then 673*(n-OrchardNear.bonus n)-4972
        else if n ≤ 221 then 681*(n-OrchardNear.bonus n)-5004
        else if n ≤ 224 then 693*(n-OrchardNear.bonus n)-5052
        else if n ≤ 230 then 701*(n-OrchardNear.bonus n)-5132
@@ -130,7 +136,9 @@ theorem internal_price (n k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 257)
   omega
 
 theorem paired_internal (n k S b v g w J : Int) (hk : 55 ≤ k) (hu : n ≤ 248)
-    (hprice : 4*J ≤ if n ≤ 218 then 336*(n-OrchardNear.bonus n)-2484
+    (hprice : 4*J ≤ if n ≤ 212 then 328*(n-OrchardNear.bonus n)-2404
+      else if n ≤ 215 then 330*(n-OrchardNear.bonus n)-2412
+      else if n ≤ 218 then 336*(n-OrchardNear.bonus n)-2484
       else if n ≤ 221 then 340*(n-OrchardNear.bonus n)-2500
       else if n ≤ 224 then 346*(n-OrchardNear.bonus n)-2524
       else if n ≤ 230 then 350*(n-OrchardNear.bonus n)-2564
@@ -238,7 +246,7 @@ theorem classify (n k d g : Int) (hl : 252 ≤ n) (hu : n ≤ 266)
   unfold test at ht
   simp only [Bool.or_eq_true, decide_eq_true_eq] at ht
   rcases ht with (yes|no)|good
-  · exact Or.inl yes
+  · exact Or.inl (by unfold Small; omega)
   · omega
   · unfold cap omitted
     exact Or.inr ⟨good,by omega,by omega⟩

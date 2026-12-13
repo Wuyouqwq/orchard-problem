@@ -14,6 +14,8 @@ for a,g,m,w in read_csv("curves_mesh.csv"):
 
 def budget(n):
     b=n-2*(n%3==0)
+    if n<=212:return 164*b-1202
+    if n<=215:return 165*b-1206
     if n<=218:return 168*b-1242
     if n<=221:return 170*b-1250
     if n<=224:return 173*b-1262
@@ -75,7 +77,7 @@ def cost(a,l,r,N,HIGH):
     def value(n):
         delta=2*(n%3==0)
         Z=n*n-3*a*(n-a)-4-delta
-        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257)+(n<=254)+(n<=251)+(n<=248)+(n<=242)+(n<=239)+(n<=236)+(n<=233)+(n<=221)+(n<=218))-36*((n<=242)+(n<=239))
+        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257)+(n<=254)+(n<=251)+(n<=248)+(n<=242)+(n<=239)+(n<=236)+(n<=233)+(n<=221)+(n<=218))-36*((n<=242)+(n<=239))+(n-4-delta-12)*(n<=215)+(3*(n-4-delta)-21)*(n<=212)+(2*(n-4-delta)-3)*(n<=209)
         return 12*Z-7*H
     loss=max(value(n) for n in range(N-1,HIGH+1))
     mix=loss*np.maximum.reduce([(w-p*m)/(5*w+174*m) for m,w in PP[a] if m])
@@ -86,7 +88,7 @@ def cost(a,l,r,N,HIGH):
 
 
 def generate(N,HIGH,u,v,lx,rx):
-    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (76 if N<=223 else 79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
+    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (75 if N<=214 else 76 if N<=223 else 79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
     top=max(42,top)
     cap=(T<=top)
     shift=9 if u else 0
@@ -94,7 +96,7 @@ def generate(N,HIGH,u,v,lx,rx):
     x=T[cap]-shift
     h=T[cap]-9
     reserve=np.ceil(np.maximum.reduce([cost(a,lx,rx,N,HIGH) for a in range(u,v+1)])-1.e-6) if u else 0*p
-    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258)+(N<255)+(N<252)+(N<249)+(N<243)+(N<240)+(N<237)+(N<234)+(N<222)+(N<219))-36*((N<243)+(N<240))
+    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258)+(N<255)+(N<252)+(N<249)+(N<243)+(N<240)+(N<237)+(N<234)+(N<222)+(N<219))-36*((N<243)+(N<240))+(N-4-12)*(N<=215)+(3*(N-4)-21)*(N<=212)+(2*(N-4)-3)*(N<=209)
     D=2*N-45-9.5*p
     force=h[None,:]*E[:,cap]
     tlim=np.min(np.where(force>0,x[None,:]-np.sqrt(force / D[:,None]),1e5),axis=1)
@@ -106,7 +108,7 @@ def generate(N,HIGH,u,v,lx,rx):
     r1=np.where((force>0)&(rad>=-1e-6),at+half,-1e5)
     last=math.ceil((shift+math.sqrt(c*(HIGH-u)))*1000)
     rows=[]
-    left=0
+    left=31000 if N==205 and not u else 0
     while left<last:
         L=left/1000-shift
         bounds=np.minimum(np.min(np.where(r1<L-1e-7,1e5,l1),axis=1),tlim)
@@ -142,7 +144,10 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    if N==217:ans+=part(77,119,33,42)+part(77,134,43,160)
+    if N==205:ans+=part(76,108,33,42)+part(76,127,43,160)
+    elif N==208:ans+=part(76,119,33,42)+part(76,130,43,160)
+    elif N<=214:ans+=part(76,119,33,42)+part(76,131,43,160)
+    elif N==217:ans+=part(77,119,33,42)+part(77,134,43,160)
     elif N==220:ans+=part(77,119,33,42)+part(77,136,43,160)
     elif N==223:ans+=part(77,119,33,42)+part(77,140,43,160)
     elif N==226:ans+=part(80,132,33,42)+part(80,141,43,160)
@@ -160,15 +165,21 @@ def boxes(N,H):
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scale',action='store_true')
-    scaled=parser.parse_args().scale
-    frames=((217,218),(220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--scale',action='store_true')
+    group.add_argument('--slice',action='store_true')
+    group.add_argument('--tile',action='store_true')
+    args=parser.parse_args()
+    scaled=args.scale or args.slice or args.tile
+    frames=((211,212),(214,215),(217,218),(220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    if args.tile:frames=((205,206),)
+    if args.slice:frames=((208,209),)
     rows=[]
     axes(scaled)
     for frame in frames:
         if frame[0]==226:axes()
         rows.extend(row for box in boxes(*frame) for row in box)
-    path=Path(__file__).with_name('bands_scale.csv' if scaled else 'bands_credit.csv')
+    path=Path(__file__).with_name('bands_tile.csv' if args.tile else 'bands_slice.csv' if args.slice else 'bands_scale.csv' if scaled else 'bands_credit.csv')
     with path.open('w',newline='',encoding='ascii') as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow("ref last largest_lo largest_hi x_lo x_hi other_cap t_lo_1000 t_hi_1000 price_100 reserve repeat".split())

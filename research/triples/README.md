@@ -1,18 +1,18 @@
-# The real orchard problem from 216
+# The real orchard problem from 180
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_216.lean) holds for every
-integer $n\ge216$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_180.lean) holds for every
+integer $n\ge180$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
-215 nor the proposed optimal threshold is settled by this argument.
+179 nor the proposed optimal threshold is settled by this argument.
 
 ## Reading the proof
 
@@ -24,20 +24,26 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
-| 216–218 | [Opposite sectors and one shared payment](threshold-216.md) | [216](orchard_216.lean) | [first 3 rows](every-scale-n.csv) |
-| 219–221 | [An ordinary triangle forces a double flag](threshold-219.md) | [219](orchard_219.lean) | [rows 4–6](every-scale-n.csv) |
-| 222–224 | [A second short path and distinct pivots](threshold-222.md) | [222](orchard_222.lean) | [rows 7–9](every-scale-n.csv) |
-| 225–227 | [The rank of a pivot and a folded pencil](threshold-225.md) | [225](orchard_225.lean) | [rows 10–12](every-scale-n.csv) |
-| 228–230 | [A two-sided singleton credit](threshold-228.md) | [228](orchard_228.lean) | [rows 13–15](every-scale-n.csv) |
-| 231–233 | [Exposed blocks and a shared missing apex](threshold-231.md) | [231](orchard_231.lean) | [rows 16–18](every-scale-n.csv) |
-| 234–236 | [Two edges after a rejected proposal](threshold-234.md) | [234](orchard_234.lean) | [rows 19–21](every-scale-n.csv) |
-| 237–239 | [A regular face and two diagonal allowances](threshold-237.md) | [237](orchard_237.lean) | [rows 22–24](every-scale-n.csv) |
-| 240–242 | [The middle flag and two short runs](threshold-240.md) | [240](orchard_240.lean) | [rows 25–27](every-scale-n.csv) |
-| 243–245 | [A separate bound on large classes](threshold-243.md) | [243](orchard_243.lean) | [rows 28–30](every-scale-n.csv) |
-| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [rows 31–33](every-scale-n.csv) |
-| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 34–36](every-scale-n.csv) |
-| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 37–39](every-scale-n.csv) |
-| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 40–42](every-scale-n.csv) |
+| 180–191 | [Five columns, shared pivots and shifted triples](threshold-180.md) | [180](orchard_180.lean) | [12 rows](every-five-n.csv) |
+| 192–203 | [Signed coverage and adjacent mixed triples](threshold-192.md) | [192](orchard_192.lean) | [12 rows](every-blend-n.csv) |
+| 204–206 | [Contacts, empty gaps and integer incidences](threshold-204.md) | [204](orchard_204.lean) | [3 rows](every-tile-n.csv) |
+| 207–209 | [Ordinary transfers and a support estimate](threshold-207.md) | [207](orchard_207.lean) | [3 rows](every-slice-n.csv) |
+| 210–212 | [The far edge and a class allowance](threshold-210.md) | [210](orchard_210.lean) | [first 3 rows](every-scale-n.csv) |
+| 213–215 | [A forced double across a quadrilateral](threshold-213.md) | [213](orchard_213.lean) | [rows 4–6](every-scale-n.csv) |
+| 216–218 | [Opposite sectors and one shared payment](threshold-216.md) | [216](orchard_216.lean) | [rows 7–9](every-scale-n.csv) |
+| 219–221 | [An ordinary triangle forces a double flag](threshold-219.md) | [219](orchard_219.lean) | [rows 10–12](every-scale-n.csv) |
+| 222–224 | [A second short path and distinct pivots](threshold-222.md) | [222](orchard_222.lean) | [rows 13–15](every-scale-n.csv) |
+| 225–227 | [The rank of a pivot and a folded pencil](threshold-225.md) | [225](orchard_225.lean) | [rows 16–18](every-scale-n.csv) |
+| 228–230 | [A two-sided singleton credit](threshold-228.md) | [228](orchard_228.lean) | [rows 19–21](every-scale-n.csv) |
+| 231–233 | [Exposed blocks and a shared missing apex](threshold-231.md) | [231](orchard_231.lean) | [rows 22–24](every-scale-n.csv) |
+| 234–236 | [Two edges after a rejected proposal](threshold-234.md) | [234](orchard_234.lean) | [rows 25–27](every-scale-n.csv) |
+| 237–239 | [A regular face and two diagonal allowances](threshold-237.md) | [237](orchard_237.lean) | [rows 28–30](every-scale-n.csv) |
+| 240–242 | [The middle flag and two short runs](threshold-240.md) | [240](orchard_240.lean) | [rows 31–33](every-scale-n.csv) |
+| 243–245 | [A separate bound on large classes](threshold-243.md) | [243](orchard_243.lean) | [rows 34–36](every-scale-n.csv) |
+| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [rows 37–39](every-scale-n.csv) |
+| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 40–42](every-scale-n.csv) |
+| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 43–45](every-scale-n.csv) |
+| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 46–48](every-scale-n.csv) |
 | 258–260 | [Scaled nine-unit cover](threshold-258.md) | [258](orchard_258.lean) | [last 3 rows](every-scale-n.csv) |
 | 261–263 | [Ordinary centers and a projective obstruction](threshold-261.md) | [261](orchard_261.lean) | [first 3 rows](every-credit-n.csv) |
 | 264–266 | [Complementary cuts](credit.md) and [restored cosets](augmented.md) | [264](orchard_264.lean) | [last 3 rows](every-credit-n.csv) |
@@ -49,8 +55,8 @@ are retained to allow separate checks.
 The [matrix reduction](orchard_reduction.lean) is used from 267
 onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_216`. The theorems
-`conditional_upper_216` and `conditional_maximum_216`
+`OrchardScale.exclude_from_180`. The theorems
+`conditional_upper_180` and `conditional_maximum_180`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
@@ -58,7 +64,34 @@ all-smooth, small-complement and earlier large-curve counts to this
 entry. Proofs of auxiliary inequalities can still be checked
 separately without being used to construct the input inside Lean.
 
+The [signed defect graph](defect.md) and the [affine cubic lemmas](plane.md)
+have independent Lean targets. The threshold uses the defect counts and
+a geometric incidence comparison. It does not assume a lower bound on the
+number of signed crossings, or invoke the affine results automatically.
+
+## Direct exclusions on a single integral cubic
+
+For $m$ smooth originals on the cubic and $k=n-m\ge1$ other points,
+the [quarter proof](quarter.md) excludes a violation at $m\ge70$,
+$m\ge4k+14$. A different [reflection and projection proof](spectrum.md)
+works at $239k+10200\le70m$ and also supplies a stronger local test
+using defect degrees. These arguments have no cutoff on $n$.
+The regional Lean proofs do not require any of the interval tables.
+They check the finite-set arguments and the stated numerical
+implications. The finite Fourier estimate and real-plane inputs
+are explained in the notes.
+
 ## Reproduce
+
+Run `python -B triples/verify_180.py` to check 180–191 with the saved
+mesh vertices and both new allocation passes. Add `--skip-flows` to
+use the saved fees. Use `python -B triples/verify_192.py` for 192–203.
+For earlier three-size additions use
+`python -B triples/verify_204.py`, `python -B triples/verify_207.py` or
+`python -B triples/verify_210.py` for its three sizes. The first two
+accept `--skip-flows` when their new allocations have already been checked.
+Use `python -B triples/verify_regions.py`, `python -B triples/verify_plane.py`
+and `python -B triples/verify_defect.py` for the separate structural results.
 
 Run in the parent directory of this folder. The published copy uses
 `research/` as that directory. The numerical proof uses Lean 4.36.0
@@ -98,13 +131,13 @@ or pass the full executable path. [The native runner](verify_lean.py)
 reads the same module list and builds serially in a fresh directory.
 Omit `-Part lean` to run all Python checks first.
 
-On the five CSV reports the expected total is 1,184 consecutive
-integers, 784,265 size cases and 167,966 positive quadratic checks.
+On the nine CSV reports the expected total is 1,220 consecutive
+integers, 894,629 size cases and 224,771 positive quadratic checks.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence
-parameter. It checks the exact quadratic minimum for 282 through
-1399 and uses rational subdivision below 282. The infinite tail is a quantified inequality in Lean.
+parameter. It checks the exact quadratic minimum at 180–203 and 282–1399,
+and uses rational subdivision at 204–281. The infinite tail is a quantified inequality in Lean.
 
 The proposal scripts are optional. They may use floating point to
 choose rational certificate rows. The verifying scripts use integer

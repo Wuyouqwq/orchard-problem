@@ -44,17 +44,18 @@ def maxSum (k t : Int) :=
   let a := 9*t*(t-1)
   min (42*t) (min ((2*k+a)/2) (min ((6*k+a)/4) (min ((12*k+a)/6) ((20*k+a)/8))))
 
-def secondaryOK (k t : Int) := decide (500*maxSum k t-15876*t ≤ 500*k-34000)
+def base (k : Int) := max 10248 (500*k-34000)
+def secondaryOK (k t : Int) := decide (500*maxSum k t-15876*t ≤ base k)
 
-theorem capacity_checked : (ints 90 104).all (fun k =>
+theorem capacity_checked : (ints 85 104).all (fun k =>
     (ints 0 16).all (secondaryOK k)) = true := by decide +kernel
 
 def Secondary (k e T : Int) : Prop :=
   ∃ t S : Int, 0 ≤ t ∧ (1089-9*k)*t ≤ 24*k ∧ S ≤ maxSum k t ∧
     e ≤ 40*S-1296*t ∧ e ≤ T+6*S-162*t
 
-theorem secondary {k e T : Int} (hl : 90 ≤ k) (hu : k ≤ 104) (h : Secondary k e T) :
-    21*e ≤ 10*T+500*k-34000 := by
+theorem secondary {k e T : Int} (hl : 85 ≤ k) (hu : k ≤ 104) (h : Secondary k e T) :
+    21*e ≤ 10*T+base k := by
   obtain ⟨t,S,ht,hb,hs,he,he'⟩ := h
   have mul := Int.mul_le_mul_of_nonneg_right (show 153 ≤ 1089-9*k by omega) ht
   have hc := of_decide_eq_true (List.all_eq_true.mp
@@ -64,6 +65,7 @@ theorem secondary {k e T : Int} (hl : 90 ≤ k) (hu : k ≤ 104) (h : Secondary 
 def units (a : Int) := OrchardAugment.ranked (max 130 a)
 def price (a : Int) : Int := if a ≤ 134 then 38 else 32
 def allowance (a : Int) : Int :=
+  if a < 130 then 4450 else
   [4470,4580,4730,4840,5000,6120,6350,6410,6640,6700,6940][(a-130).toNat]?.getD 0
 
 def P (n a : Int) := 4*J2 n+n-delta n-4-8*a*(n-a)-9*U n a
@@ -81,7 +83,7 @@ theorem path_bill (n a j b S g v J Y O : Int)
   omega
 
 def budget (n a : Int) :=
-  if a ≤ 126 ∨ (219 ≤ n ∧ a ≤ 129) ∨ (222 ≤ n ∧ a ≤ 132) then (21*H18 n-10*Z n a-500*(n-a)+34000-1)/11
+  if a ≤ 125 ∨ (213 ≤ n ∧ a ≤ 126) ∨ (219 ≤ n ∧ a ≤ 129) ∨ (222 ≤ n ∧ a ≤ 132) then (21*H18 n-10*Z n a-base (n-a)-1)/11
   else if a ≤ 134 then (1071*H18 n-198*Z n a-182*P n a-1)/873
   else (36*H18 n-7*P n a-1)/36
 
@@ -145,8 +147,8 @@ def fits (n a : Int) :=
     (58-price a)*J ≤ D ∧ Z n a-(price a+4)*(J+1) ≤ D) &&
   (ints 49 (J-49)).all (splits a J D)
 
-theorem checked : (ints 216 224).all (fun n =>
-    (ints 120 140).all (fits n)) = true := by decide +kernel
+theorem checked : (ints 210 224).all (fun n =>
+    (ints 120 (OrchardScale.largest n)).all (fits n)) = true := by decide +kernel
 
 theorem extend {r c p t w l : Int} (ha : 570 ≤ r) (hc : c = 38 ∨ c = 44)
     (hp : p = 32 ∨ p = 38) (ht : 49 ≤ t) (hl : t ≤ l) (h : Partial r c t w) :
@@ -210,13 +212,13 @@ def Direct (n a : Int) : Prop :=
   ∃ j k M N w z T e : Int, (Short n → Book a j M ∧ Book a k N) ∧
     w ≤ M ∧ z ≤ N ∧ w+4*j ≤ Z n a ∧ z+4*k ≤ Z n a ∧
     w+4*j+z+4*k+T ≤ 2*Z n a ∧ 0 ≤ T ∧
-    (if a ≤ 126 ∨ (219 ≤ n ∧ a ≤ 129) ∨ (222 ≤ n ∧ a ≤ 132) then ∃ e₁ e₂ t₁ t₂ : Int, e = e₁+e₂ ∧ T = t₁+t₂ ∧
+    (if a ≤ 125 ∨ (213 ≤ n ∧ a ≤ 126) ∨ (219 ≤ n ∧ a ≤ 129) ∨ (222 ≤ n ∧ a ≤ 132) then ∃ e₁ e₂ t₁ t₂ : Int, e = e₁+e₂ ∧ T = t₁+t₂ ∧
       Secondary (n-a) e₁ t₁ ∧ Secondary (n-a) e₂ t₂
     else 7*e ≤ 12*T ∧ 72*(j+k)+9*T ≤ 2*P n a) ∧
     2*H18 n ≤ w+z-18*(j+k)+e
 
-theorem exclusion (n a : Int) (hl : 216 ≤ n) (hu : n ≤ 224)
-    (hb : 120 ≤ a) (ha : a ≤ 140) : ¬ Direct n a := by
+theorem exclusion (n a : Int) (hl : 210 ≤ n) (hu : n ≤ 224)
+    (hb : 120 ≤ a) (ha : a ≤ OrchardScale.largest n) : ¬ Direct n a := by
   rintro ⟨j,k,M,N,w,z,T,e,hc,hw,hz,hj,hk,hZ,hT,hpay,hH⟩
   obtain ⟨h₁,h₂⟩ := hc (short n hl (by omega))
   have ht := List.all_eq_true.mp (List.all_eq_true.mp checked n (belongs hl hu)) a (belongs hb ha)

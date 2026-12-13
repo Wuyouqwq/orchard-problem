@@ -50,10 +50,10 @@ theorem smooth_delete (m s r : Int) (hm : 17 ≤ m) (hs : 0 ≤ s) (hs' : s ≤ 
   rcases a with h|h <;> rcases b with g|g|g <;> subst s <;> subst r <;> omega
 
 /-- This parameter region includes k ≤ 102 from n = 559, and k ≤ 3
-    from n = 207. In all applications k counts the singular original too. -/
-def Small (m k : Int) : Prop := 204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)
+    from n = 164. In all applications k counts the singular original too. -/
+def Small (m k : Int) : Prop := 161 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)
 
-theorem covers_small (n k : Int) (h : (207 ≤ n ∧ k ≤ 3) ∨ (559 ≤ n ∧ k ≤ 102))
+theorem covers_small (n k : Int) (h : (164 ≤ n ∧ k ≤ 3) ∨ (559 ≤ n ∧ k ≤ 102))
     (hk : 1 ≤ k) : Small (n-k) k := by unfold Small; omega
 
 theorem budget_small (m k : Int) (h : Small m k) :
@@ -130,8 +130,8 @@ theorem holes_small (m k s u r : Int) (h : Small m k) (hu : u = m-s)
 
 /-- Six times the loss after deleting r holes and inserting k external and
     s smooth outlying points. Use the polar bound of six tangents. -/
-theorem reinsert_small (u k s r : Int) (hu : 200 ≤ u) (hk : 1 ≤ k)
-    (hk' : 4*(k+4) ≤ u) (hs : 0 ≤ s) (hs' : s ≤ 4)
+theorem reinsert_small (u k s r : Int) (hu : 157 ≤ u) (hk : 1 ≤ k)
+    (hk' : 64*(k+4) ≤ 15*u) (hs : 0 ≤ s) (hs' : s ≤ 4)
     (hr : 0 ≤ r) (hr' : 8*r ≤ 3*u) :
     0 < (2*(k+s)+r)*u-2*(k+s)*(k+s)-r*r-6*k*r-36*k-12*r-4 := by
   have ha := Int.mul_nonneg hs (show 0 ≤ u-2*k-s by omega)
@@ -144,12 +144,12 @@ theorem reinsert_small (u k s r : Int) (hu : 200 ≤ u) (hk : 1 ≤ k)
     omega
   · have hb := Int.mul_nonneg (show 0 ≤ 3*u-8*r by omega)
       (show 0 ≤ 8*r+48*k+96-5*u by omega)
-    have hc := Int.mul_nonneg (show 0 ≤ u-4*k-16 by omega)
+    have hc := Int.mul_nonneg (show 0 ≤ u-4*k-18 by omega)
       (show 0 ≤ 12*u+32*k+448 by omega)
-    have hd := Int.mul_nonneg (show 0 ≤ u by omega) (show 0 ≤ 3*u-544 by omega)
+    have hd := Int.mul_nonneg (show 0 ≤ u-157 by omega) (show 0 ≤ 3*u-49 by omega)
     have hz : 64*(2*k*(u-k-18)-4 + r*(u-r-6*k-12)) =
-        (3*u-8*r)*(8*r+48*k+96-5*u) + (u-4*k-16)*(12*u+32*k+448) +
-        u*(3*u-544)+6912 := by grind
+        (3*u-8*r)*(8*r+48*k+96-5*u) + (u-4*k-18)*(12*u+32*k+448) +
+        (u-157)*(3*u-49)+64*k+115 := by grind
     omega
 
 theorem exclude_small (m k s u r : Int) (h : Small m k) (hu : u = m-s)

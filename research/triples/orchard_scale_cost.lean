@@ -14,7 +14,9 @@ set_option maxRecDepth 7000
 
 /-- The sum of the two prices is integral even when their mean is not. -/
 def J2 (n : Int) :=
-  if n ≤ 218 then 168*(n-delta n)-1242
+  if n ≤ 212 then 164*(n-delta n)-1202
+  else if n ≤ 215 then 165*(n-delta n)-1206
+  else if n ≤ 218 then 168*(n-delta n)-1242
   else if n ≤ 221 then 170*(n-delta n)-1250
   else if n ≤ 224 then 173*(n-delta n)-1262
   else if n ≤ 230 then 175*(n-delta n)-1282
@@ -27,7 +29,7 @@ def J2 (n : Int) :=
   else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def largest (n : Int) : Int :=
-  if n ≤ 218 then 134 else if n ≤ 221 then 136 else if n ≤ 224 then 140 else if n ≤ 227 then 141 else if n ≤ 230 then 142 else if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
+  if n ≤ 215 then 131 else if n ≤ 218 then 134 else if n ≤ 221 then 136 else if n ≤ 224 then 140 else if n ≤ 227 then 141 else if n ≤ 230 then 142 else if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
 def xend (n : Int) : Int := if n ≤ 251 then 42 else 40
 def ratio (n : Int) : Int := if n ≤ 251 then 36 else 35
 theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
@@ -37,8 +39,10 @@ theorem rate_40 (n e Y O : Int) (hn : 252 ≤ n) (he : 3*e ≤ 3*Y+5*O) :
 def W (n a : Int) := if n ≤ 227 then OrchardAugment.ranked a+120 else 9*a+(if a < 148 then 51 else 21)
 def U (n a : Int) := (n-a)*(a-(n-a)+1)
 def den (n a : Int) := 9*(W n a-120)
+/-- Each nontriple cross pair remains in L + S at the lower sizes. -/
+def crossRate (n : Int) : Int := if n ≤ 215 then 1080 else 0
 def spare (n a : Int) :=
-  (4*J2 n+n-delta n-4-8*a*(n-a))*W n a-1080*a*(a-1)-den n a*U n a
+  (4*J2 n+n-delta n-4-8*a*(n-a))*W n a-1080*a*(a-1)-den n a*U n a-crossRate n*(n-delta n-4)
 
 /-- The complementary mixed count for x ≤ 40. The positive curves other
     than the largest have size at most 49 and rate at most 23. -/
@@ -55,26 +59,27 @@ def Payment (n a O v : Int) : Prop :=
   let k := n-a
   ∃ S g z L b : Int, 0 ≤ O ∧ 0 ≤ v ∧ 0 ≤ g ∧ g+2*z ≤ 4*(n-delta n-4) ∧
     2*U n a+O+g ≤ S ∧ 80*a*k+45*S+360*b+36*v ≤ 40*J2 n+5*(g+z) ∧
-    2*a*(a-1) ≤ L+S ∧ 15*L ≤ W n a*b+45*v
+    crossRate n*z ≤ 1080*(L+S-2*a*(a-1)) ∧ 15*L ≤ W n a*b+45*v
 
 theorem half_paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
     (2*O+v)*den n a ≤ 4*spare n a := by
   obtain ⟨S,g,z,L,b,_,hv,hg,hbad,hS,hJ,hL,hM⟩ := h
   let w := W n a
   have hw : 1000 ≤ w := by unfold w W OrchardAugment.ranked; repeat' first | omega | split
+  have hw' : crossRate n ≤ w := by unfold crossRate w W OrchardAugment.ranked; repeat' first | omega | split
   have h₁ := Int.mul_nonneg (show 0 ≤ w by omega)
     (show 0 ≤ 40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v) by omega)
   have h₂ := Int.mul_nonneg (show 0 ≤ 27*w-27000 by omega) hv
   have h₃ := Int.mul_nonneg (show 0 ≤ 90*(w-120) by omega)
     (show 0 ≤ S-2*U n a-O-g by omega)
-  have h₄ := Int.mul_nonneg (show 0 ≤ 85*w-10800 by omega) hg
-  have h₅ := Int.mul_nonneg (show 0 ≤ 5*w by omega)
+  have h₄ := Int.mul_nonneg (show 0 ≤ 85*w-10800-5*crossRate n by omega) hg
+  have h₅ := Int.mul_nonneg (show 0 ≤ 5*(w-crossRate n) by omega)
     (show 0 ≤ 4*(n-delta n-4)-g-2*z by omega)
   have eq : 5*(4*spare n a-(2*O+v)*den n a) =
       2*(w*(40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v))) +
-      720*(W n a*b+45*v-15*L) + 10800*(L+S-2*a*(a-1)) +
+      720*(W n a*b+45*v-15*L) + 10*(1080*(L+S-2*a*(a-1))-crossRate n*z) +
       ((27*w-27000)*v+90*(w-120)*(S-2*U n a-O-g) +
-          (85*w-10800)*g+5*w*(4*(n-delta n-4)-g-2*z)) := by
+          (85*w-10800-5*crossRate n)*g+5*(w-crossRate n)*(4*(n-delta n-4)-g-2*z)) := by
     unfold spare den
     dsimp [w]
     grind
@@ -106,10 +111,12 @@ theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
 theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 216 260).all (fun n =>
-    (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
+def ceiling (n : Int) : Int := if n ≤ 212 then 156 else 160
 
-theorem reduce_size (n a O v : Int) (hl : 216 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem cost_checked : (ints 210 260).all (fun n =>
+    (ints (largest n+1) (ceiling n)).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
+
+theorem reduce_size (n a O v : Int) (hl : 210 ≤ n) (hu : n ≤ 260) (ha : ceiling n ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small

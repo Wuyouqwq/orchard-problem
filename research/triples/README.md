@@ -68,6 +68,18 @@ have independent Lean targets. The threshold uses the defect counts and
 a geometric incidence comparison. It does not assume a lower bound on the
 number of signed crossings, or invoke the affine results automatically.
 
+## Direct exclusions on a single integral cubic
+
+For $m$ smooth originals on the cubic and $k=n-m\ge1$ other points,
+the [quarter proof](quarter.md) excludes a violation at $m\ge70$,
+$m\ge4k+14$. A different [reflection and projection proof](spectrum.md)
+works at $239k+10200\le70m$ and also supplies a stronger local test
+using defect degrees. These arguments have no cutoff on $n$.
+The regional Lean proofs do not require any of the interval tables.
+They check the finite-set arguments and the stated numerical
+implications. The finite Fourier estimate and real-plane inputs
+are explained in the notes.
+
 ## Reproduce
 
 Run `python -B triples/verify_192.py` to check the 12 new sizes with the
@@ -75,8 +87,8 @@ saved mesh vertices and contact bounds. For earlier three-size additions use
 `python -B triples/verify_204.py`, `python -B triples/verify_207.py` or
 `python -B triples/verify_210.py` for its three sizes. The first two
 accept `--skip-flows` when their new allocations have already been checked.
-Use `python -B triples/verify_plane.py` and `python -B triples/verify_defect.py`
-for the separate structural results.
+Use `python -B triples/verify_regions.py`, `python -B triples/verify_plane.py`
+and `python -B triples/verify_defect.py` for the separate structural results.
 
 Run in the parent directory of this folder. The published copy uses
 `research/` as that directory. The numerical proof uses Lean 4.36.0

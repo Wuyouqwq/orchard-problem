@@ -29,6 +29,14 @@ The earlier [574 comparison](docs/descent/README.md) and
 [469 extension](docs/descent/mesh-469.md) are available as overlapping
 checks. The least possible continuous threshold remains open.
 
+Two direct bounds apply when an integral cubic has `m` smooth
+originals and there are `k ≥ 1` other points. The [energy
+argument](research/triples/quarter.md) works at `m ≥ 70` and
+`m ≥ 4k + 14`. [Three reflections and a cyclic projection](research/triples/spectrum.md)
+give a second region `70m ≥ 239k + 10200` and tests using local
+defect degrees. They have [separate Lean checks](research/triples/verify_regions.py)
+and do not settle the full range below 192.
+
 ## Earlier manuscript results
 
 The working proof gives `t3(n) = floor(n(n-3)/6) + 1` for every `n >= 3,306`. Extending triangular strips recovers only regular triple points. The upper bound combines a charge for nontriple pairs with intersection counts between the cubic covers of different pivots. At the lower end, Cayley–Bacharach constrains the common intersections. For a pair of covers sharing one cubic, ideal membership forces a cap-four pivot on a nonshared cubic to use that cubic when the off-shared intersection has at most nine unused slots. With ten unused slots, the same argument allows at most one exceptional pivot. The degree-57 products associated with a shared cubic give linear series that bound the number of pivots using it. The release verifier checks the residual and charge inequalities from 3,306 through 3,436. The larger-size arithmetic is also covered by the Lean check. If `k >= 1` points lie outside the smooth real locus of an irreducible cubic and `n >= 9k + 36`, the number of three-point lines is strictly below the formula. [Mathematical derivations](docs/derivations.tex) · [Lean proof](research/orchard_threshold.lean)

@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_90.lean) applies to integers and
+zero. The [entry module](orchard_80.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the eleven reports in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the twelve reports in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -33,6 +33,14 @@ of curves of size at least 12 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
+
+At 80–89, [the four prices](threshold-80.md) use one stock of
+pieces with at least eight vertices and an interior star. For 17
+larger sizes the [angular argument](fibres-80.md) instead applies to
+one cubic with no maximality condition. The [order comparison](orchard_fibre_bound.lean)
+starts from the cut counts and a list of projection gaps. The
+[arc scan](orchard_fibre.lean) rules out both positions of the common
+label given the reduction from the character argument.
 
 At 90–119, the [sector completion argument](threshold-90.md) uses
 [the same incidence family](orchard_close_bill.lean) as at 120.
@@ -283,6 +291,29 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
+## Additional checks for 80 through 89
+
+* Check that the [boundary deductions](polyfan_curve.md) pay for
+  every live vertex without an interior star and that the two
+  chains at the prohibited pair of regular vertices have distinct
+  endpoints. Review the [ordinary corner](polyfan_peak.md), including
+  the positions at infinity, the two far bits and the disjoint use
+  of Euler surplus. The [polynomial check](polyfan_peak_coordinates.py)
+  verifies identities but does not certify the real orders.
+* In [the large-cubic alternative](fibres-80.md) check the passage
+  from low-failure rows to a closed coset and the two separate
+  defect counts on the retained set. The finite-group argument needs
+  the [projection geometry](pencil-grid.md), including singular
+  normalisations and limiting tangencies. Both groups need a
+  character nonconstant on the good rows. Verify the number of
+  outside rows with two incidences, the common-partner deletion
+  and the endpoint test when the outside set has label $-L$.
+* The [cost calculation](curve_bills.py) and [independent inversion](audit_curve.py)
+  use the same label ceilings as at 120. Check the use of at least
+  eight vertices in each class and the two-circle alternative with
+  no expansion. The quarter bound still requires at least 70 smooth
+  originals even when the complement is very small.
+
 ## Additional checks for 90 through 119
 
 Use the checks at 120 below for the common geometry and label
@@ -402,8 +433,9 @@ partitions. The following changes need separate review.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their eleven
-subintervals and require an exact concatenation to 90 through 1399.
+[finite checks](verify.py) read every integer in each of their twelve
+subintervals and require an exact concatenation to 80 through 1399.
+The first subinterval includes a separate check of its angular cases.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

@@ -53,6 +53,7 @@ main=(
   fan_data fan_scan fan_pack fan_bill fan_exclude 120
   close_data close_scan close_bill 90
   pencil_graph pencil_rank pencil_shift pencil_bound pencil_grid
+  fibre_bound fibre curve_pack curve_data curve_scan curve_bill 80
 )
 for part in "${main[@]}"; do
   options=()

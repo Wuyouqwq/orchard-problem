@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Conditional threshold of 90
+## Conditional threshold of 80
 
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)
@@ -20,6 +20,12 @@ bash research/triples/verify_lean.sh --history
 python -B -u research/triples/verify.py --part allocations
 python -B -u research/triples/verify.py --part reverse
 ```
+
+For 80–89 run `python -B research/triples/verify_80.py`.
+This checks [the local and incidence argument](../research/triples/threshold-80.md)
+and the [17 angular cases](../research/triples/fibres-80.md).
+It compares the two cost algorithms at every price and size.
+Add `--skip-flows` to reuse the allocations checked at 120.
 
 For 90–119 run `python -B research/triples/verify_90.py`.
 It checks both local tables, the full loss and interval certificates
@@ -43,8 +49,9 @@ For the earlier three-size extensions, use
 defect targets are `python -B research/triples/verify_plane.py` and
 `python -B research/triples/verify_defect.py`.
 
-The quick pass verifies the eleven per-size reports, reading the six
-newest and regenerating the five earlier ones. The two
+The quick pass verifies the twelve per-size reports, reading the seven
+newest and regenerating the five earlier ones. It also checks the
+angular cases and their transition to the incidence calculation. The two
 allocation passes take longer and include the comparison of newly
 generated tables with the checked-in files. On Windows with Lean in
 WSL and Python on the host, the complete run is

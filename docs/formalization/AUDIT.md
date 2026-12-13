@@ -97,6 +97,28 @@ It does not prove the applicability of their models. See [the numerical
 ledger](FINITE.md) for the missing semantics and [the geometric review](GEOMETRY.md)
 for simultaneous use of all prices and rows.
 
+## Real entry and axiom check
+
+In a separate fresh export with the [pinned toolchain](../../lean-toolchain)
+and [manifest](../../lake-manifest.json), run
+
+```sh
+python -B scripts/verify_real.py --cache
+```
+
+The [real verifier](../../scripts/verify_real.py) reads only imports
+reachable from `Orchard.lean`, retrieves their official Mathlib cache,
+builds the entry, and starts a new Lean process to print definitions,
+check types and audit the exact names and axiom lists. The original
+numerical exclusions have their own Std build. The Mathlib cache supplies
+third-party artifacts, with all project modules rebuilt from source.
+The first integration check used 25 local modules and 18 direct Mathlib
+imports. It succeeded with a fresh package directory and a separate
+empty `MATHLIB_CACHE_DIR`. The manifest hash was checked before and
+after retrieval. On Windows a foreign `C_INCLUDE_PATH` or `INCLUDE`
+can conflict with the bundled Clang when building the Mathlib cache
+executable. Clear those variables in the build process if required.
+
 ## Checks against overclaiming
 
 * The [finite scalar proof](../../research/triples/orchard_scalar.lean)

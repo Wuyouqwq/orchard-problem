@@ -25,6 +25,13 @@ below 20.
 
 ## S-CONSTR · Real lower bounds
 
+**Lean update.** [The cyclic theorem](../../Orchard/Lower.lean) supplies
+all positive sizes. [The 19-point obstruction](../../Orchard/NineteenResult.lean)
+proves `52 ∈ attainable 19` independently of any upper-bound search. The
+[projective check](../../Orchard/NineteenChart.lean) uses denominator
+$2X+4Y+Z$ with a scale of 84. The earlier exact arithmetic check below
+uses another valid chart. See [the proof guide](REAL.md).
+
 * For 17, 18, 20, 21, 22 and 23, specialize the
   [cyclic cubic](../../research/triples/cubic.md) to obtain respectively
   40, 46, 57, 64, 70 and 77. At 20 the default verifier independently

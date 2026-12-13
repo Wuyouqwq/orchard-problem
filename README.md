@@ -4,6 +4,13 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
+[Lean now proves the real lower bound](Orchard/Lower.lean) for every
+positive size. A [separate real example](Orchard/NineteenResult.lean)
+attains 52 lines on 19 points, proving that every continuous threshold
+is at least 20. The [real proof guide](docs/formalization/REAL.md)
+explains the exact line count. Run `python -B scripts/verify_real.py --cache`
+with Lean 4.36.0 and Lake to build and inspect the declarations.
+
 The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed
 maximum theorem back to its mathematical inputs. The
 [current status](docs/formalization/STATUS.md), [open obligations](docs/formalization/OBLIGATIONS.md)
@@ -20,8 +27,8 @@ specified numerical input on this entire range. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
 identifies the geometric, combinatorial and computational steps that
-still need independent review. The equality also requires the
-[real construction](research/triples/cubic.md).
+still need independent review. The separate
+[real construction](research/triples/cubic.md) supplies the lower bound.
 
 The [75–79 argument](research/triples/threshold-75.md) splits
 350 size pairs into [293 incidence cases](research/triples/every-path-n.csv),
@@ -92,7 +99,7 @@ The working proof derives exact values for 17, 18, and 19 points by excluding co
 | 19 | `t3(19) = 52` | 53 and 54 |
 | 20 | `57 <= t3(20) <= 58` | 59 and 60 |
 
-At 19 points the formula gives 51 and the maximum is 52. The least threshold for the formula to hold at every subsequent size is therefore at least 20.
+At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResult.lean) suffices to certify the lower limit of 20 on a continuous threshold. The upper bound at 19 still depends on the working proof.
 
 ## Repository Layout
 

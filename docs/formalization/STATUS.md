@@ -8,9 +8,19 @@
 |---|---|---|
 | Conditional continuous threshold **75** | [Merged PR 19](https://github.com/ky-reflection/orchard-problem/pull/19), [`OrchardScale.exclude_from_75`](../../research/triples/orchard_75.lean) | Produce the input from an arbitrary violating real configuration. |
 | Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | No unconditional continuous real-plane threshold has yet been established by the Lean chain. |
-| Real lower bound | [Cyclic construction](../../research/triples/cubic.md) and the determinant and residue identities | A real witness and a line-count proof in Lean are still needed. |
-| Obstruction below 20 | [19-point construction](SMALL_CASES.md) with 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
+| Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete. The general upper bound remains separate. |
+| Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
 | Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. No unconditional Lean proof of these upper bounds is claimed. |
+
+## Real construction and obstruction
+
+The [real entry](../../Orchard.lean) was built from a Git tree export with
+no project build outputs and a new dependency directory, using the pinned
+manifest and official Mathlib cache. The manifest was unchanged.
+[The real verifier](../../scripts/verify_real.py) inspected 31 theorem
+types and their transitive axioms in a fresh Lean process. All passed.
+The [proof guide](REAL.md) distinguishes the statement for positive sizes,
+the 19-point obstruction and the outstanding maximum problem.
 
 ## Checks on the 75 baseline and additions
 
@@ -43,13 +53,12 @@ All results below are local unless explicitly marked otherwise.
   [the audit and its limits](SMALL_CASES.md). The DIMACS writers now
   preserve the archived LF bytes across platforms.
 
-The complete serial Std rebuild with nine historical routes and the
-two independent allocation passes are tracked separately from the quick
-pass. Update this register after those checks finish.
+The forward allocation suite reproduced the three hulls byte for byte
+and passed the additional label checks. The complete serial Std rebuild
+with nine historical routes and the reverse pass are tracked separately.
 
 ## Next proof
 
-Use the pinned library target in [the library register](LIBRARIES.md).
-Establish `Orchard.line_unique`, then identify the distinct affine lines
-meeting a finite real set in exactly three originals. See D1-LINE and
-D1-COUNT in [the ledger](OBLIGATIONS.md).
+Use [the real ordered-pair partition](../../Orchard/PairCount.lean) to
+supply the exact numerical defect budget, local parity and the largest
+line bound for every real violation. See D2-BUDGET in [the ledger](OBLIGATIONS.md).

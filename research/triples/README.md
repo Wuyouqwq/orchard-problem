@@ -10,8 +10,8 @@ geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
-labels require mathematical review. The lower bound comes from the
-[real construction](cubic.md). Neither the largest uncovered value
+labels require mathematical review. The [real construction](cubic.md) now has an
+[unconditional Lean proof](../../Orchard/Lower.lean). Neither the largest uncovered value
 74 nor the proposed optimal threshold is settled by this argument.
 
 ## Formalization and independent lemmas
@@ -85,7 +85,8 @@ onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
 `OrchardScale.exclude_from_75`. The theorems
 `conditional_upper_75` and `conditional_maximum_75`
-make the remaining assumptions explicit. A successful build of these
+make the assumptions of the Std route explicit. The [Mathlib entry](../../Orchard.lean)
+provides the real witness separately. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
 all-smooth, small-complement and earlier large-curve counts to this

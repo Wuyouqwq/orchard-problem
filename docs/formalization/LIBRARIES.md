@@ -15,12 +15,20 @@ environments independent. For exact replay of the small cases see
 [the evidence register](SMALL_CASES.md) and the
 [compiler and certificate requirements](../REPRODUCIBILITY.md#software-requirements-for-the-earlier-manuscript).
 
-## Mathlib integration target
+## Pinned Mathlib integration
 
 The [v4.36.0 release](https://github.com/leanprover-community/mathlib4/releases/tag/v4.36.0)
 resolves to [fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 and [pins Lean 4.36.0](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/lean-toolchain).
-The source paths below were checked in the tree at that revision.
+The [Lake configuration](../../lakefile.toml) and [manifest](../../lake-manifest.json)
+fix this revision and all eight transitive packages. The
+[real adapters](../../Orchard/RealAdapters.lean) instantiate the Std
+ring identity, ordered matrix and weighted certificate with Mathlib
+reals. The library permits non-module imports for compatibility with the
+original Std sources. [The real proof](REAL.md) also uses the
+trigonometric functions, finite sets, intermediate value theorem and
+`ZMod` from this pinned dependency. The source paths below were checked
+in the tree at that revision.
 They are candidates for specific obligations. Existence of a module
 does not establish a usable theorem in this project.
 

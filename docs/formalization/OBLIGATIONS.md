@@ -16,12 +16,12 @@ conjecture by implication.
 |---|---|---|
 | B-STD | Independent | Rebuild the [Std targets](AUDIT.md) in a fresh directory, check the import order and inspect the axiom reports. Preserve independent and historical targets. |
 | B-MAP | Connected to the inventory | Maintain an acyclic [dependency map](PROOF_MAP.md), link to each branch contract and distinguish the archive from the current proof. |
-| C-REAL | Open | Pin Lean and Mathlib. Instantiate [the determinant](../../research/triples/orchard_determinant.lean) and [ordered matrices](../../research/triples/orchard_plane_matrix.lean) over the same real field. Check the chosen instances and axioms. |
-| D1-LINE | Open | Define `Orchard.Point` as a pair of reals. Prove `Orchard.line_unique` for two distinct points on an affine line, including vertical lines. |
-| D1-COUNT | Open | Take the image of all ordered distinct pairs of $S$ under the line map. Filter by the cardinality of $S\cap\ell$. Show that every affine line with at least two originals occurs exactly once. Define the attainable values and their greatest element statement. |
-| D1-CHART | Draft | Choose an affine chart avoiding any given finite set of nonzero homogeneous vectors. Prove distinctness under nonproportionality, invariance under nonzero scaling and equivalence of the collinearity tests. |
-| D1-TRIG | Draft | Specialize [the cubic identity](../../research/triples/cubic.md) at $\pi j/n$. Derive that distinct triples are collinear exactly when their sum vanishes modulo $n$, and that there is no fourth original. |
-| D1-CYCLE | Draft | Count ordered solutions, subtract the union of the three coincidence events, prove the three-torsion count and six-to-one line count. Produce a finite real witness of size $n$ and exact value $F(n)$ for every $n\ge3$. |
+| C-REAL | [Connected](../../Orchard/RealAdapters.lean) | Pin Lean and Mathlib. Instantiate [the determinant](../../research/triples/orchard_determinant.lean) and [ordered matrices](../../research/triples/orchard_plane_matrix.lean) over the same real field. Check the chosen instances and axioms. |
+| D1-LINE | [Connected](../../Orchard/Lines.lean) | Define `Orchard.Point` as a pair of reals. Prove `Orchard.line_unique` for two distinct points on an affine line, including vertical lines. |
+| D1-COUNT | [Connected](../../Orchard/PairCount.lean) | Take the image of all ordered distinct pairs of $S$ under the line map. Filter by the cardinality of $S\cap\ell$. Show that every affine line with at least two originals occurs exactly once. Define the attainable values and their greatest element statement. |
+| D1-CHART | [Connected](../../Orchard/Chart.lean) | Choose an affine chart avoiding any given finite set of nonzero homogeneous vectors. Prove distinctness under nonproportionality, invariance under nonzero scaling and equivalence of the collinearity tests. |
+| D1-TRIG | [Connected](../../Orchard/CyclicPoints.lean) | Specialize [the cubic identity](../../research/triples/cubic.md) at $\pi j/n$. Derive that distinct triples are collinear exactly when their sum vanishes modulo $n$, and that there is no fourth original. |
+| D1-CYCLE | [Connected](../../Orchard/Lower.lean) | Count ordered solutions, subtract the union of the three coincidence events, prove the three-torsion count and six-to-one line count. Produce a finite real witness of size $n$ and exact value $F(n)$ for every $n>0$. |
 | D2-BUDGET | Draft | From an arbitrary set prove the pair partition, exact defect budget, vertex parity, maximum line cap and cut decompositions. Apply [`pair_budget`](../../research/triples/orchard_components.lean) without assuming its pair equality. |
 | D2-ORDER | Open | Construct the projective dual or antipodal lift, rotations, adjacent intersections, face walks and incidence multiplicities. Handle a pencil, a near-pencil, repeated edges and all infinite directions before using Euler or Melchior. |
 | D2-STARS | Draft | Obtain the six directions, [strips](../descent/one-sided-strips.md), regular vertices and [defect signs](../../research/triples/defect.md) from that same arrangement. |
@@ -42,6 +42,7 @@ conjecture by implication.
 | D5-COST | Replay | Refer to [the finite ledger](FINITE.md) for each interval. Certify potentials, allocation and optimization bounds for all legal inputs. Connect each universal inequality to its consumer. |
 | D6-UPPER | Open | Prove the upper bound directly for every finite real set in each covered interval. First close G-TAIL, then the late finite branch, then progressively earlier branches. |
 | D6-MAX | Open | Combine D1-CYCLE and D6-UPPER as an `IsGreatest` assertion and check the type, transitive axioms and clean rebuild. |
+| S-CONSTR | [Connected](REAL.md) | The cyclic lower bound holds at positive sizes. At 19 the separate example gives 52 and implies the threshold lower bound. |
 | D7 | Replay and drafts | Close [S-CONSTR, S-CERT and S17–S23](SMALL_CASES.md) separately, with exact constructions, complete classifications and a proved checking procedure. |
 | E-OPT | Open | After formalizing existing results, prove a continuous equality and an actual failure one step below it. The [19-point example](SMALL_CASES.md) only forces $N\ge20$. |
 

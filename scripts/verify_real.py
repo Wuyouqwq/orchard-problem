@@ -1,0 +1,111 @@
+"""Build the real orchard targets and inspect their declarations in a fresh Lean process.
+
+Use --cache to retrieve the official Mathlib dependencies of the selected
+entry first. Run from a fresh export when checking release reproducibility.
+"""
+
+import argparse
+import re
+import subprocess
+import sys
+
+from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
+
+THEOREMS = (
+    "maximum_iff",
+    "isLine_iff_linear",
+    "line_unique",
+    "mem_lines",
+    "mem_tripleLines",
+    "pair_partition",
+    "six_mul_triples",
+    "six_mul_triples_index",
+    "six_mul_triples_image",
+    "real_cubic_determinant",
+    "real_matrix",
+    "real_certificate",
+    "int_formula",
+    "six_formula",
+    "Homogeneous.exists_affine",
+    "CyclicCurve.determinant",
+    "cyclicPoints",
+    "card_completion_pairs",
+    "card_cyclicPairs",
+    "onLine_completion",
+    "six_mul_triples_completion",
+    "cyclic_lower",
+    "maximum_iff_upper",
+    "Nineteen.area_checked",
+    "Nineteen.exists_configuration",
+    "Nineteen.counted",
+    "Nineteen.det_iff",
+    "Nineteen.no_high_lines",
+    "Nineteen.attainable52",
+    "Nineteen.not_maximum",
+    "Nineteen.threshold_lower",
+)
+DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
+               "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
+
+
+def dependencies(entry):
+    """Inventory the direct external imports of the local source closure."""
+    todo, seen, libs = [entry], set(), set()
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        if name == "Std":
+            continue
+        if name.startswith("Mathlib."):
+            libs.add(name)
+            continue
+        head = name.split(".")[0]
+        check(head in ("Orchard", "triples"), "unknown dependency", name)
+        base = TRIPLES.parent if head == "triples" else ROOT
+        file = base / (name.replace(".", "/") + ".lean")
+        body = code(file)
+        bad = re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide|Lean\.ofReduce\w*)\b", body)
+        check(not bad, file, bad)
+        todo.extend(re.findall(r"^(?:public )?import\s+(\S+)", body, re.M))
+    print("Local Lean sources", len(seen - libs - {"Std"}), "Mathlib imports", len(libs))
+    return sorted(libs)
+
+
+def audit():
+    names = ["Orchard." + name for name in THEOREMS]
+    commands = ["import Orchard", "set_option pp.proofs false"]
+    commands.extend("#print Orchard." + name for name in DEFINITIONS)
+    for name in names:
+        commands.extend(["#check " + name, "#print axioms " + name])
+    result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT,
+                            input="\n".join(commands) + "\n", encoding="utf-8",
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(result.stdout, end="")
+    result.check_returncode()
+    reports = re.findall(
+        r"^'(Orchard\.[^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        result.stdout, re.M)
+    check([name for name, _ in reports] == names, "unexpected or missing axiom reports")
+    for name, axioms in reports:
+        used = {s.strip() for s in axioms.split(",") if s.strip()}
+        check(used <= ALLOWED, name, used)
+    print("PASS real entry types and transitive axiom lists", len(reports))
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--cache", action="store_true", help="fetch the required Mathlib cache first")
+    args = cli.parse_args()
+    libs = dependencies("Orchard")
+    if args.cache:
+        subprocess.run(["lake", "exe", "cache", "get", *libs], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "Orchard"], cwd=ROOT, check=True)
+    audit()
+
+
+if __name__ == "__main__":
+    main()

@@ -29,9 +29,15 @@ Greatest value F(n) for real S of size n, n ≥ 75
    └─ exclusion of the assembled integer alternatives: exclude_from_75
 ```
 
+The [real construction](REAL.md) now discharges the entire existence
+branch and the affine pair partition. [The 19-point obstruction](../../Orchard/NineteenResult.lean)
+uses the same line-counting interface. The table describes the required
+steps, including those now proved. See [the ledger](OBLIGATIONS.md)
+for the status of each step.
+
 ## Real inputs and reusable lemmas
 
-| Goal | Established part and source | Work needed at the interface |
+| Goal | Starting evidence | Interface and acceptance criterion |
 |---|---|---|
 | D1-LINE, D1-COUNT | [Definition in the draft](../../README.md) | A pair determines its affine line. Deduplicate as sets of points, then filter by the exact size of the intersection. Prove that no outsider is counted. |
 | D1-CHART, D1-TRIG | [`OrchardRange.cubic_determinant`](../../research/triples/orchard_determinant.lean) holds over a grind commutative ring with three unit-circle equations | Choose a linear coordinate nonzero on the finite set. Prove that affine equality means proportionality and a zero determinant is exactly collinearity in the chart. |

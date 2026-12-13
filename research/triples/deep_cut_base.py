@@ -99,6 +99,11 @@ def replay():
                 if 120 <= m+k <= 150 and 3*k <= m < 4*k+14]
     require(sorted(row[:3] for row in data) == sorted(expected), "scope")
     require(LEAN.read_text(encoding="utf-8") == lean_data(data), "Lean table")
+    audit_rows(data)
+
+
+def audit_rows(data):
+    """Check the loss and restoration witnesses in a supplied domain."""
     positive = losses = holes = 0
     for n, m, k, w, M, H, s in data:
         if w == 0:

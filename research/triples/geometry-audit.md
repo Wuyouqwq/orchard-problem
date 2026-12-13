@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_120.lean) applies to integers and
+zero. The [entry module](orchard_90.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the ten tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the eleven reports in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -33,6 +33,14 @@ of curves of size at least 12 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
+
+At 90–119, the [sector completion argument](threshold-90.md) uses
+[the same incidence family](orchard_close_bill.lean) as at 120.
+The new local inequality uses the whole allowance for nontriangular
+corners, including high corners and surplus from longer faces. The
+[kernel scan](orchard_close_scan.lean) checks all sizes and closed
+intervals as well as the loss table. The arithmetic of a complete
+closed grid uses the numbers of its tangents and flexes as inputs.
 
 At 120–179, the [short-triangle proof](threshold-120.md) starts its
 family at twelve. The [input](orchard_fan_bill.lean) has one stock
@@ -275,6 +283,27 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
+## Additional checks for 90 through 119
+
+Use the checks at 120 below for the common geometry and label
+partitions. The following changes need separate review.
+
+* In [the sector argument](polyfan_close.md) the eight points must
+  lie on one cubic before deleting any ears. Verify distinctness of
+  the nine points in the missing-intersection case and the line
+  factor obstruction even on a reducible cubic. Check both the
+  ordinary and high possibilities for the vertex opposite the run.
+* Review the use of Euler surplus in the opposite-corner count,
+  the far failure bit in the cold test, the correspondence of
+  [paired flags](polyfan_80.md) and the two contributions at a
+  marked edge. The two [orientation](polyfan_close_audit.py)
+  [audits](polyfan_80_audit.py) check inequalities on the allowed
+  words. Geometric completeness and cancellation still require proof.
+* In the [curve budget](threshold-90.md#a-closed-grid-bound), a
+  full pair with PQQ alone need not be closed. Check the tangent
+  count only after closure is known. Review the [translation input](deep-cut.md)
+  for the new cut sizes and the [independent cost calculation](audit_close.py).
+
 ## Additional checks for 120 through 179
 
 * Review the [fixed twelve supports](polyfan_cubic.md), including
@@ -373,8 +402,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their ten
-subintervals and require an exact concatenation to 120 through 1399.
+[finite checks](verify.py) read every integer in each of their eleven
+subintervals and require an exact concatenation to 90 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

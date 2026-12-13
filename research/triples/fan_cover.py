@@ -36,17 +36,6 @@ def net(n, m):
     return scores(n) - value(n, m, pure(n, m)) if m else scores(n)
 
 
-@cache
-def weights(lo, hi, b, t):
-    # No primary removal at b=0. Only actual (n,m) in a block enter the minimum.
-    if not b:
-        return tuple(
-            map(int, np.minimum.reduce([net(n, 0) for n in range(lo, hi + 1)]))
-        )
-    out = [net(n, m) for n in range(lo, hi + 1) for m in range(b, min(t, last(n)) + 1)]
-    return tuple(map(int, np.minimum.reduce(out)))
-
-
 def endpoint(n, b):
     d = 9 * (n - b)
     if b:
@@ -58,6 +47,12 @@ def success(n, b, l, r, a, c, need, factor=K + 1):
     if c == 0:
         return True
     if r >= 1000 * a:
+        return False
+    # OrchardRange.valid also checks growth past the reference n.
+    # The block uses only n itself. Keep the very same auxiliary
+    # slope as OrchardFan.band, after cancelling width and part.
+    slope = 500000 * n - 11250000 + 23750 * 400000
+    if 250000 * 10**6 * c * (a - 9) > slope * (1000 * a - r) ** 2:
         return False
     x = 1000 * a
     u = factor * (a - 9) * c
@@ -79,117 +74,6 @@ def success(n, b, l, r, a, c, need, factor=K + 1):
         return e * (q + u) < q * x * x
     s = l if q * x < (q + u) * l else r
     return q * (x - s) ** 2 > u * (e - s * s)
-
-
-@cache
-def bills(top, i):
-    return tuple(
-        (a, secondary(a)[i]) for a in range(T0, top + 1) if secondary(a)[i] > 0
-    )
-
-
-@cache
-def next_end(n, b, top, l, i, need):
-    if need <= 0:
-        return l
-    data = bills(top, i)
-
-    def ok(r):
-        return all(success(n, b, l, r, a, c, need) for a, c in data)
-
-    e = endpoint(n, b)
-    if ok(e):
-        return e
-    if not ok(l + 1):
-        return l
-    left, right = l + 1, e
-    while left + 1 < right:
-        r = (left + right) // 2
-        if ok(r):
-            left = r
-        else:
-            right = r
-    return left
-
-
-def best(lo, hi, b, t):
-    if b and (b * b <= 9 * hi or b < 18):
-        return None
-    top = t if not b else min(t, hi - b + 9, (hi + 9) // 2)
-    needs = weights(lo, hi, b, t)
-    rows = []
-    l = 0
-    end = endpoint(hi, b)
-    while l < end:
-        best_r = l
-        best_i = None
-        for i, p in enumerate(PRICES):
-            r = next_end(hi, b, top, l, i, needs[i])
-            if r > best_r:
-                best_i = i
-                best_r = r
-                if r == end:
-                    break
-        if best_i is None:
-            return None
-        rows.append((l, best_r, PRICES[best_i], needs[best_i]))
-        l = best_r
-    return (lo, hi, b, t, top, rows)
-
-
-def search(lo, hi):
-    out = []
-    b = 0
-    last_m = last(hi)
-    while b <= last_m:
-        # First choose as many sizes as possible without removing a row.
-        # Then increase the interval of primary sizes while coverage holds.
-        t = b if b else math.isqrt(9 * hi) + 1
-        result = best(lo, hi, b, t)
-        if result is None:
-            return None
-        z = last_m + 1
-        while t + 1 < z:
-            mid = (t + z) // 2
-            trial = best(lo, hi, b, mid)
-            if trial is None:
-                z = mid
-            else:
-                t = mid
-                result = trial
-        out.append(result)
-        b = t + 1
-    return out
-
-
-def search_all():
-    lo = START
-    while lo <= END:
-        # Prefer short lists over a single large rectangle with many slices.
-        winners = []
-        for hi in range(lo, min(END, lo + 15) + 1):
-            boxes = search(lo, hi)
-            if not boxes:
-                break
-            size = sum(
-                20 + sum(30 + len(bills(box[4], PRICES.index(r[2]))) for r in box[-1])
-                for box in boxes
-            )
-            winners.append((size / (hi - lo + 1), -hi, boxes))
-        require(winners, lo, "no cover")
-        _, h, boxes = min(winners)
-        print(
-            "found",
-            lo,
-            -h,
-            "blocks",
-            len(boxes),
-            "rows",
-            sum(len(b[-1]) for b in boxes),
-            flush=True,
-        )
-        yield from boxes
-        lo = 1 - h
 
 
 def parse_rows(text):
@@ -219,14 +103,6 @@ def rows_text(blocks):
         for row in rows:
             writer.writerow((*header, *row))
     return out.getvalue()
-
-
-def tables(blocks):
-    tops = {}
-    for *_, top, rows in blocks:
-        for _, _, p, _ in rows:
-            tops[p] = max(tops.get(p, 0), top)
-    return {p: bills(tops[p], PRICES.index(p)) for p in sorted(tops)}
 
 
 def fees_text(tabs):
@@ -262,6 +138,11 @@ def lean_text(blocks, tabs):
         "  rows : List Slice",
         "",
     ]
+    return "\n".join(s) + "\n" + lean_blocks(blocks, tabs) + "\nend OrchardFan\n"
+
+
+def lean_blocks(blocks, tabs):
+    s = []
     for p, entries in tabs.items():
         lines = ["(" + str(a) + "," + str(c) + ")" for a, c in entries]
         parts = [",".join(lines[i : i + 7]) for i in range(0, len(lines), 7)]
@@ -274,37 +155,191 @@ def lean_text(blocks, tabs):
         lines = [f"⟨{x},{y},{p},{z},rates{p}⟩" for x, y, p, z in rs]
         data.append(f"  ⟨{a},{b},{c},{d},{t},[\n    " + ",\n    ".join(lines) + "]⟩")
     s.append(",\n".join(data) + "]")
-    s.extend(["", "end OrchardFan", ""])
+    s.append("")
     return "\n".join(s)
 
 
-def check(blocks):
-    test_raw()
-    dist = set()
-    seen = set()
-    for a, b, c, d, t, rs in blocks:
-        require(
-            START <= a <= b <= END
-            and 0 <= c <= d <= last(b)
-            and (not c or c * c > 9 * b)
+class Cover:
+    """Contiguous covers using an explicit price list and per-size bounds.
+
+    The last admissible size need not increase with n. Use the maximum
+    across the whole block, removing unused pairs in weights and check.
+    """
+
+    def __init__(self, start, end, prices, last, net, secondary):
+        self.start, self.end = start, end
+        self.prices = prices
+        self.last, self.net, self.secondary = last, net, secondary
+
+    def largest(self, lo, hi):
+        return max(map(self.last, range(lo, hi + 1)))
+
+    @cache
+    def weights(self, lo, hi, b, t):
+        # No primary removal at b=0. Only actual (n,m) in a block enter the minimum.
+        if not b:
+            return tuple(
+                map(int, np.minimum.reduce([self.net(n, 0) for n in range(lo, hi + 1)]))
+            )
+        out = [
+            self.net(n, m)
+            for n in range(lo, hi + 1)
+            for m in range(b, min(t, self.last(n)) + 1)
+        ]
+        return tuple(map(int, np.minimum.reduce(out)))
+
+    @cache
+    def bills(self, top, i):
+        return tuple(
+            (a, self.secondary(a)[i])
+            for a in range(T0, top + 1)
+            if self.secondary(a)[i] > 0
         )
-        require(t == (d if not c else min(d, b - c + 9, (b + 9) // 2)))
-        for n in range(a, b + 1):
-            for m in range(c, min(d, last(n)) + 1):
-                require((n, m) not in seen, n, m)
-                seen.add((n, m))
+
+    @cache
+    def next_end(self, n, b, top, l, i, need):
+        if need <= 0:
+            return l
+        data = self.bills(top, i)
+
+        def ok(r):
+            return all(success(n, b, l, r, a, c, need) for a, c in data)
+
+        e = endpoint(n, b)
+        if ok(e):
+            return e
+        if not ok(l + 1):
+            return l
+        left, right = l + 1, e
+        while left + 1 < right:
+            r = (left + right) // 2
+            if ok(r):
+                left = r
+            else:
+                right = r
+        return left
+
+    def best(self, lo, hi, b, t):
+        if b and (b * b <= 9 * hi or b < 18):
+            return None
+        top = t if not b else min(t, hi - b + 9, (hi + 9) // 2)
+        needs = self.weights(lo, hi, b, t)
+        rows = []
         l = 0
-        need = weights(a, b, c, d)
-        for x, y, p, z in rs:
-            i = PRICES.index(p)
-            require(l == x < y and 0 < z == need[i])
-            for r, u in bills(t, i):
-                require(success(b, c, x, y, r, u, z), b, c, x, y, p, r, u, z)
-                dist.add((b, c, x, y, z, r, u))
-            l = y
-        require(l == endpoint(b, c), a, b, c, d, l)
-    require(seen == {(n, m) for n in range(START, END + 1) for m in range(last(n) + 1)})
-    return len(seen), len(dist)
+        end = endpoint(hi, b)
+        while l < end:
+            best_r = l
+            best_i = None
+            for i, p in enumerate(self.prices):
+                r = self.next_end(hi, b, top, l, i, needs[i])
+                if r > best_r:
+                    best_i = i
+                    best_r = r
+                    if r == end:
+                        break
+            if best_i is None:
+                return None
+            rows.append((l, best_r, self.prices[best_i], needs[best_i]))
+            l = best_r
+        return (lo, hi, b, t, top, rows)
+
+    def search(self, lo, hi):
+        out = []
+        b = 0
+        last_m = self.largest(lo, hi)
+        while b <= last_m:
+            # First choose as many sizes as possible without removing a row.
+            # Then increase the interval of primary sizes while coverage holds.
+            t = b if b else math.isqrt(9 * hi) + 1
+            result = self.best(lo, hi, b, t)
+            if result is None:
+                return None
+            z = last_m + 1
+            while t + 1 < z:
+                mid = (t + z) // 2
+                trial = self.best(lo, hi, b, mid)
+                if trial is None:
+                    z = mid
+                else:
+                    t = mid
+                    result = trial
+            out.append(result)
+            b = t + 1
+        return out
+
+    def search_all(self):
+        lo = self.start
+        while lo <= self.end:
+            # Prefer short lists over a single large rectangle with many slices.
+            winners = []
+            for hi in range(lo, min(self.end, lo + 15) + 1):
+                boxes = self.search(lo, hi)
+                if not boxes:
+                    break
+                size = sum(
+                    20
+                    + sum(
+                        30 + len(self.bills(box[4], self.prices.index(r[2])))
+                        for r in box[-1]
+                    )
+                    for box in boxes
+                )
+                winners.append((size / (hi - lo + 1), -hi, boxes))
+            require(winners, lo, "no cover")
+            _, h, boxes = min(winners)
+            print(
+                "found",
+                lo,
+                -h,
+                "blocks",
+                len(boxes),
+                "rows",
+                sum(len(b[-1]) for b in boxes),
+                flush=True,
+            )
+            yield from boxes
+            lo = 1 - h
+
+    def tables(self, blocks):
+        tops = {}
+        for *_, top, rows in blocks:
+            for _, _, p, _ in rows:
+                tops[p] = max(tops.get(p, 0), top)
+        return {p: self.bills(tops[p], self.prices.index(p)) for p in sorted(tops)}
+
+    def check(self, blocks):
+        dist = set()
+        seen = set()
+        for a, b, c, d, t, rs in blocks:
+            require(
+                self.start <= a <= b <= self.end
+                and 0 <= c <= d <= self.largest(a, b)
+                and (not c or c * c > 9 * b)
+            )
+            require(t == (d if not c else min(d, b - c + 9, (b + 9) // 2)))
+            for n in range(a, b + 1):
+                for m in range(c, min(d, self.last(n)) + 1):
+                    require((n, m) not in seen, n, m)
+                    seen.add((n, m))
+            l = 0
+            need = self.weights(a, b, c, d)
+            for x, y, p, z in rs:
+                i = self.prices.index(p)
+                require(l == x < y and 0 < z == need[i])
+                for r, u in self.bills(t, i):
+                    require(success(b, c, x, y, r, u, z), b, c, x, y, p, r, u, z)
+                    dist.add((b, c, x, y, z, r, u))
+                l = y
+            require(l == endpoint(b, c), a, b, c, d, l)
+        require(
+            seen
+            == {
+                (n, m)
+                for n in range(self.start, self.end + 1)
+                for m in range(self.last(n) + 1)
+            }
+        )
+        return len(seen), len(dist)
 
 
 def main():
@@ -314,13 +349,15 @@ def main():
     )
     args = parser.parse_args()
     root = ROOT / "fan_120.csv"
+    test_raw()
+    run = Cover(START, END, PRICES, last, net, secondary)
     blocks = (
-        list(search_all())
+        list(run.search_all())
         if args.write
         else parse_rows(root.read_text(encoding="ascii"))
     )
-    cases, comparisons = check(blocks)
-    tabs = tables(blocks)
+    cases, comparisons = run.check(blocks)
+    tabs = run.tables(blocks)
     for f, raw in (
         (root.name, rows_text(blocks)),
         ("fan_fees.csv", fees_text(tabs)),

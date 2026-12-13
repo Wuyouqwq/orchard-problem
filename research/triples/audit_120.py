@@ -92,18 +92,27 @@ def quotient(total, base, left, right, a, fee, demand):
     return (demand - draw) / 16
 
 
+def maximum(n):
+    return max(m for m in range(n) if m < 4 * (n - m) + 14)
+
+
 def audits():
+    return replay(120, 179, maximum, money, verify, "fan_fees.csv", "fan_120.csv")
+
+
+def replay(start, stop, maximum, revenue, check_records, fees_file, rows_file):
+    """Check an interval with its own size cutoff, prices and bill calculation."""
     rates = {}
-    for p, a, z in read("fan_fees.csv", "P a cost"):
+    for p, a, z in read(fees_file, "P a cost"):
         check(
             (p, a) not in rates and z > 0 and 44 <= p <= 96 and 12 <= a <= 145, p, a, z
         )
         rates[p, a] = z
     groups = defaultdict(list)
     for a, b, c, d, t, x, y, p, z in read(
-        "fan_120.csv", "first last low high top left right P need"
+        rows_file, "first last low high top left right P need"
     ):
-        check(120 <= a <= b <= 179 and 0 <= c <= d <= b and 12 <= t <= b)
+        check(start <= a <= b <= stop and 0 <= c <= d <= b and 12 <= t <= b)
         check(c == 0 or (c >= 18 and c * c > 9 * b))
         check(0 <= x < y and 44 <= p <= 96 and z > 0)
         groups[a, b, c, d, t].append((x, y, p, z))
@@ -128,14 +137,14 @@ def audits():
         )
         all_gaps.extend(gaps)
         for n in range(a, b + 1):
-            cap = max(m for m in range(n) if m < 4 * (n - m) + 14)
+            cap = maximum(n)
             for m in range(c, min(cap, d) + 1):
                 check((n, m) not in coverage, "duplicate", n, m)
                 coverage.add((n, m))
                 top = min(m, n - m + 9) if c else m
                 check(top <= t and (not c or m * m > 9 * n))
                 for x, y, p, z in rows:
-                    remaining = money(n, p) - z
+                    remaining = revenue(n, p) - z
                     check(remaining >= 0, "first", n, m, p, z)
                     if c:
                         records.add((n, m, 1, p, remaining))
@@ -150,10 +159,10 @@ def audits():
                         min(gaps, default=None),
                     )
                 )
-    domain = {(n, m) for n in range(120, 180) for m in range(n) if m < 4 * (n - m) + 14}
+    domain = {(n, m) for n in range(start, stop + 1) for m in range(maximum(n) + 1)}
     check(coverage == domain, "missing sizes", sorted(domain - coverage)[:10])
     check(rates_used == set(rates), "rate domain")
-    print("PASS independent bill checks", verify(sorted(records)))
+    print("PASS independent bill checks", check_records(sorted(records)))
     output = StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(
@@ -161,7 +170,7 @@ def audits():
             ","
         )
     )
-    for n in range(120, 180):
+    for n in range(start, stop + 1):
         vals = visits[n]
         ms, intervals, quadratics, demands, gaps = zip(*vals)
         check(sorted(ms) == list(range(max(ms) + 1)))
@@ -178,7 +187,7 @@ def audits():
             )
         )
     print(
-        "PASS 120..179",
+        f"PASS {start}..{stop}",
         len(coverage),
         "size cases,",
         len(all_gaps),

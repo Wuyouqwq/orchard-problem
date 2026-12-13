@@ -11,7 +11,8 @@
 | Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete. The general upper bound remains separate. |
 | Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
 | Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Derive projective rotations, face walks and the price estimates. |
-| Sets retaining at least 16 points of the specified 19 | [Greatest value 55 at size 20](../../Orchard/NineteenRetention.lean) | Does not determine the unrestricted 20-point maximum. |
+| Real rows and smooth subsets | [Ordered matrix, group and defect estimates](SMOOTH.md) | Supply the outstanding group, geometric and payment hypotheses. |
+| Sets retaining at least 16 points of a projective image of the specified 19 | [Greatest value 55 at size 20](../../Orchard/NineteenOverlap.lean) | Does not determine the unrestricted 20-point maximum. |
 | Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. No unconditional Lean proof of these upper bounds is claimed. |
 
 ## Real construction and obstruction
@@ -19,7 +20,7 @@
 The [real entry](../../Orchard.lean) was built from a Git tree export with
 no project build outputs and a new dependency directory, using the pinned
 manifest and official Mathlib cache. The manifest was unchanged.
-[The real verifier](../../scripts/verify_real.py) inspected 82 theorem
+[The real verifier](../../scripts/verify_real.py) inspected 269 theorem
 types and their transitive axioms in a fresh Lean process. All passed.
 The [proof guide](REAL.md) distinguishes the statement for positive sizes,
 the 19-point obstruction and the outstanding maximum problem. The
@@ -65,6 +66,6 @@ found 506 axiom reports across those 144 files, all within the allowlist.
 
 ## Next proof
 
-Connect the real lines of a labelled smooth subset to the finite group
-completion count. Construct the cyclic orders needed by D2-ORDER in
-[the ledger](OBLIGATIONS.md).
+Prove the medial identity and multiplication bounds on smooth projective
+points, then supply the tests on each real supporting cubic. Construct
+the signs and boundaries needed by D2-ORDER in [the ledger](OBLIGATIONS.md).

@@ -94,16 +94,35 @@ THEOREMS = (
     "Nineteen.Profile.retention_exact_17",
     "Nineteen.profile",
     "Nineteen.best_retaining",
+    "ordinary_of_noncollinear",
+    "ordinary_of_triple",
+    "Small.upper_17",
+    "Small.upper_18",
+    "Small.upper_20",
+    "Nineteen.Model.insert_le_57",
+    "Nineteen.Frame.best_projective",
+    "RealRows.family",
+    "RealRows.matrix",
+    "RealRows.late_exclusion",
+    "RealRows.System.upper",
+    "ProjectiveCubic.group_model",
+    "smooth_completionPairs_le",
+    "SmoothBudget.small_capacity_lt",
+    "SmoothBudget.quarter_capacity",
+    "GroupModel.upper",
+    "GroupModel.smooth_budget",
+    "GroupModel.small_upper",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
 DEFINITIONS += ("Violates", "richCost", "defects", "defectPairs", "maxLine", "incidentLines", "defectDegree", "defectBlock", "cut", "internalDefects", "savings", "leaves", "leafTriples", "insertionGain", "connectorCorrection",)
 DEFINITIONS += ("Nineteen.editBound",)
+DEFINITIONS += ("GroupModel", "ExteriorControl", "SmoothBudget", "ProjectiveCubic.Medial", "RealRows.CubicTests", "RealRows.System.Budget", "RealRows.System.Classified",)
 
 
 def dependencies(entry):
     """Inventory the direct external imports of the local source closure."""
-    todo, seen, libs = [entry], set(), set()
+    todo, seen, libs, marked = [entry], set(), set(), set()
     while todo:
         name = todo.pop()
         if name in seen:
@@ -121,13 +140,15 @@ def dependencies(entry):
         body = code(file)
         bad = re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide|Lean\.ofReduce\w*)\b", body)
         check(not bad, file, bad)
+        if head == "Orchard":
+            marked.update(re.findall(r"^#print axioms Orchard\.([\w.']+)\s*$", body, re.M))
         todo.extend(re.findall(r"^(?:public )?import\s+(\S+)", body, re.M))
     print("Local Lean sources", len(seen - libs - {"Std"}), "Mathlib imports", len(libs))
-    return sorted(libs)
+    return sorted(libs), sorted(marked - set(THEOREMS))
 
 
-def audit():
-    names = ["Orchard." + name for name in THEOREMS]
+def audit(marked):
+    names = ["Orchard." + name for name in (*THEOREMS, *marked)]
     commands = ["import Orchard", "set_option pp.proofs false"]
     commands.extend("#print Orchard." + name for name in DEFINITIONS)
     for name in names:
@@ -153,11 +174,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--cache", action="store_true", help="fetch the required Mathlib cache first")
     args = cli.parse_args()
-    libs = dependencies("Orchard")
+    libs, marked = dependencies("Orchard")
     if args.cache:
         subprocess.run(["lake", "exe", "cache", "get", *libs], cwd=ROOT, check=True)
     subprocess.run(["lake", "build", "Orchard"], cwd=ROOT, check=True)
-    audit()
+    audit(marked)
 
 
 if __name__ == "__main__":

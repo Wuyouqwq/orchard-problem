@@ -115,3 +115,38 @@ greatest value of 55 for each **minimum** retention from 16 through 19.
 The table makes no claim of attainability at exact retention 16, 17 or
 18. This rules out 57 or more in this class. The unrestricted 20-point
 question remains in [the separate ledger](SMALL_CASES.md).
+
+### Projective retention
+
+[`Nineteen.Frame.best_projective`](../../Orchard/NineteenOverlap.lean)
+takes the greatest value over the set of **all** nonsingular real
+projective transformations and all affine sets of size 20. The same
+threshold of at least 16 common points gives a maximum of 55. The
+labels outside the overlap are allowed to land at infinity. A new
+chart avoids both finite families at once. [The frame calculations](../../Orchard/NineteenFrame.lean)
+control determinants under the transformation and the
+[pullback](../../Orchard/NineteenPullback.lean) transfers the exterior
+bounds. If only the labelled collinearity table is prescribed, the
+weaker [`Model.insert_le_57`](../../Orchard/NineteenModel.lean) bounds a
+one-point extension by 57.
+
+## Ordinary lines and small even cases
+
+[`Projection.separating`](../../Orchard/Projection.lean) chooses a shear
+making all horizontal coordinates distinct. Thus every determined
+line has a finite slope. Minimize the positive vertical distance from
+an original $E$ to a determined line. Two points $P,Q$ of this line
+strictly on the same side of $E$ in horizontal order, with $P$ farther
+away, give a smaller positive distance from $Q$ to $PE$. Indeed the
+ratio to the original distance is $|x_Q-x_P|/|x_E-x_P|<1$.
+So there is at most one original per side. This proves
+[`ordinary_of_noncollinear`](../../Orchard/Sylvester.lean) and its
+specialization to sets with a triple line and at least four points.
+
+[Parity alone](../../Orchard/SmallBounds.lean) gives upper bounds 48 at
+18 points and 60 at 20 points. In either of the two highest cases at
+each size [`paired_18` and `paired_20`](../../Orchard/SmallEven.lean)
+exclude high lines. At 48 or 60 every vertex has ordinary degree one.
+At 47 there are 12 ordinary lines and at least three leaf-to-leaf
+edges. At 59 the corresponding counts are 13 and at least four.
+These reductions do not exclude the cases.

@@ -3,6 +3,16 @@ import Orchard.NineteenResult
 import Orchard.NineteenChart
 import Orchard.Sparse
 import Orchard.NineteenRetention
+import Orchard.Sylvester
+import Orchard.SmallEven
+import Orchard.NineteenOverlap
+import Orchard.RowFamily
+import Orchard.StripSystem
+import Orchard.QuarterUpper
+import Orchard.Restore
+import Orchard.StarGroup
+import Orchard.Polar
+import Orchard.Chord
 
 /-!
 # The real orchard problem

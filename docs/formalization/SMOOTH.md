@@ -1,0 +1,158 @@
+# Real rows and the smooth-subset argument
+
+[Main ledger](OBLIGATIONS.md) · [Geometric inputs](GEOMETRY.md) · [Real defect counts](DEFECTS.md)
+
+## Finite incidence family
+
+Fix the original finite real set $S$ and a row threshold $d\ge10$.
+A row is the **entire** smooth zero set in $S$ of a full cubic with
+no real line component, provided this set has at least $d$ members.
+[The labels](../../Orchard/RealRows.lean) form a filtered powerset of
+$S$. There is no assumption that the space of coefficients is finite.
+The affine nine-intersection bound proves that equal labels require
+proportional equations. Conversely, proportionality gives the same
+vanishing and smoothness. Thus an arbitrary representative per label
+correctly marks every point in every column. A singular original is not
+marked. [The decomposition](../../Orchard/SmoothRows.lean) counts it
+among the exceptions, with at most one singular original.
+
+`RealRows.rows` supplies `OrchardPlane.Rows`. Its ordered matrix and
+certificate theorems now apply directly. [`RealRows.family`](../../Orchard/RowFamily.lean)
+uses the actual columns of $S$ and the requested reference bound $N$.
+It also covers the empty family. The maximum row size is attained for
+a nonempty family. Removal, the choice of a largest row and passage
+from signed to positive contributions use the same set of rows.
+At $282\le n\le1399$, `late_exclusion` requires the stated cap and
+`Contributions` for each eligible band with reference size
+$\max(n,283)$. Producing these inequalities is still a geometric
+obligation.
+
+## D3-GROUP
+
+A [projective cubic](../../Orchard/ProjectiveCubic.lean) has a full
+affine equation and no real line component. Use normalized representatives
+of the smooth real projective points, including infinity. For two distinct
+points the remaining root of the restriction to their line is given by
+the two mixed coefficients of the cubic. For a repeated point use the
+tangent direction, retaining multiplicity three at a flex.
+[The chord and tangent operation](../../Orchard/CubicStar.lean) $x*y$
+is symmetric and satisfies $x*(x*y)=y$. Its output is a valid smooth
+point even on a singular cubic.
+
+[`StarGroup`](../../Orchard/StarGroup.lean) isolates the medial law
+$$
+(a*b)*(c*d)=(a*c)*(b*d).
+$$
+Given this law and any smooth origin $o$, define $x+y=o*(x*y)$.
+The medial law for $+$ with the third input $o$ gives associativity.
+The inverse is $x*(o*o)$ and the fixed collinear sum is $\kappa=o*o$.
+Then $\kappa-(x+y)=x*y$. The affine labels are injective on the smooth
+subset. An arbitrary cubic still needs the medial identity and the
+multiplication-fibre estimates to use this group route.
+
+## D3-LOSS
+
+Let $A$ be a finite subset of an additive abelian group. Put
+$m=|A|$. A pair $x,y\in A$ completes to $z=\kappa-(x+y)$. A good
+pair has $z\in A$ and three distinct entries. Write $D$ for the number
+of ordered failures with $z\notin A$, $b$ for the number of $x$ with
+$\kappa-2x\in A$ and $f$ for the number of $x$ with $3x=\kappa$.
+[The exact count](../../Orchard/SmoothCount.lean) is
+$$
+6T+D+3b=m^2+2f.
+$$
+[`GroupModel.count`](../../Orchard/GroupModel.lean) identifies $6T$ with
+the number of good pairs on any injectively labelled set of real points
+satisfying the collinear-sum equivalence. A fourth point is ruled out
+by uniqueness of the completion. No global parametrization of an
+unrelated part of the plane is assumed.
+
+### All points labelled
+
+[Translations](../../Orchard/SmoothTranslation.lean) with loss $x$
+satisfy $x(m-x)\le D$. A gap between low and high losses gives a
+[finite subgroup](../../Orchard/SmoothCoset.lean). The
+[rectangles across its coset](../../Orchard/SmoothOutside.lean) bound
+both the failures on the retained set and the number of outliers.
+[`exists_smooth_coset`](../../Orchard/SmoothUpper.lean) gives a
+completion-closed coset $C$ with at most one outlier and at most three
+holes whenever $m\ge17$ and $D\le3m-8$.
+
+For the upper bound the remaining hypotheses are at most four solutions
+to $2x=t$ for every $t$ and at most three to $3x=\kappa$, tested on
+finite subsets. The [closed count](../../Orchard/ClosedCoset.lean)
+and [deletion correction](../../Orchard/CosetDeletion.lean) then
+give `smooth_completionPairs_le`. The real entry `GroupModel.upper`
+holds for $m\ge17$ with the same hypotheses.
+
+### Small complement
+
+Write $W\subseteq S$ for the labelled points, $A$ for their labels and
+$k=|S\setminus W|$. For a violation, [`GroupModel.smooth_budget`](../../Orchard/GroupBudget.lean)
+takes the internal defect graph computed in **all** of $S$. In a row of
+the failure matrix, any entry outside the defect graph is either the
+diagonal or determines a triple with an exterior point. The latter
+point recovers the column uniquely. This proves the row limit $k+1$,
+including the diagonal. [`SmoothBudget`](../../Orchard/SmallDefect.lean)
+therefore supplies $D\le m(k+3)+2k-8$ and the
+[charged rectangle bound](../../Orchard/SmallTranslation.lean).
+
+In the [uniform region](../../research/triples/orchard_uniform.lean)
+$$
+m\ge161,\qquad k\ge1,\qquad 64(k+4)\le15(m-4),
+$$
+[`small_coset`](../../Orchard/SmallCoset.lean) selects a closed coset
+$C$ with $s=|A\setminus C|\le4$, $u=|A\cap C|$ and $8r\le3u$ for
+$r=|C\setminus A|$. The [hole identity](../../Orchard/SmallHoles.lean)
+and [reinsertion estimate](../../Orchard/SmallUpper.lean) use this same
+coset. [`GroupModel.capacity`](../../Orchard/Restore.lean) proves the
+corresponding inequality for the real triple count,
+$$
+6T(S)\le \#\mathrm{goodPairs}(A\cap C)+6k(6+r)+3(k+s)(k+s-1).
+$$
+First restore the $s$ outliers. No pair of retained points can complete
+to one of them. Next restore the $k$ exterior points. `ExteriorControl`
+requires at most six exceptional lines per exterior point and a unique
+line for each other completion label. Any such label on a retained
+ordinary line must be missing. The remaining term pays for all pairs
+among the restored points. These steps use the real edit inequalities
+and allow high lines after reinsertion. `GroupModel.small_upper` thus
+needs only the label model, the two multiplication bounds, the geometric
+exterior control and the region conditions.
+
+[Polar conics](../../Orchard/Polar.lean) give at most six tangency points
+through an exterior original. A singular original lies on neither
+a smooth tangent nor a chord through two smooth points.
+[The chord lemma](../../Orchard/Chord.lean) handles a fixed completion
+even when it lies at infinity.
+
+### Quarter region
+
+For $m\ge70$, $k\ge1$ and $m\ge4k+14$, [the subgroup proof](../../Orchard/QuarterCoset.lean)
+gives at most two outliers. [The additive energy](../../Orchard/QuarterEnergy.lean)
+is counted by sums and differences in the same subgroup. The
+[density inequalities](../../Orchard/QuarterDensity.lean) use the
+actual failures and holes. [`SmoothBudget.quarter_upper`](../../Orchard/QuarterUpper.lean)
+uses the preceding capacity for $k+s\le11$. For $k+s\ge12$ it requires
+`RestoredCounts`, including the ordinary-line inequality on the augmented
+configuration. Its derivation from the arrangement remains open.
+
+## G-TAIL
+
+[`RealRows.System`](../../Orchard/StripSystem.lean) assigns each pivot
+one list of partner sets. Each partner set must lie on a full cubic with
+the pivot. The holes are the actual uncovered points. A support has
+strictly fewer partners than its total original occupancy. A pivot
+outside a line-free target cubic has at most nine target points on
+each supporting cubic. A union of two lines has at most twice the
+actual longest determined line size.
+
+`System.upper` gives $T(S)\le F(|S|)$ at $|S|\ge1400$ if a system
+has the stated price-eight budget, passes the smooth-complement tests
+and classifies the remaining reducible supports. It derives the
+[tail cover](../../research/triples/orchard_tail_bridge.lean) on that
+same system. These conditions are not supplied by the theorem itself.
+The two-line alternative in `Classified` is sufficient, but may be
+stronger than required. If each central pair contributes at least one
+partner on a fixed line, its size bound follows directly by counting
+partners. The other partners need not lie on a second line.

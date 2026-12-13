@@ -29,6 +29,8 @@ Greatest value F(n) for real S of size n, n ≥ 75
    └─ exclusion of the assembled integer alternatives: exclude_from_75
 ```
 
+[Real rows and smooth counts](SMOOTH.md) track the reductions to the
+incidence certificate, smooth-complement tests and price-eight cover.
 The [real construction](REAL.md) now discharges the entire existence
 branch and the affine pair partition. [The defect counts](DEFECTS.md)
 connect this partition to the residue budget, local degrees and cuts. [The 19-point obstruction](../../Orchard/NineteenResult.lean)

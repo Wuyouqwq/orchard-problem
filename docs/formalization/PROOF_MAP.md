@@ -19,7 +19,8 @@ Greatest value F(n) for real S of size n, n ≥ 75
    ├─ equalities on point pairs and defects, including all high lines
    ├─ open: real violation → an alternative at that same size
    │  ├─ smooth or small complement → real group, translations, restoration (proved)
-   │  ├─ real arrangement → regular stars, pieces, strips, omissions
+   │  ├─ real arrangement → sign chambers, sides, Euler and Melchior (proved)
+   │  ├─ open: regular stars, pieces, strips, omissions
    │  │  ├─ n ≥ 1400 → cubic cap and eight-unit cover → TailInput
    │  │  └─ n ≤ 1399 → one finite family and common inventories
    │  │     ├─ neighbor, endpoint, class, component and allocation bounds
@@ -46,7 +47,7 @@ for the status of each step.
 | D1-CHART, D1-TRIG | [`OrchardRange.cubic_determinant`](../../research/triples/orchard_determinant.lean) holds over a grind commutative ring with three unit-circle equations | Choose a linear coordinate nonzero on the finite set. Prove that affine equality means proportionality and a zero determinant is exactly collinearity in the chart. |
 | D1-CYCLE | [Construction](../../research/triples/cubic.md) and [`OrchardRange.cyclic_count`](../../research/triples/orchard_components.lean) | Count the distinct ordered solutions using a three-torsion count, then pass to unoriented lines. The integer lemma alone only identifies the resulting expression. |
 | D2-BUDGET | [`Orchard.Violates.budget`](../../Orchard/Budget.lean) uses [`OrchardRange.pair_budget`](../../research/triples/orchard_components.lean) | The real equation is $6T+2(O+6y+X)=n(n-1)$, where $X$ sums pairs on lines with at least five originals. A line of size four contributes six pairs to $6y$. |
-| D2-ORDER | [Defect graph](../../research/triples/defect.md), [order lemmas](../../research/triples/orchard_arc_gap.lean) and [six directions](../../research/triples/six.md) | Real signs, rotation, adjacency, faces, Euler surplus and local propagation. A folded cyclic word requires a geometric lift. |
+| D2-ORDER | [Real chamber counts](ARRANGEMENT.md), [order lemmas](../../research/triples/orchard_arc_gap.lean) and [six directions](../../research/triples/six.md) | Real signs, rotation, adjacency, faces, Euler surplus and local propagation. A folded cyclic word requires a geometric lift. |
 | D3-CURVE | [Affine results](../../research/triples/plane.md) and [smooth selection](../../research/triples/orchard_smooth.lean) | Construct the equations, distinguish equal curves, include every smooth original, and cover the reducible alternative. |
 | D3-GROUP | [Real cubic upper bounds](../../Orchard/CubicUpper.lean), [finite losses](../../research/triples/orchard_losses.lean), [Dyson transform](../../research/triples/orchard_transform.lean), [branches](../../research/triples/orchard_branches.lean) | `star_medial`, `twice_le_four` and `flexes_le_three` establish the group inputs for the two real cubic regions. The angular projection has additional order requirements. |
 | D4-LOCAL, D5-COST | [Audit guide](../../research/triples/geometry-audit.md) and [per-interval contracts](FINITE.md) | Prove completeness and disjoint payment of the geometric cases. Certify every imported inequality and label capacity. |

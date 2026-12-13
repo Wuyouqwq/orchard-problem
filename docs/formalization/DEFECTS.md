@@ -180,3 +180,27 @@ the exact defect count. All four rows below have no high lines.
 These are necessary conditions on the remaining candidates. The same
 file proves the preliminary upper bounds 67, 73 and 81 at 21, 22 and
 23 points respectively.
+
+## Paired grids
+
+At the candidate counts the [pivot lemmas](../../Orchard/SmallPivots.lean)
+give two axes. The [chart proof](../../Orchard/KMChart.lean) sends
+their line to infinity and proves injectivity and the exact determinant
+criterion on the remaining originals. The [double fibres](../../Orchard/SmallGrid.lean)
+are real point conditions. In the table each of the $m$ used rows and
+each of the $m$ used columns contains two of the $2m$ remaining points.
+
+| $n$ | Assumption on $T$ | Points on the axis line | $m$ |
+|---|---|---|---|
+| 17 | at least 41 | 3 | 7 |
+| 18 | at least 47 | 2 | 8 |
+| 19 | at least 53 | 3 | 8 |
+| 20 | at least 59 | 2 | 9 |
+
+For odd sizes [the third direction](../../Orchard/SmallDiagonal.lean)
+has at most two points in each fibre, and at least $m-1$ doubled
+fibres. In the perfect matching cases (48 at 18 and 60 at 20),
+[the exposed corners](../../Orchard/KMBoundary.lean) leave a smaller
+grid with $m-2$ used rows and columns, still with all fibres doubled.
+These restrictions precede the individual case exclusions and the
+[archived certificate checks](SMALL_CASES.md).

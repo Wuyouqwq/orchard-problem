@@ -124,6 +124,14 @@ THEOREMS = (
     "kelly_moser",
     "kelly_moser_of_triple",
     "SmoothBudget.spectrum_linear_upper",
+    "Dual.euler",
+    "Dual.melchior",
+    "Dual.corner_bound",
+    "RealRows.System.upper_of_paths",
+    "Small.diagonals_17",
+    "Small.diagonals_19",
+    "ArcBudget.short",
+    "GridCounterexample.large_fibre",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -131,6 +139,7 @@ DEFINITIONS += ("Violates", "richCost", "defects", "defectPairs", "maxLine", "in
 DEFINITIONS += ("Nineteen.editBound",)
 DEFINITIONS += ("GroupModel", "ExteriorControl", "SmoothBudget", "ProjectiveCubic.Medial", "RealRows.CubicTests", "RealRows.System.Budget", "RealRows.System.Classified",)
 DEFINITIONS += ("ProjectiveCubic.Curve", "ProjectiveCubic.Pt", "ProjectiveCubic.star", "RealRows.smoothSet", "RestoredCounts", "SpectrumCounts",)
+DEFINITIONS += ("Dual.chambers", "Dual.sides", "Dual.Spans", "Dual.excess", "Dual.lineExcess", "Dual.badCorners", "RealRows.System.Paths", "RealRows.Run.Valid", "RealRows.Regular", "KM.PairedGrid", "ArcBudget", "ArcLabel",)
 
 
 def dependencies(entry):

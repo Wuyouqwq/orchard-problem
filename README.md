@@ -13,6 +13,12 @@ prove the residue budget for every real violation. For 20-point sets
 retaining at least 16 points of a projective image of the 19-point
 example, Lean gives an exact maximum of 55.
 
+The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
+chambers and sides, with an exact Melchior error for noncollinear sets.
+The [charged path theorem](Orchard/StripCover.lean) derives the upper
+bound at sizes from 1400 given the specified paths and their joint budget.
+Constructing those paths with that budget remains open.
+
 There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
 For a real cubic without a line component, let `m` count the original
 smooth points on it and `k` all other originals, including a possible

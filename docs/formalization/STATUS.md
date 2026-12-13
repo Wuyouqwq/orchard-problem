@@ -10,6 +10,7 @@
 | Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | No unconditional continuous real-plane threshold has yet been established by the Lean chain. |
 | Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete. The general upper bound remains separate. |
 | Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
+| Real arrangement | [Euler identity, side incidence and exact Melchior error](ARRANGEMENT.md) | Order the intersections and construct the charged paths. |
 | Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Derive projective rotations, face walks and the price estimates. |
 | Real cubic regions | [All smooth from 17 and the small complement region](../../Orchard/CubicUpper.lean) | Prove that an arbitrary violation supplies the remaining strip and payment hypotheses. |
 | Ordinary lines | [Kelly–Moser and extremal restrictions](DEFECTS.md#the-kellymoser-bound) | Complete the individual candidate exclusions. |
@@ -21,14 +22,14 @@
 The [real entry](../../Orchard.lean) was built from a Git tree export with
 no project build outputs and a new dependency directory, using the pinned
 manifest and official Mathlib cache. The manifest was unchanged.
-[The real verifier](../../scripts/verify_real.py) inspected 375 theorem
+[The real verifier](../../scripts/verify_real.py) inspected 482 theorem
 types and their transitive axioms in a fresh Lean process. All passed.
 The [proof guide](REAL.md) distinguishes the statement for positive sizes,
 the 19-point obstruction and the outstanding maximum problem. The
 [defect and retention proofs](DEFECTS.md) use the same real line count.
 The [cubic regions](SMOOTH.md#real-upper-bounds-proved-here) no longer
 assume a group law or fibre estimates. The audited import closure contains
-130 local Lean files. The full baseline audit below runs independently
+166 local Lean files. The full baseline audit below runs independently
 of this target.
 
 ## Checks on the 75 baseline and additions
@@ -70,6 +71,6 @@ found 506 axiom reports across those 144 files, all within the allowlist.
 
 ## Next proof
 
-Construct the signs, face incidence and Euler counts needed by D2-ORDER.
-The retained-strip cover now needs its budget and support classification.
+Construct ordered runs and bound the total cost on the same real system.
+The path version of the cover already proves its support classification.
 See [the ledger](OBLIGATIONS.md) and [the real cubic proof](SMOOTH.md).

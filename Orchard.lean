@@ -17,6 +17,13 @@ import Orchard.CubicUpper
 import Orchard.SmallOdd
 import Orchard.KMEquality
 import Orchard.SpectrumUpper
+import Orchard.Melchior
+import Orchard.StripCover
+import Orchard.StripRun
+import Orchard.SmallDiagonal
+import Orchard.KMBoundary
+import Orchard.ArcShort
+import Orchard.ArcCounterexample
 
 /-!
 # The real orchard problem

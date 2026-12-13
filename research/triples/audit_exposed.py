@@ -1,4 +1,4 @@
-"""Independent rational replay for the charges at 231 through 233.
+"""Independent rational replay for the charges at 228 through 233.
 
 The bits are exterior G slots and the variables are payments. There is
 no enumeration of point sets, line arrangements, or matroids.
@@ -9,7 +9,8 @@ from itertools import product
 from check_282_cap import require
 
 
-def audit(H,cover):
+def audit(H,cover,twins=False):
+    require(not twins or cover)
     count=Counter()
     per=(H-2)/2
     q=H/2 if cover else per
@@ -17,18 +18,18 @@ def audit(H,cover):
     half=(q-free/2)/2
     payment=Q(3,4) if cover else 3
     price=3+4*per+cover+q+2*half-(free/2 if cover else Q(3,2))
-    R=price-(Q(1,2) if cover else Q(3,2))
+    R=price-(Q(5,8) if twins else Q(1,2) if cover else Q(3,2))
     G=3+3*per+2*half
-    beta=Q(7,2) if cover else 2*half+9
-    extra=Q(1,2) if cover else 3
-    shared=0 if cover else Q(3,2)
+    beta=Q(31,8) if twins else Q(7,2) if cover else 2*half+9
+    extra=1 if twins else Q(1,2) if cover else 3
+    shared=Q(1,8) if twins else 0 if cover else Q(3,2)
     reserve=0 if cover else 3
     def isolated(n,p):
         return n*(half-payment)+p*reserve
     U=3+per+max(isolated(j,1) for j in range(3))
     def split(e,b,linked):
         return (3+3*per+cover+isolated(e,1-linked)
-                +(half if b else q)+linked*extra)
+                +(half if b else q)+linked*(extra-e*free*twins))
     def blocks(slots):
         seq=(1,)+slots+(1,)
         return [seq[i:i+3] for i in range(0,8,2)]
@@ -59,7 +60,7 @@ def audit(H,cover):
         if bill>0:
             if len(deficient)==1:
                 require(pattern[deficient[0]]==(1,0,1))
-                require(bill<=free+extra and bill<=2*free+reserve)
+                require(bill<=free+extra and bill<=2*free+reserve+twins*Q(1,4))
                 count['one missing middle']+=1
             else:
                 require(len(deficient)==2 and min(sizes)==2)
@@ -96,7 +97,7 @@ def audit(H,cover):
             if full[i]:
                 used+=price
                 continue
-            single=Q(9,4) if cover else half+3
+            single=Q(33,16) if twins else Q(9,4) if cover else half+3
             l,r=full[i-1],full[(i+1)%4]
             options=[3+2*single,3+2*per+q+single]
             options.extend(3+2*per+cover+shared+isolated(a,1)+isolated(b,1)
@@ -112,5 +113,6 @@ def audit(H,cover):
 
 if __name__=='__main__':
     results=audit(Q(9,2),True)
+    print('two-sided cover',dict(audit(Q(9,2),True,twins=True)))
     for h in (Q(11),Q(31,2)):results.update(audit(h,False))
     print('local counts',dict(results))

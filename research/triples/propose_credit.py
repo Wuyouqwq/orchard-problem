@@ -14,6 +14,7 @@ for a,g,m,w in read_csv("curves_mesh.csv"):
 
 def budget(n):
     b=n-2*(n%3==0)
+    if n<=230:return 175*b-1282
     if n<=233:return 177*b-1296
     if n<=236:return 179*b-1304
     if n<=239:return 182*b-1328
@@ -75,7 +76,7 @@ def cost(a,l,r,N,HIGH):
 
 
 def generate(N,HIGH,u,v,lx,rx):
-    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (85 if N<=244 else 87 if N<=259 else 89)
+    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
     top=max(42,top)
     cap=(T<=top)
     shift=9 if u else 0
@@ -131,7 +132,8 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    if N<=244:ans+=part(86,142,33,42)+part(86,144 if N==232 else 146 if N==235 else 149 if N<=241 else 150,43,160)
+    if N==229:ans+=part(84,135,33,42)+part(84,142,43,160)
+    elif N<=244:ans+=part(86,142,33,42)+part(86,144 if N==232 else 146 if N==235 else 149 if N<=241 else 150,43,160)
     elif N<=250:ans+=part(88,147,33,42)+part(88,150 if N==247 else 154,43,160)
     elif N<=259:ans+=part(88,147,33,40)+part(88,153 if N==253 else 155,41,160)
     else:ans+=part(90,153,33,42)+part(90,160,43,160)
@@ -146,7 +148,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scale',action='store_true')
     scaled=parser.parse_args().scale
-    frames=((232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    frames=((229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
     rows=[row for frame in frames for box in boxes(*frame) for row in box]
     path=Path(__file__).with_name('bands_scale.csv' if scaled else 'bands_credit.csv')
     with path.open('w',newline='',encoding='ascii') as f:

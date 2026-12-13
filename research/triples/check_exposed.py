@@ -26,7 +26,7 @@ def ordinary_edges():
     return count
 
 
-def masks(R,G,T,U,B,c,big,beta,Q0,drop,few,cover):
+def masks(R,G,T,U,B,c,big,beta,Q0,drop,few,cover,twins):
     count=0
     for f in range(1,64):
         sectors=f.bit_count()
@@ -50,7 +50,8 @@ def masks(R,G,T,U,B,c,big,beta,Q0,drop,few,cover):
                 # With two regular sides and i apex requests paid,
                 # take the larger of the full and special allowances.
                 cost+=sum(rates)
-                if exceptional==0:cost+=max(3*drop-beta,2*drop-beta/2,drop)
+                if exceptional==0:cost+=max(3*drop-beta,2*drop-beta/2,0 if twins else drop)
+                if twins and exceptional==2 and rates==[B,B]:cost-=Q(1,4)
                 if exceptional==1:cost+=drop
             if not x and sectors==2 and any(bit(f,i) and bit(f,i+3) for i in range(3)):
                 if not cover:cost+=3
@@ -59,39 +60,40 @@ def masks(R,G,T,U,B,c,big,beta,Q0,drop,few,cover):
     return count
 
 
-def account(H,cover):
+def account(H,cover,twins=False):
+    require(not twins or cover)
     q=H/2 if cover else (H-2)/2
     s=(H-3 if cover else H-5)/4
     r=q-s
     R0=3+2*(H-2)+cover+q+r-(Q(3,8) if cover else Q(3,2))
-    drop=Q(1,2) if cover else Q(3,2)
+    drop=Q(5,8) if twins else Q(1,2) if cover else Q(3,2)
     R=R0-drop
     G=3+3*(H-2)/2+r
     T=H+1+q
     U=3+(H-2)/2+r-cover*Q(3,2)
     h=G-T
-    beta=Q(7,2) if cover else r+9
+    beta=Q(31,8) if twins else Q(7,2) if cover else r+9
     B=R-G+beta/2
     D=(3*(R-G)+beta)/4
     F=1+4*G-3*R-beta
     Q0=1-R+G+T/2-beta-F
     d=Q(1,2) if cover else 0
-    c=Q(9,4) if cover else r/2+3
+    c=Q(33,16) if twins else Q(9,4) if cover else r/2+3
     big=2*D-c
     eta=beta/2-h
     K=T if cover else H+1+2*r
     tau=Q(3,4) if cover else Q(3)
     P=0 if cover else 3
     I=P+r/2-tau
-    L=Q(1,2) if cover else Q(3)
-    link=0 if cover else Q(3,2)
+    L=1 if twins else Q(1,2) if cover else Q(3)
+    link=Q(1,8) if twins else 0 if cover else Q(3,2)
     E=3+3*(H-2)/2+cover+q
     C0=E+max(P,L)
-    C1=E+max(I,L+r/2-tau)
+    C1=E+max(I,L+r/2-tau-(2*s if twins else 0))
     A=1+G+T-F
     B1=1-R+2*G-F
     accept=q-r/2
-    require(h>=eta and eta>=0 and B>=max(Q0,beta/2) and Q0>=0)
+    require((beta/2 if twins else h)>=eta and eta>=0 and B>=max(Q0,beta/2) and Q0>=0)
     require(d>=2*Q0+T-R and 1-R+G+T/2-beta-Q0==F)
     require(big>=c and big+c==2*D and 1+G-4*D==F)
     require(A>=max(B1,G) and A+T/2>=2*max(B1,G))
@@ -103,11 +105,14 @@ def account(H,cover):
     # One mixed end. Charge at most I on a sole G next to a
     # full interior neighbor. The opposite corner can face type A.
     require(max(3+B+c,U+Q0+c,U+B+c-h,3+(H-2)/2+I+B+c)<=R)
-    require(not cover or (U+B+c<=R and K+beta<=R))
+    require(not cover or (U+B+c<=R and K+link+beta<=R))
     require(cover or r/2<=tau)
     require(max(T+c+eta,T-s+c+beta/2,U+c+beta/2)<=R)
     require(G+B==R+beta/2 and T+B==R+eta)
-    count=masks(R,G,T,U,B,c,big,beta,Q0,drop,K,cover)
+    count=masks(R,G,T,U,B,c,big,beta,Q0,drop,K,cover,twins)
+    if twins:
+        require(B-max(Q0,beta/2)>=Q(1,4) and Q(1,4)<=min(G,3*R/5))
+        require(max(G+c,3+2*c)+drop<=R and 2*eta<=G)
     # Savings at a full opposite corner. The endpoints of a
     # deficient interval are both next to a full block.
     target=beta+drop
@@ -116,7 +121,8 @@ def account(H,cover):
     require(max(I,P+r/2-tau)==I and exposed>=0)
     require(min(G,2*(G-U),G-U+2*h,G-U+h+s,4*h+exposed,3*h+2*exposed)>=target)
     require(min(2*(h+accept)+link,2*(h+q-I)+2*s,2*(h+q-i2))>=target)
-    require(h+2*s+q-i2+L>=target and h+4*s+q-2*(r/2-tau)>=target)
+    require(h+2*s+q-i2+L>=target)
+    require(h+4*s+q-2*(r/2-tau)+(Q(1,4) if twins else 0)>=target)
     # Regular corners. A link on two opposite letters costs at most
     # 3/2 in addition to K and requires no exceptional neighbor.
     require(max(K+link,T+c,3+2*c,C1-accept)<=R0-4*drop)
@@ -139,11 +145,20 @@ def account(H,cover):
     require(cost-min(2*h,G-U,h+2*s,h+accept,h+2*q-I-P,h+q-I)<=R)
     require(max(left,right,neither)-(q-I)-2*s<=R)
     require(cover or max(right,neither)-P-(q-I)<=R)
-    require(not cover or max(right,neither)<=R)
+    if twins:
+        require(max(left,right,neither)-(q-I)<=R)
+        require(2*(h+q-I)>=target)
+    else:require(not cover or max(right,neither)<=R)
     alpha=8*R+2*F
     def deduction(i):
         return alpha*comb(i,2)-i*(i-1)-2*i*(A+max(G,B1))+8*R*(i-3)
-    if cover:
+    if twins:
+        require(alpha==Q(175,2) and 4*alpha+24*R==641)
+        require(deduction(4)==346 and deduction(5)==719)
+        require(alpha-2>=71 and 8*R>=2*(A+max(G,B1)))
+        require(4*54<=346 and 160*54<=71*136)
+        print('two-sided cover, deductions',deduction(4),deduction(5),count)
+    elif cover:
         require(alpha==Q(177,2) and 4*alpha+24*R==648)
         require(deduction(4)>=354 and deduction(5)>=730)
         require(alpha-2>=73 and 8*R>=2*(A+max(G,B1)))
@@ -160,4 +175,5 @@ def account(H,cover):
 if __name__=='__main__':
     print('possible ordinary transfers',ordinary_edges())
     account(Q(9,2),True)
+    account(Q(9,2),True,twins=True)
     for h in (Q(11),Q(31,2)):account(h,False)

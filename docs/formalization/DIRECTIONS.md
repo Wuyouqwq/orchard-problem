@@ -2,6 +2,8 @@
 
 [First continuous proof](CONTINUOUS.md) · [Maximum theorem](../../Orchard/GateUpper.lean) · [Status](STATUS.md)
 
+For the further improvement to 2,240, see [ordinary crossings](CROSSINGS.md).
+
 The [original sweep proof](CONTINUOUS.md) used a ball of radius three
 around each central chamber. Here we count only the turns required
 along the row. The resulting theorem is

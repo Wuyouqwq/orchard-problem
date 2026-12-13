@@ -25,8 +25,8 @@ for all real finite sets $S$ of cardinality $n$. `Maximum n` means
 `IsGreatest (attainable n) (formula n)`. For $n>0$,
 [`maximum_iff_upper`](../../Orchard/Lower.lean) removes the construction
 as a remaining proof obligation. The upper-bound statement quantifies
-over every such set. The [unconditional continuous proof](DIRECTIONS.md)
-now gives this upper bound for every size from 6,938.
+over every such set. The [unconditional continuous proof](CROSSINGS.md)
+now gives this upper bound for every size from 2,240.
 
 ## Exact lines and pairs
 

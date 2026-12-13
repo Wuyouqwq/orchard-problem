@@ -10,11 +10,11 @@ Lean upper bound at this baseline.
 | ID | Manuscript claim | Evidence to connect |
 | --- | --- | --- |
 | S17 | 40 at 17 points | Exclude 42 and 41 in two diagonal charts each. |
-| S18 | 46 at 18 points | 48 excluded in Lean. Exclude 47 in the two sectors. |
+| S18 | 46 at 18 points | 48 excluded in Lean. [Three directions](../../Orchard/SmallDirections.lean) at 47. Complete the two sectors. |
 | S-ORDINARY | [Preliminary bounds and candidate reductions](DEFECTS.md#the-kellymoser-bound) | Real Lean upper bounds at 17–23 are respectively 42, 47, 54, 59, 67, 73 and 81 after the [matching improvement](../../Orchard/KMGraphBound.lean). The remaining top candidates at 17–20 have no high lines. |
 | S19-RETAIN | [Sharp retention bound of 55](DEFECTS.md#s-edit-and-s19-retain) at 20 points | Proved for at least 16 retained points of a projective image of the example. The proof permits arbitrary extra points and high lines. |
 | S19 | 52 at 19 points | Exclude 54 and three branches at 53. Certify the exceptional example separately. |
-| S20 | 57 to 58 at 20 points | 60 excluded in Lean. Exclude 59. Keep partial exclusions of 58 separate. |
+| S20 | 57 to 58 at 20 points | 60 excluded in Lean. [Three directions](../../Orchard/SmallDirections.lean) at 59. Keep partial exclusions of 58 separate. |
 | S21 | 64 to 66 at 21 points | Partial 66 and 65 exclusions, including deletion transfers from 20. |
 | S22 | 70 to 73 at 22 points in the public draft | Singleton chart at 73, partial cases at 72 and reductions at 71. |
 | S23 | 77 to 80 at 23 points | Four branches at 80, including a deletion to S22. |

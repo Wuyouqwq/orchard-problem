@@ -30,6 +30,10 @@ import Orchard.KMGraph
 import Orchard.GateUpper
 import Orchard.KMGraphBound
 import Orchard.ArcCommon
+import Orchard.WheelUpper
+import Orchard.SwitchingRun
+import Orchard.SmallDirections
+import Orchard.GridUpper
 
 /-!
 # The real orchard problem
@@ -40,8 +44,8 @@ formula below 20. `Orchard.Nineteen.best_retaining` fixes the maximum
 at 55 among 20-point sets retaining at least 16 points of this example.
 `Orchard.on_cubic_upper` and `Orchard.near_cubic_upper` give real upper
 bounds on explicitly specified cubic regions. `Orchard.restored_cubic_upper`
-adds the quarter and spectral regions. `Orchard.maximum_from_6938`
-proves the unrestricted maximum for every size from 6,938.
-`Orchard.least_bounds` and `Orchard.least_le_6938` put the least
+adds the quarter and spectral regions. `Orchard.maximum_from_2240`
+proves the unrestricted maximum for every size from 2,240.
+`Orchard.least_bounds` and `Orchard.least_le_2240` put the least
 threshold between 20 and that bound.
 -/

@@ -333,7 +333,7 @@ The sets of omitted labels reflecting back inside at each endpoint
 are then disjoint. This saves one copy of the omitted count and
 gives the three fibre lower bounds in `ArcWindow.named_sizes`.
 This result assumes the window, angular budget and strict inequality
-on the common count. The full endpoint exclusion remains separate.
+on the common count. The next step supplies these conditions using the checked frame.
 
 The two multiplication estimates alone cannot provide the required
 small-fibre cyclic projection. In the [abstract order-75 example](../../Orchard/ArcCounterexample.lean)
@@ -343,3 +343,54 @@ group has image in the 15-torsion subgroup, of size at most 15. A fibre
 therefore has size at least five. This example concerns the proposed
 abstract implication. It makes no assertion about realizability on
 a real cubic.
+
+### From the short arc to the integer alternatives
+
+[The completed chord pencil](../../Orchard/ArcRealPencil.lean)
+uses homogeneous smooth representatives, so a third point at
+infinity is permitted. The [window](../../Orchard/ArcWindow.lean)
+and the midpoint estimate give the omitted count and endpoint
+price in the integer test. The common phase lies either at one
+endpoint or strictly inside. [The endpoint proof](../../Orchard/ArcEndpoint.lean)
+handles both orientations. In the two-fibre case [the last extra
+success](../../Orchard/ArcEdgeFree.lean) would give three equally
+spaced phases, contrary to the character test. [The interior
+proof](../../Orchard/ArcInnerDegree.lean) charges the full degrees
+of omitted and intermediate labels. [`ArcBudget.pattern`](../../Orchard/ArcPattern.lean)
+now gives the complete integer pattern. The [real theorem](../../Orchard/ArcUpper.lean)
+applies to every designated size pair under `ArcProjection`. For
+larger smooth sets the quarter theorem supplies the upper bound.
+
+### What projection still requires
+
+For a fixed completion-closed coset $P$ and an exterior original $E$,
+mark each line through $E$ containing at least two distinct smooth
+labels of $P$. The [real containment](../../Orchard/GridReal.lean)
+places each relevant exact triple on such a line. An original at a
+singular point of the cubic cannot lie on a secant of two smooth
+points. Only exterior points off the curve need a projection.
+
+[`GridLaws`](../../Orchard/GridUpper.lean) asks for two facts whenever
+at least 59 smooth labels are retained and at most one is omitted.
+
+* [The ordered paths](../../Orchard/GridWalk.lean) have at most three
+  terminal marks. They use a common translation step, two positive
+  jumps per gap and the associated third path. The required separation
+  concerns the recorded half-open portions of the paths.
+* An ordered pair of distinct sites with a common direction is in
+  the pencil relation. The intersection of this relation with its
+  translate by $(a,b)$ has at most six elements unless $a=b$ and
+  $3a=0$.
+
+Let $i$ be the sum of the two positive jumps in a gap. [Counting
+sites](../../Orchard/GridPacking.lean) gives twice the total cost
+plus the number of terminal marks at most $|P|$. The
+[two possible orders](../../Orchard/GridReadings.lean) of a gap
+give distinct ordered readings. For $3i<|P|$ the period condition
+excludes the exceptional translate, so there are at most $3(i-1)$
+gaps of cost $i$. The [pencil list](../../Orchard/GridCode.lean)
+and [global count](../../Orchard/GridTotal.lean) convert these
+inequalities to the existing integer tests. Thus
+`ProjectiveCubic.large_grid_upper` consumes geometric information
+at individual exterior points. Neither remaining geometric hypothesis
+is taken for granted in the unconditional continuous theorem.

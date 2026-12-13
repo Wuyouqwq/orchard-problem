@@ -3,6 +3,7 @@
 [Real definition and construction](REAL.md) · [Dual arrangement](ARRANGEMENT.md) · [Cubic estimates](SMOOTH.md) · [Verification](AUDIT.md)
 
 The [directional count](DIRECTIONS.md) improves the range to $n\ge6938$.
+[Ordinary crossings](CROSSINGS.md) improve it further to $n\ge2240$.
 This page derives the original bound and the common geometric steps.
 
 Write $T(S)$ for the number of distinct affine lines containing exactly

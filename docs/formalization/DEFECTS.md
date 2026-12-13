@@ -244,3 +244,22 @@ points without high lines. For even sizes from 8 through 20 the
 pair deficit strictly exceeds half the size. In particular
 `Small.upper_18_47` and `Small.upper_20_59` rule out 48 and 60
 directly for real sets, independently of any classification replay.
+
+### Three directions for the next two candidates
+
+At 18 points with 47 triples or 20 with 59, the ordinary graph has
+no high-line corrections and the sum of the degrees above one is
+six. The [nonleaf degrees](../../Orchard/SmallSurplus.lean) must be
+$(7)$, $(5,3)$ or $(3,3,3)$. The number of ordinary edges among
+these vertices can take at most one, two or four values respectively.
+
+Choose a leaf paired to another leaf. [The partner argument](../../Orchard/SmallLeafTriangle.lean)
+finds a triple through the chosen point with a second endpoint of
+a matched leaf pair and a third leaf. Using this line at infinity
+[produces three directions](../../Orchard/SmallDirections.lean).
+There are 15 or 17 finite originals. Each direction has a single
+one-point fibre, all others have two points. The three singletons
+are distinct and at least two are leaves. The coordinate map is
+injective and preserves collinearity in both directions. These are
+necessary conditions at 47 and 59. The sectors and their exhaustive
+exclusions still require separate proofs.

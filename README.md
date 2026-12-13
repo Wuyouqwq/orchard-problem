@@ -4,12 +4,12 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
-**Lean proves the exact real-plane maximum for every integer `n ≥ 6,938`.**
-[The directional proof](docs/formalization/DIRECTIONS.md) counts real
+**Lean proves the exact real-plane maximum for every integer `n ≥ 2,240`.**
+[The ordinary crossing argument](docs/formalization/CROSSINGS.md) counts real
 chambers, builds ordered strips and forces a large cubic. Its
-[maximum theorem](Orchard/GateUpper.lean) has only the size hypothesis.
+[maximum theorem](Orchard/WheelUpper.lean) has only the size hypothesis.
 [The least threshold](Orchard/Threshold.lean) lies between 20 and
-6,938. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+2,240. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
 explains the common construction of the paths.
 
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every

@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 228..266.
+"""Independent finite check of the augmented coset proof for 225..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -9,6 +9,7 @@ from fractions import Fraction as Q
 from audit_sparse import gap
 from audit_density import overlap
 from audit_diagonal import diagonal
+from audit_fold import peak
 
 if not __debug__:
     raise ValueError('verification requires assertions')
@@ -26,7 +27,9 @@ def check(n, k, count, minima):
         # ceil((8 J9 + 2(n-4-delta))/9). Rounding down would be unsafe.
         price=-((-8*J9-2*(n-4-extra))//9)
         assert price==(766*(n-extra)-5576)//9
-    if m > 220:
+    if n<228 and m<=185:
+        rate=Q(-((3675-414*m)//50),15)
+    elif m > 220:
         rate = Q(2*m,3)
     elif m > 165:
         rate = Q(3*m-33,5)
@@ -76,7 +79,7 @@ def check(n, k, count, minima):
     M = (130 if n<246 else 133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
     if n<243:M=(131 if k<=54 else 129)-k
     if n<240:M=min((128 if n<231 else 130 if n<234 else 132 if n<237 else 135)-k,(m-9)//2)
-    assert 2*M < m-tail and m >= (170 if n<231 else 172 if n<234 else 174 if n<237 else 175 if n<240 else 179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (25 if n<231 else 28 if n<234 else 31 if n<237 else 34 if n<240 else 37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
+    assert 2*M < m-tail and m >= (167 if n<228 else 170 if n<231 else 172 if n<234 else 174 if n<237 else 175 if n<240 else 179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (22 if n<228 else 25 if n<231 else 28 if n<234 else 31 if n<237 else 34 if n<240 else 37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -85,7 +88,10 @@ def check(n, k, count, minima):
             result = max(one-d,two-g)
             if result<=0:
                 assert n<=254,(n,k,x,d,g)
-                if n<240:
+                if n<228:
+                    delta,b=peak(n,k,x,d,g)
+                    count['folded']+=1
+                elif n<240:
                     delta,b,tight=diagonal(n,k,x,d,g)
                     count['tight' if tight else 'wide']+=1
                 else:delta,b=overlap(n,k,x,M,d,g) if n<252 else gap(n,k,x)
@@ -144,7 +150,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(228,267):
+    for n in range(225,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

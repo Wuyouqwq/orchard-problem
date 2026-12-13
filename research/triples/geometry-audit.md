@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_228.lean) applies to integers and
+zero. The [entry module](orchard_225.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -95,7 +95,7 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 228–263 the two isolated letters with an
+   least four away. For 225–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -178,10 +178,22 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    that the complete-orbit pivot keeps an integer sum throughout the
    path. The two incomplete ranks and that sum count different entries.
    The averaging and grouping still require the real cubic reduction.
+   For [225–227](threshold-225.md), the [ranked estimates](ranked.md)
+   use the actual order of three positions on incomplete runs. Verify
+   that different large pairs of complete orbits would require more
+   original points than are present. The [forward](check_ranked.py)
+   and [reverse](audit_ranked.py) checks use all 23,605 label models.
+   In the [folded projection](folded.md), verify the order of the
+   theoretical directions, the existence of an odd-component pivot
+   and the distinct gap charged by each nonconsecutive pair. Check
+   the averaging over a whole coset of translations and the row
+   failures at self-pairs. The [population tests](audit_fold.py)
+   retain the three orbit sizes. The [width comparison](orchard_fold.lean)
+   uses their two smaller sizes through their sum.
    The [off-diagonal estimate](orchard_diagonal.lean) takes as input
    the finite operation and translation identities. At [237–239](threshold-237.md)
    [234–236](threshold-234.md), [231–233](threshold-231.md)
-   and [228–230](threshold-228.md),
+   [228–230](threshold-228.md) and [225–227](threshold-225.md),
    the large-cubic alternative includes the cross nontriples and the
    reduction either to an intermediate overlap or to a retained coset.
    In the latter case the energy input subtracts both ordered cross
@@ -231,7 +243,7 @@ its assumptions. The entry theorem now calls each numerical exclusion.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 228 through 1399.
+subintervals and require an exact concatenation to 225 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

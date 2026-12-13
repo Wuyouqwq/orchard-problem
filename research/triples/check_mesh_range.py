@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 228..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 225..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -56,7 +56,11 @@ def loss(n,a,credit):
 def mixed(a,q,n,hi,credit):
     deficit=max(loss(b,a,credit) for b in range(n-1,hi+1))
     require(deficit>0)
-    return deficit*max(Q(100*w-q*j,100*(5*w+174*j)) for j,w in profiles()[a] if j)
+    base=max(Q(100*w-q*j,100*(5*w+174*j)) for j,w in profiles()[a] if j)
+    if n==226 and 131<=a<=132:
+        r=Q((414*a-3675+49)//50,15)
+        base=min(base,(r-Q(q,100))/(5*r+174))
+    return deficit*base
 
 
 def direct(n,a,mins,credit):
@@ -100,10 +104,26 @@ def isolated(n,a,slack,mins):
     record(mins,'isolated',Q(limit-high,2),n,a,J,high)
 
 
+def ranked(n,a,slack,mins):
+    # One distinguished class, then a sum of classes in the other models.
+    from check_ranked import BONUS,rate15
+    H=n*n-186*n+1352+370*(n%3==0)
+    Z=n*n-3*a*(n-a)-4-2*(n%3==0)
+    target=(21*H-10*Z-26*slack)/11
+    J=(Z-target)//42
+    worst=max(Z-42*(J+1),BONUS[a])
+    for i in range(58,J-57):
+        t=J-i
+        first=min(2*i*i//3,rate15(a)*i//15)
+        rest=min(2*t*t//3,rate15(a)*t//15,max(47*t,(t*t+3)//2))
+        worst=max(worst,first+rest-38*J)
+    record(mins,'ranked',11*(target-worst)/21,n,a,J,worst)
+
+
 def scaled_direct(n,a,mins):
     q=n-2*(n%3==0)
     k=n-a
-    w=9*a+(21 if a>=148 else 51)
+    w=9*a+(21 if a>=148 else 51) if n>=228 else (414*a-3675+49)//50+120
     net=4*((379*q-2776)//2)+q-4 if n<=257 else 9*(85*q-620)
     if n<=254:net=4*((377*q-2768)//2)+q-4
     if n<=248:net=4*(185*q-1370)+q-4
@@ -114,13 +134,13 @@ def scaled_direct(n,a,mins):
     if n<=233:net=4*(177*q-1296)+q-4
     if n<=230:net=4*(175*q-1282)+q-4
     slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
-    require(1200<=w<=1500)
-    if a>=(143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
+    require(1000<=w<=1500)
+    if a>=(142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
         return
     if n<=245:
         require(Q(4*w-1800,5*(w-120))>=Q(1,2))
-        isolated(n,a,slack,mins)
+        (ranked if n<=227 else isolated)(n,a,slack,mins)
         return
     c=Q(COSTS[a-148],10000)
     require(all(w0-18*j<=c*(w0+4*j) for j,w0 in profiles()[a]))
@@ -137,10 +157,10 @@ def main(credit=False,scale=False):
     start,stop,pivot,xstop=(88,155,148,40) if scale else (90,160,154,42)
     counts,mins=Counter(),{}
     rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
-    for ref,last in (((229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+    for ref,last in (((226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
         if scale:
-            start,pivot=(84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
-            stop=142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
+            start,pivot=(80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
+            stop=141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
             xstop=42 if ref<=250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]

@@ -74,13 +74,13 @@ theorem split_classes {n a j M : Int} (hl : 228 ≤ n) (hu : n ≤ 245) (ha : a 
 
 /-- Largest integer strictly below the target for M - 40j. -/
 def barrier (n a : Int) :=
-  (7*(2*H18 n-Z n a)*den a-17*spare n a-1)/(7*den a)
+  (7*(2*H18 n-Z n a)*den n a-17*spare n a-1)/(7*den n a)
 def cutoff (n a : Int) := (Z n a-barrier n a-1)/44
 
 def fits (n a : Int) : Bool :=
   let D := barrier n a
   let J := cutoff n a
-  decide (0 < den a ∧ 7*(2*H18 n-Z n a-D)*den a > 17*spare n a ∧
+  decide (0 < den n a ∧ 7*(2*H18 n-Z n a-D)*den n a > 17*spare n a ∧
     Z n a-44*(J+1) ≤ D ∧ 67*J ≤ 2*D) &&
     (ints 111 J).all (fun t =>
       let C := min (capacity a) (rate5 a*t/5)
@@ -124,7 +124,7 @@ theorem isolated_exclusion (n a : Int) (hl : 228 ≤ n) (hu : n ≤ 245)
     (hb : (if n ≤ 230 then 136 else 143) ≤ a) (ha : a ≤ 150) : ¬ Isolated n a := by
   rintro ⟨j,k,M,N,w,z,Y,O,v,e,h,h₁,h₂,hw,hz,hj,hk,hZ,hY,he,hH⟩
   by_cases high : largest n < a
-  · have := reduce_size n a O v hl (by omega) (by omega) (fun _ => h)
+  · have := reduce_size n a O v (by omega) (by omega) (by omega) (fun _ => h)
     omega
   have ht := List.all_eq_true.mp (List.all_eq_true.mp fits_checked n (belongs hl hu)) a
     (belongs hb (by omega))
@@ -135,7 +135,7 @@ theorem isolated_exclusion (n a : Int) (hl : 228 ≤ n) (hu : n ≤ 245)
   obtain ⟨hd,hi,_,_⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1
   have hlow := Int.mul_le_mul_of_nonneg_right
     (show 28*(2*H18 n-Z n a-barrier n a) ≤ 17*(2*O+v) by omega)
-    (show 0 ≤ den a by omega)
+    (show 0 ≤ den n a by omega)
   rw [Int.mul_assoc 28, Int.mul_assoc 17] at hlow
   rw [Int.mul_assoc 7] at hi
   omega

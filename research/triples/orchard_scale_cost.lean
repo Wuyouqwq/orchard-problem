@@ -24,18 +24,18 @@ def J2 (n : Int) :=
   else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def largest (n : Int) : Int :=
-  if n ≤ 230 then 142 else if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
+  if n ≤ 227 then 141 else if n ≤ 230 then 142 else if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
 def xend (n : Int) : Int := if n ≤ 251 then 42 else 40
 def ratio (n : Int) : Int := if n ≤ 251 then 36 else 35
 theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
     21*e ≤ 21*Y+ratio n*O := by unfold ratio; rw [ite_eq_left hn]; omega
 theorem rate_40 (n e Y O : Int) (hn : 252 ≤ n) (he : 3*e ≤ 3*Y+5*O) :
     21*e ≤ 21*Y+ratio n*O := by unfold ratio; rw [ite_eq_right (by omega)]; omega
-def W (a : Int) := 9*a+(if a < 148 then 51 else 21)
+def W (n a : Int) := if n ≤ 227 then OrchardAugment.ranked a+120 else 9*a+(if a < 148 then 51 else 21)
 def U (n a : Int) := (n-a)*(a-(n-a)+1)
-def den (a : Int) := 9*(W a-120)
+def den (n a : Int) := 9*(W n a-120)
 def spare (n a : Int) :=
-  (4*J2 n+n-delta n-4-8*a*(n-a))*W a-1080*a*(a-1)-den a*U n a
+  (4*J2 n+n-delta n-4-8*a*(n-a))*W n a-1080*a*(a-1)-den n a*U n a
 
 /-- The complementary mixed count for x ≤ 40. The positive curves other
     than the largest have size at most 49 and rate at most 23. -/
@@ -52,13 +52,13 @@ def Payment (n a O v : Int) : Prop :=
   let k := n-a
   ∃ S g z L b : Int, 0 ≤ O ∧ 0 ≤ v ∧ 0 ≤ g ∧ g+2*z ≤ 4*(n-delta n-4) ∧
     2*U n a+O+g ≤ S ∧ 80*a*k+45*S+360*b+36*v ≤ 40*J2 n+5*(g+z) ∧
-    2*a*(a-1) ≤ L+S ∧ 15*L ≤ W a*b+45*v
+    2*a*(a-1) ≤ L+S ∧ 15*L ≤ W n a*b+45*v
 
 theorem half_paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
-    (2*O+v)*den a ≤ 4*spare n a := by
+    (2*O+v)*den n a ≤ 4*spare n a := by
   obtain ⟨S,g,z,L,b,_,hv,hg,hbad,hS,hJ,hL,hM⟩ := h
-  let w := W a
-  have hw : 1200 ≤ w := by unfold w W; split <;> omega
+  let w := W n a
+  have hw : 1000 ≤ w := by unfold w W OrchardAugment.ranked; repeat' first | omega | split
   have h₁ := Int.mul_nonneg (show 0 ≤ w by omega)
     (show 0 ≤ 40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v) by omega)
   have h₂ := Int.mul_nonneg (show 0 ≤ 27*w-27000 by omega) hv
@@ -67,9 +67,9 @@ theorem half_paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
   have h₄ := Int.mul_nonneg (show 0 ≤ 85*w-10800 by omega) hg
   have h₅ := Int.mul_nonneg (show 0 ≤ 5*w by omega)
     (show 0 ≤ 4*(n-delta n-4)-g-2*z by omega)
-  have eq : 5*(4*spare n a-(2*O+v)*den a) =
+  have eq : 5*(4*spare n a-(2*O+v)*den n a) =
       2*(w*(40*J2 n+5*(g+z)-(80*a*(n-a)+45*S+360*b+36*v))) +
-      720*(W a*b+45*v-15*L) + 10800*(L+S-2*a*(a-1)) +
+      720*(W n a*b+45*v-15*L) + 10800*(L+S-2*a*(a-1)) +
       ((27*w-27000)*v+90*(w-120)*(S-2*U n a-O-g) +
           (85*w-10800)*g+5*w*(4*(n-delta n-4)-g-2*z)) := by
     unfold spare den
@@ -78,12 +78,12 @@ theorem half_paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
   omega
 
 theorem paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
-    (3*O+v)*den a ≤ 6*spare n a := by
+    (3*O+v)*den n a ≤ 6*spare n a := by
   have hp := half_paid n a O v (by omega) h
   obtain ⟨_,_,_,_,_,_,hv,_⟩ := h
-  have := Int.mul_nonneg hv (show 0 ≤ den a by unfold den W; split <;> omega)
-  rw [show (3*O+v)*den a = 3*(O*den a)+v*den a by grind]
-  rw [show (2*O+v)*den a = 2*(O*den a)+v*den a by grind] at hp
+  have := Int.mul_nonneg hv (show 0 ≤ den n a by unfold den W OrchardAugment.ranked; repeat' first | omega | split)
+  rw [show (3*O+v)*den n a = 3*(O*den n a)+v*den n a by grind]
+  rw [show (2*O+v)*den n a = 2*(O*den n a)+v*den n a by grind] at hp
   omega
 
 def c (a : Int) : Int :=
@@ -92,7 +92,7 @@ def c (a : Int) : Int :=
 def directOK (n a : Int) : Bool :=
   let p := c a
   decide (7000 ≤ p ∧ p ≤ 8000 ∧
-    (10000*ratio n-21*p)*spare n a < (210000*H18 n-21*p*Z n a)*den a) &&
+    (10000*ratio n-21*p)*spare n a < (210000*H18 n-21*p*Z n a)*den n a) &&
     match profiles.find? (fun z => z.a == a) with
     | none => false
     | some z => z.hull.all (fun h => decide (10000*(h.2-18*h.1) ≤ p*(h.2+4*h.1)))
@@ -103,10 +103,10 @@ theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
 theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 228 260).all (fun n =>
+theorem cost_checked : (ints 225 260).all (fun n =>
     (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 228 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 225 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small
@@ -116,7 +116,7 @@ theorem reduce_size (n a O v : Int) (hl : 228 ≤ n) (hu : n ≤ 260) (ha : 160 
   have hn := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp cost_checked n
     (belongs hl hu)) a (belongs (by omega) ha))
   obtain ⟨_,_,_,_,_,ho,hv,_⟩ := hc
-  have := Int.mul_nonneg (show 0 ≤ 3*O+v by omega) (show 0 ≤ den a by unfold den W; split <;> omega)
+  have := Int.mul_nonneg (show 0 ≤ 3*O+v by omega) (show 0 ≤ den n a by unfold den W OrchardAugment.ranked; repeat' first | omega | split)
   omega
 
 def Direct (n a : Int) : Prop :=
@@ -143,7 +143,7 @@ theorem direct_exclusion (n a : Int) (hl : 246 ≤ n) (hu : n ≤ 260)
     grind
   have h₄ := Int.mul_le_mul_of_nonneg_right
     (show 6*(210000*H18 n-21*p*Z n a) ≤ (10000*ratio n-21*p)*(3*O+v) by omega)
-    (show 0 ≤ den a by unfold den W; split <;> omega)
+    (show 0 ≤ den n a by unfold den W OrchardAugment.ranked; repeat' first | omega | split)
   have h₅ := Int.mul_le_mul_of_nonneg_left hsp (show 0 ≤ 10000*ratio n-21*p by unfold p; omega)
   rw [Int.mul_assoc 6, Int.mul_assoc (10000*ratio n-21*p)] at h₄
   rw [show (10000*ratio n-21*p)*(6*spare n a) = 6*((10000*ratio n-21*c a)*spare n a) by unfold p; grind] at h₅

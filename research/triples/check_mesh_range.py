@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 216..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 210..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -10,6 +10,9 @@ from check_318 import read_csv
 from check_chain_caps import record,require
 
 def coefficient(credit,n):
+    if credit and n<=209:return 42
+    if credit and n<=212:return 40
+    if credit and n<=215:return 37
     if credit and n<=218:return 36
     if credit and n<=221:return 33
     if credit and n<=233:return 30
@@ -52,7 +55,7 @@ def removed(a,q,tax,twice):
 def loss(n,a,credit):
     delta=2*(n%3==0)
     Z=n*n-3*a*(n-a)-4-delta
-    return 12*Z-7*(H(n,18)+215*delta+coefficient(credit,n)*(n-4-delta)-36*((n<=242)+(n<=239)))
+    return 12*Z-7*(H(n,18)+215*delta+coefficient(credit,n)*(n-4-delta)-36*((n<=242)+(n<=239))-12*(n<=215)-21*(n<=212)-3*(n<=209))
 
 
 def mixed(a,q,n,hi,credit):
@@ -130,10 +133,13 @@ def joint(n,a,mins):
     H=n*n-186*n+1352+185*(n-q)
     if n<=221:H=n*n-183*n+1340+182*(n-q)
     if n<=218:H=n*n-180*n+1328+179*(n-q)
-    P=4*(168*q-1242 if n<=218 else 170*q-1250 if n<=221 else 173*q-1262)+q-4-8*a*k-9*k*(a-k+1)
+    if n<=215:H=n*n-179*n+1312+178*(n-q)
+    if n<=212:H=n*n-176*n+1279+175*(n-q)
+    if n<=209:H=n*n-174*n+1268+173*(n-q)
+    P=4*(164*q-1202 if n<=212 else 165*q-1206 if n<=215 else 168*q-1242 if n<=218 else 170*q-1250 if n<=221 else 173*q-1262)+q-4-8*a*k-9*k*(a-k+1)
     # Clear denominators at the three possible prices.
-    if a<=(126 if n<=218 else 129 if n<=221 else 132):
-        cash,part,total=21*H-10*Z-500*k+34000,11,21
+    if a<=(124 if n<=209 else 125 if n<=212 else 126 if n<=218 else 129 if n<=221 else 132):
+        cash,part,total=21*H-10*Z-max(500*k-34000,10248),11,21
     elif a<=134:
         cash,part,total=1071*H-198*Z-182*P,873,1071
     else:
@@ -143,7 +149,19 @@ def joint(n,a,mins):
     D=(cash-1)//part
     J=(Z-D-1)//(p+4)
     upper=max(a,130)
-    worst=max((BONUS if p==38 else BONUS32)[upper],Z-(p+4)*(J+1),(58-p)*J)
+    if n<=209:
+        from check_price_24 import EARLY
+        allowance=EARLY[min(h for h in EARLY if h>=a)]
+        r=975 if a<=125 else 1003
+        worst=max(allowance,Z-42*(J+1))
+        for i in range(i0,J-i0+1):
+            t=J-i
+            left=min(2*i*i//3,r*i//15)
+            right=min(2*t*t//3,r*t//15,max(44*t,(t*t+3)//2))
+            worst=max(worst,left+right-38*J)
+        record(mins,'joint',Q(cash-part*worst,total),n,a,J,worst)
+        return
+    worst=max(4450 if a<130 else (BONUS if p==38 else BONUS32)[upper],Z-(p+4)*(J+1),(58-p)*J)
     def c(t):
         return min(2*t*t//3,rate15(upper)*t//15)
     def small(t):
@@ -160,12 +178,12 @@ def secondary():
     # Positive secondary curves have 33..42 exterior points here.
     for a in range(42,52):
         require(price(a,1800,0)<=40*(a-9)-1296)
-    for k in range(90,105):
+    for k in range(83,105):
         # Cauchy: at t>=17, (33^2-9k)t>24k.
         require(17*(33**2-9*k)>24*k)
         for t in range(17):
             S=min([42*t]+[(k*l*(l+1)+9*t*(t-1))//(2*l) for l in range(1,11)])
-            require(S<33*t or 500*S-15876*t<=500*k-34000)
+            require(S<33*t or 500*S-15876*t<=max(500*k-34000,10248))
     # If a largest complete pair is present, a second class
     # uses at most this many positions, or is itself a pair.
     for a in range(120,141):
@@ -176,7 +194,7 @@ def secondary():
 
 
 def scaled_direct(n,a,mins):
-    if n<=224 and a<=(134 if n<=218 else 136 if n<=221 else 140):
+    if n<=224 and a<=(131 if n<=215 else 134 if n<=218 else 136 if n<=221 else 140):
         joint(n,a,mins)
         return
     q=n-2*(n%3==0)
@@ -194,9 +212,11 @@ def scaled_direct(n,a,mins):
     if n<=224:net=4*(173*q-1262)+q-4
     if n<=221:net=4*(170*q-1250)+q-4
     if n<=218:net=4*(168*q-1242)+q-4
-    slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
+    if n<=215:net=4*(165*q-1206)+q-4
+    if n<=212:net=4*(164*q-1202)+q-4
+    slack=Q((net-8*a*k)*w-1080*a*(a-1)-1080*(q-4)*(n<=215),9*(w-120))-k*(a-k+1)
     require(1000<=w<=1500)
-    if a>=(135 if n<=218 else 137 if n<=221 else 141 if n<=224 else 142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
+    if a>=(132 if n<=215 else 135 if n<=218 else 137 if n<=221 else 141 if n<=224 else 142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
         return
     if n<=245:
@@ -213,16 +233,21 @@ def scaled_direct(n,a,mins):
     record(mins,'direct',n*n-210*n+1520+209*(n-q)+3*(q-4)*((n<=257)+(n<=254)+(n<=251)+(n<=248))-c*Z-(mu-c)*slack,n,a)
 
 
-def main(credit=False,scale=False):
+def main(credit=False,scale=False,only_210=False,only_207=False,only_204=False):
+    if only_207 or only_204:require(scale and not only_210 and not (only_207 and only_204))
     credit=credit or scale
     start,stop,pivot,xstop=(88,155,148,40) if scale else (90,160,154,42)
     counts,mins=Counter(),{}
-    rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
-    if scale:secondary()
-    for ref,last in (((217,218),(220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+    rows=read_csv("bands_tile.csv" if only_204 else "bands_slice.csv" if only_207 else "bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
+    if only_210:
+        require(scale)
+        rows=[r for r in rows if r[0]==211]
+    if scale and not only_204:secondary()
+    for ref,last in (((205,206),) if only_204 else ((208,209),) if only_207 else ((211,212),(214,215),(217,218),(220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+        if only_210 and ref!=211:continue
         if scale:
-            start,pivot=(77,120) if ref<=223 else (80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
-            stop=134 if ref==217 else 136 if ref==220 else 140 if ref==223 else 141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
+            start,pivot=(76,109) if ref==205 else (76,120) if ref<=214 else (77,120) if ref<=223 else (80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
+            stop=127 if ref==205 else 130 if ref==208 else 131 if ref<=214 else 134 if ref==217 else 136 if ref==220 else 140 if ref==223 else 141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
             xstop=42 if ref<=250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]
@@ -244,7 +269,7 @@ def main(credit=False,scale=False):
                             require(top>=min(a,x+9,top2(actual,a,scale)),key,actual,a,x)
                             limits[a]=max(limits[a],bound(actual,a,x,scale))
                             counts['residual comparisons']+=1
-            edge=0
+            edge=31000 if only_204 and not u else 0
             for row in chunk:
                 _,_,_,_,_,_,_,left,right,q,reserve,tax=row
                 require(0<=tax and 1800<=q<=2700 and reserve>=0)
@@ -252,8 +277,8 @@ def main(credit=False,scale=False):
                 edge=right
                 counts['rows']+=1
                 p=Q(q,100)
-                bonus=coefficient(credit,n)*(n-4)-36*((n<=242)+(n<=239))
-                require((n-1)%3==0 and H(n-1,p)+2*(44+Q(19,2)*p)+coefficient(credit,n)*(n-7)-36*((n<=242)+(n<=239))>=H(n,p)+bonus)
+                bonus=coefficient(credit,n)*(n-4)-36*((n<=242)+(n<=239))-12*(n<=215)-21*(n<=212)-3*(n<=209)
+                require((n-1)%3==0 and H(n-1,p)+2*(44+Q(19,2)*p)+coefficient(credit,n)*(n-7)-36*((n<=242)+(n<=239))-12*(n<=215)-21*(n<=212)-3*(n<=209)>=H(n,p)+bonus)
                 if not u:
                     require(tax==reserve==0)
                 for a,cnt in limits.items():
@@ -288,12 +313,15 @@ def main(credit=False,scale=False):
             for x in range(33,xstop+1):
                 covers[a,x]+=1
             for actual in range(ref-1,last+1):
+                if only_204:
+                    counts['delegated to contact check']+=1
+                    continue
                 if scale:scaled_direct(actual,a,mins)
                 else:direct(actual,a,mins,credit)
                 counts['direct tests']+=1
-        if scale:
+        if scale and not (only_207 or only_204):
             for actual in range(ref-1,last+1):
-                for a in range(stop+1,161):
+                for a in range(stop+1,157 if ref==211 else 161):
                     scaled_direct(actual,a,mins)
                     counts['payment tests']+=1
         expect={(a,x) for a in range(start,stop+1) for x in range(33,161)}|{(0,33)}

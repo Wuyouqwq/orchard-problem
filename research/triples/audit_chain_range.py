@@ -1,4 +1,4 @@
-"""Recheck each size 216..281 without imports from other project files.
+"""Recheck size blocks within 204..281 without imports from other project files.
 
 In particular this does not assume monotonicity in n, the transformed polynomial,
 a particular division rounding convention, or the reference partition.
@@ -75,6 +75,8 @@ def inspected(n,a,x):
     if n<225:budget2-=2*(n0-10)
     if n<222:budget2-=3*(n0-4)
     if n<219:budget2-=2*(n0-4)
+    if n<216:budget2-=3*(n0-12)
+    if n<213:budget2-=n0-4
     cap=max(0,(budget2-2*payment)//9)
     must(9*(cap+1)+2*payment>budget2)
     if cap>0:must(9*cap+2*payment<=budget2)
@@ -111,10 +113,14 @@ def direction_caps(n,a):
     return best
 
 
-def inspect_all(mesh=False,credit=False,scale=False):
+def inspect_all(mesh=False,credit=False,scale=False,only_210=False,slice_direct=None,save_slice=False,tile=False):
+    piece=slice_direct is not None
+    if tile:must(piece)
+    if piece:must(scale and not only_210)
+    if only_210:must(scale)
     credit=credit or scale
     mesh=mesh or credit
-    label='scale' if scale else 'credit' if credit else 'mesh' if mesh else 'chain'
+    label='tile' if tile else 'slice' if piece else 'scale' if scale else 'credit' if credit else 'mesh' if mesh else 'chain'
     tag='mesh' if mesh else 'chains'
     OUT=ROOT/f'every-{label}-n.csv'
     prof,rows=parse_lean(label)
@@ -146,7 +152,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
     @cache
     def at_eighteen(n,a):
         Z=a*(a-1)+(n-a)*(n-a-1)-a*(n-a)+n-4-2*(n%3==0)
-        H=n*(n-1)-(n-4-2*(n%3==0))*((179 if n<219 else 182 if n<222 else 185 if n<234 else 188 if n<237 else 191 if n<240 else 194 if n<243 else 197 if n<249 else 200 if n<252 else 203 if n<255 else 206 if n<258 else 209 if n<264 else 212) if credit else 215)+24*Q(11*11-7,4)-36*((n<243)+(n<240))
+        H=n*(n-1)-(n-4-2*(n%3==0))*((173 if n<210 else 175 if n<213 else 178 if n<216 else 179 if n<219 else 182 if n<222 else 185 if n<234 else 188 if n<237 else 191 if n<240 else 194 if n<243 else 197 if n<249 else 200 if n<252 else 203 if n<255 else 206 if n<258 else 209 if n<264 else 212) if credit else 215)+24*Q(11*11-7,4)-36*((n<243)+(n<240))-12*(n<216)-21*(n<213)-3*(n<210)
         return Z,H
 
     @cache
@@ -226,7 +232,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
                         new[i+s]=max(new.get(i+s,0),z+bill)
                         best=max(best,z+bill)
             sums=new
-        must(best<=500*k-34000,k,best)
+        must(best<=max(500*k-34000,10248),k,best)
         return Q(best,21)
 
     @cache
@@ -234,7 +240,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
         # Keep the two cases for a large complete pair separate.
         # Each case includes any number of components of zero value.
         p=38 if a<135 else 32
-        d=(4470,4580,4730,4840,5000,6120,6350,6410,6640,6700,6940)[max(a-130,0)]
+        d=4450 if a<130 else (4470,4580,4730,4840,5000,6120,6350,6410,6640,6700,6940)[max(a-130,0)]
         rate=-((3675-414*max(130,a))//50)
         basic=[0]
         few=[0]
@@ -251,7 +257,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
     def joint(n,a,raw):
         Z,H=at_eighteen(n,a)
         k=n-a
-        if a<(127 if n<219 else 130 if n<222 else 133):
+        if a<(126 if n<213 else 127 if n<219 else 130 if n<222 else 133):
             c=Q(10,21)
             pay=secondary(k)
             multiplier=0
@@ -287,7 +293,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
             raw-=q-10
             if n<222:raw-=Q(3*(q-4),2)
             if n<219:raw-=q-4
-            if a<=(134 if n<219 else 136 if n<222 else 140):
+            if n<216:raw-=Q(3*(q-12),2)
+            if n<213:raw-=Q(q-4,2)
+            if a<=(131 if n<216 else 134 if n<219 else 136 if n<222 else 140):
                 joint(n,a,raw)
                 return
         U=k*(a-k+1)
@@ -296,10 +304,13 @@ def inspect_all(mesh=False,credit=False,scale=False):
         # Eliminate the uncovered cross count v using v+g/2 <= q-4.
         # g is the number of ordered A-A nontriple partners.
         remain=raw-Q(9,8)*U+Q(q-4,8)-9*l/(rho+8)
+        if n<216:
+            must(rho+8>=72)
+            remain-=9*(q-4)/(rho+8)
         omission=Q(9,8)-9/(rho+8)
         missing=Q(9,10)-27/(rho+8)
         must(omission>Q(1,16) and missing>0)
-        if a>(134 if n<219 else 136 if n<222 else 140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
+        if a>(131 if n<216 else 134 if n<219 else 136 if n<222 else 140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
             must(remain<0,n,a)
             COUNT['large size payment']+=1
             return
@@ -337,9 +348,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
         must(upper<H,n,a,upper,H)
         COUNT['direct bounds']+=1
 
-    for n in (range(216,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
-        start=77 if n<225 else 80 if n<228 else 84 if n<231 else 86 if n<246 else 88 if scale else 90
-        upper=134 if n<219 else 136 if n<222 else 140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155
+    for n in (range(204,207) if tile else range(207,210) if piece else range(210,213) if only_210 else range(210,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
+        start=76 if n<216 else 77 if n<225 else 80 if n<228 else 84 if n<231 else 86 if n<246 else 88 if scale else 90
+        upper=127 if tile else 130 if piece else 131 if n<216 else 134 if n<219 else 136 if n<222 else 140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155
         picked=[r for r in rows if r[0]-1<=n<=r[1]]
         cases=Counter()
         raw=0
@@ -369,7 +380,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
             else:
                 must(v==0 and other==start-1 and xmin==33 and xmax==160)
                 for a in range(start):cases[a,0]+=1
-            edge=Q(0)
+            edge=Q(31) if tile and not u else Q(0)
             for row in lines:
                 w,z,price,money,tax=row[-5:]
                 must(1800<=price<=2700 and tax>=0 and money>=0)
@@ -378,9 +389,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 must(left==edge<right)
                 edge=right
                 p=Q(price,100)
-                actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((8 if n<219 else 11 if n<222 else 14 if n<234 else 17 if n<237 else 20 if n<240 else 23 if n<243 else 26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4-36*((n<243)+(n<240))
+                actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((2 if n<210 else 4 if n<213 else 7 if n<216 else 8 if n<219 else 11 if n<222 else 14 if n<234 else 17 if n<237 else 20 if n<240 else 23 if n<243 else 26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4-36*((n<243)+(n<240))-12*(n<216)-21*(n<213)-3*(n<210)
                 # Euler subtracts 24R in the price bound.
-                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(7596 if n<219 else 7056 if n<222 else 6498 if n<225 else 6588 if n<228 else 6678 if n<231 else 6768 if n<234 else 6165 if n<237 else 5544 if n<240 else 4941 if n<243 else 4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
+                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(8334 if tile else 8460 if n<210 else 8175 if n<213 else 7686 if n<216 else 7596 if n<219 else 7056 if n<222 else 6498 if n<225 else 6588 if n<228 else 6678 if n<231 else 6768 if n<234 else 6165 if n<237 else 5544 if n<240 else 4941 if n<243 else 4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
                 must(actual-money>=need>0,n,row,need,actual-money)
                 demand.append(need)
                 tested=False
@@ -395,15 +406,22 @@ def inspect_all(mesh=False,credit=False,scale=False):
                     tested=True
                 if not tested:zero+=1
             must(edge>=9 and area(edge,nref,u)<=0,n,prefix,edge)
-        if scale:
-            for a in range(120 if n<225 else 133 if n<228 else 136 if n<231 else 143 if n<246 else 148,161):
+        if piece:
+            for a in (range(109,128) if tile else range(120,131)):
+                Z,H=at_eighteen(n,a)
+                slack=slice_direct(n,a,Z,H,secondary)
+                must(slack>0,n,a,slack)
+                split_slack.append((slack,n,a))
+                for x in range(33,43):cases[a,x]+=1
+        elif scale:
+            for a in range(120 if n<225 else 133 if n<228 else 136 if n<231 else 143 if n<246 else 148,157 if n<213 else 161):
                 scaled(n,a)
                 for x in range(33,(43 if n<252 else 41) if a<=upper else 161):cases[a,x]+=1
         elif mesh:
             for a in range(154,161):
                 direct(n,a)
                 for x in range(33,43):cases[a,x]+=1
-        expect={(a,x) for a in range(start,161) for x in range(33,161)}|{(a,0) for a in range(start)}
+        expect={(a,x) for a in range(start,128 if tile else 131 if piece else 157 if n<213 else 161) for x in range(33,161)}|{(a,0) for a in range(start)}
         must(set(cases)==expect and set(cases.values())=={1},n)
         COUNT['size cases']+=len(cases)
         COUNT['reserve checks']+=raw
@@ -411,10 +429,19 @@ def inspect_all(mesh=False,credit=False,scale=False):
         COUNT['zero rows']+=zero
         info.append([n,len(picked),len(cases),raw,ntests,zero,str(min(demand)),'PASS'])
     if split_slack:print('least independent partition slack',min(split_slack))
-    with OUT.open('w',encoding='ascii',newline='') as f:
-        writer=csv.writer(f,lineterminator='\n')
-        writer.writerow('n rows cases reserves quadratics zero minimum_demand result'.split())
-        writer.writerows(info)
+    header='n rows cases reserves quadratics zero minimum_demand result'.split()
+    if only_210 or (piece and not save_slice):
+        with OUT.open(encoding='ascii',newline='') as f:
+            reader=csv.reader(f)
+            must(next(reader)==header)
+            for record in info:
+                must(next(reader)==list(map(str,record)),record)
+            if piece:must(next(reader,None) is None)
+    else:
+        with OUT.open('w',encoding='ascii',newline='') as f:
+            writer=csv.writer(f,lineterminator='\n')
+            writer.writerow(header)
+            writer.writerows(info)
     print('Lean and CSV records',len(prof),len(rows))
     print('individual checks',info[0][0],info[-1][0],dict(COUNT))
     print('least demand',min(Q(r[-2]) for r in info))

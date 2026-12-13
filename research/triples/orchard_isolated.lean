@@ -124,7 +124,7 @@ theorem isolated_exclusion (n a : Int) (hl : 228 ≤ n) (hu : n ≤ 245)
     (hb : (if n ≤ 230 then 136 else 143) ≤ a) (ha : a ≤ 150) : ¬ Isolated n a := by
   rintro ⟨j,k,M,N,w,z,Y,O,v,e,h,h₁,h₂,hw,hz,hj,hk,hZ,hY,he,hH⟩
   by_cases high : largest n < a
-  · have := reduce_size n a O v (by omega) (by omega) (by omega) (fun _ => h)
+  · have := reduce_size n a O v (by omega) (by omega) (by unfold ceiling; split <;> omega) (fun _ => h)
     omega
   have ht := List.all_eq_true.mp (List.all_eq_true.mp fits_checked n (belongs hl hu)) a
     (belongs hb (by omega))

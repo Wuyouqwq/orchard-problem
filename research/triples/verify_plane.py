@@ -12,6 +12,9 @@ MODULES = (
     "orchard_weights",
     "orchard_incidence",
     "orchard_plane_matrix",
+    "orchard_pencil",
+    "orchard_grid",
+    "orchard_smooth",
 )
 
 

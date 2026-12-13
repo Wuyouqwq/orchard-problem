@@ -2,7 +2,7 @@
 
 Assume a violation and use $m$ smooth originals on a fixed integral
 cubic and $k=n-m$ others. This proof applies when
-$$m\ge204,\quad k\ge1,\qquad 64(k+4)\le15(m-4).$$
+$$m\ge161,\quad k\ge1,\qquad 64(k+4)\le15(m-4).$$
 In particular it covers $k\le3$ for $n\ge207$ and $k\le102$ for
 $n\ge559$. The [integer inequalities](orchard_uniform.lean) and
 [finite counts](orchard_losses.lean) are checked in Lean.
@@ -66,8 +66,9 @@ $$6(F(n)-t_3)\ge (2(k+s)+r)u-2(k+s)^2-r^2-6kr-36k-12r-4.$$
 The right side is positive. Dropping $s$ costs $2s(u-2k-s)\ge0$,
 and it suffices to check $r=0,3u/8$ by concavity. The second value
 multiplied by 64 is
-$$(u-4k-16)(12u+32k+448)+u(3u-544)+6912>0.$$
-The final comparison uses only $u\ge200$ and $4(k+4)\le u$.
+$$(u-4k-18)(12u+32k+448)+(u-157)(3u-49)+64k+115>0.$$
+Here $u\ge157$ and $64(k+4)\le15u$ imply $u-4k-18>0$.
+Also $40u-39m=m-40s\ge1$, as used in the hole estimate.
 
 The Lean files check the disjoint-rectangle estimate from the two
 Boolean matrices and the indicated integer implications. The

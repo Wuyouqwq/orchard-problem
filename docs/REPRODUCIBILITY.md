@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Conditional threshold of 216
+## Conditional threshold of 204
 
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)
@@ -21,7 +21,14 @@ python -B -u research/triples/verify.py --part allocations
 python -B -u research/triples/verify.py --part reverse
 ```
 
-The quick pass refreshes the five per-size CSV reports. The two
+To check one three-size extension, use
+`python -B research/triples/verify_204.py`, `verify_207.py` or
+`verify_210.py` in the same directory. The independent geometry and
+defect targets are `python -B research/triples/verify_plane.py` and
+`python -B research/triples/verify_defect.py`.
+
+The quick pass verifies the seven per-size reports, reading the two
+newest and regenerating the five earlier ones. The two
 allocation passes take longer and include the comparison of newly
 generated tables with the checked-in files. On Windows with Lean in
 WSL and Python on the host, the complete run is

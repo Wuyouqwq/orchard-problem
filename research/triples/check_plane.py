@@ -1,4 +1,4 @@
-"""Exact sharpness checks on two prescribed nine-point intersections over Q."""
+"""Exact intersections over Q, including a grid and a singular base point."""
 from fractions import Fraction as Q
 from math import comb, prod
 
@@ -106,5 +106,36 @@ def plane_test():
     print("PASS nine distinct points, all eight-point ranks, seven-point failure, cubic norm")
 
 
+def grid_and_cusp():
+    # Two parallel triples of lines. Every deletion has rank eight
+    # and the two products of lines span the space of cubics through it.
+    grid = [(x, y) for x in (-1, 0, 1) for y in (-2, 0, 2)]
+    rows = [monomials(*p) for p in grid]
+    require(rank(rows) == 8, "grid rank")
+    for i in range(9):
+        require(rank(rows[:i]+rows[i+1:]) == 8, "grid after deletion")
+    for x,y in grid:
+        require(x**3-x == y**3-4*y == 0, "grid members")
+    # On (t^2,t^3), a general cubic lifts powers 0 and 2 through 9.
+    # The missing linear term forces a second zero at a singular origin.
+    coeff = [1]
+    for r in (0, *range(8)):
+        coeff = [p-r*q for p,q in zip([0]+coeff, coeff+[0])]
+    require(coeff[:2] == [0,0] and coeff[2] and coeff[9] == 1, "double origin")
+    exps = {2*i+3*j:(i,j) for i in range(4) for j in range(4-i)}
+    f = {(0,2):1, (3,0):-1}
+    g = {exps[k]:z for k,z in enumerate(coeff) if z}
+    points = [(t*t, t**3) for t in range(8)]
+    require(rank([monomials(*p) for p in points]) == 8, "cusp rank")
+    require(all(value(h, *p) == 0 for p in points for h in (f,g)), "cusp pencil")
+    require((1,0) not in f and (0,1) not in f and g.get((1,0)), "singularity")
+    recovered = [0]*10
+    for (i,j),z in g.items():
+        recovered[2*i+3*j] += z
+    require(recovered == coeff, "cusp restriction")
+    print("PASS grid pencil and cusp with eight distinct common points")
+
+
 if __name__ == "__main__":
     plane_test()
+    grid_and_cusp()

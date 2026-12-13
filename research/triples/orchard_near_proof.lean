@@ -42,7 +42,7 @@ theorem classify (n k : Int) (hn : 267 ≤ n) (hk : 1 ≤ k)
   unfold check at h₂
   simp only [Bool.or_eq_true, decide_eq_true_eq] at h₂
   rcases h₂ with (yes|no)|good
-  · exact Or.inl yes
+  · exact Or.inl (by unfold Small; omega)
   · omega
   · exact Or.inr good
 

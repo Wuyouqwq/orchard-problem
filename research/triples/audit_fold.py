@@ -15,15 +15,15 @@ def price(m,early):
     return 1128 if m==172 else max(1095,16*m-1616)
 
 
-def models(early=False):
+def models(early=False,only_210=False):
     stats=Counter()
     slack=(10**30,)
-    for n in (range(216,225) if early else range(225,228)):
+    for n in (range(210,213) if only_210 else range(210,225) if early else range(225,228)):
         for u in range(120,186):
             k=n-u
             assert u*k-k*k-9*u-3*k+13>0
-    for m in (range(161,177) if early else range(167,179)):
-        cutoff=(100 if m<=167 else 101) if early else 102
+    for m in (range(157,166) if only_210 else range(157,177) if early else range(167,179)):
+        cutoff=(97 if m<=165 else 100 if m<=167 else 101) if early else 102
         D=(cutoff-1)*(m-cutoff+1)-1
         R=price(m,early)
         for s in range(2*cutoff-3-m):
@@ -75,19 +75,19 @@ def models(early=False):
         arcs=Counter(min((p-q)%N,(q-p)%N) for p,q in zip(pos,pos[1:]+pos[:1]))
         assert max(arcs.values())<=3
         stats['folded grids']+=1
-    print('rank populations',216 if early else 225,dict(stats),'least squared slack',slack)
+    print('rank populations',210 if early else 225,dict(stats),'least squared slack',slack)
 
 
 def peak(n,k,x,d,g):
     m=n-k
     y=m-x
     q=n-2*(n%3==0)
-    cutoff=(100 if m<=167 else 101) if n<225 else 102
-    assert (161<=m<=176 if n<225 else 167<=m<=178) and 0<y and x>=cutoff and g<=446
+    cutoff=(97 if m<=165 else 100 if m<=167 else 101) if n<225 else 102
+    assert (157<=m<=176 if n<225 else 167<=m<=178) and 0<y and x>=cutoff and g<=446
     assert all(l*(m-l)>d for l in range(m-cutoff+1,cutoff))
     # Compare the three possibilities for a large step. All smaller
     # classes here can be padded to h positions in the rank table.
-    h=max(2*(m-cutoff)+3,m-(y+1)//2)
+    h=max(130,2*(m-cutoff)+3,m-(y+1)//2)
     assert 130<=h<=185 and (m-cutoff)+(m-(h+1)+3)<cutoff
     rho=Q(max(-((3675-414*h)//50),price(m,n<225)),15)
     # Work directly at each permitted original path count.
@@ -95,7 +95,7 @@ def peak(n,k,x,d,g):
     off=(x-2)*y
     T=max(U,U+(x-2*k-2)*y,off)
     best=max(i+min((2*(q-4)-i)//2,T-off) for i in range(min(T-U,2*(q-4))+1))
-    limit=84*q-621 if n<219 else 85*q-625 if n<222 else Q(173*q,2)-631 if n<225 else Q(175*q,2)-641
+    limit=82*q-601 if n<213 else Q(165*q,2)-603 if n<216 else 84*q-621 if n<219 else 85*q-625 if n<222 else Q(173*q,2)-631 if n<225 else Q(175*q,2)-641
     left=limit-m*k-Q(9*T-best,8)
     assert left>=0 and Q(7,8)*Q(10,3)>1
     gap,b=min((m*(m-1)-T-(rho+8)*b-Q(10,3)*(left-9*b),b)

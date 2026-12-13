@@ -11,7 +11,7 @@ open OrchardIncidence (Bills)
 set_option maxHeartbeats 8000000
 
 def First (n : Int) : Prop :=
-  ∃ A x : Int, 0 ≤ A ∧ A ≤ 160 ∧ 33 ≤ x ∧ x ≤ 160 ∧
+  ∃ A x : Int, 0 ≤ A ∧ A ≤ ceiling n ∧ 33 ≤ x ∧ x ≤ 160 ∧
     if largest n < A then ∃ O v, Payment n A O v
     else if pivot n ≤ A ∧ x ≤ xend n then
       (if n ≤ 224 then OrchardJoint.Direct n A
@@ -22,7 +22,7 @@ def First (n : Int) : Prop :=
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 216 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 210 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs
@@ -36,7 +36,7 @@ theorem first_exclusion (n : Int) (hl : 216 ≤ n) (hu : n ≤ 260) : ¬ First n
     split at hs
     · exact OrchardJoint.exclusion n A hl (by omega)
         (by rw [ite_eq_left (by omega)] at hb; exact hb)
-        (by unfold largest at ha'; repeat' first | omega | split at ha') hs
+        ha' hs
     split at hs
     · exact OrchardRanked.exclusion n A (by omega) (by omega)
         (by repeat' first | omega | split at hb)

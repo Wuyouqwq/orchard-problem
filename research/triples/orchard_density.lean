@@ -343,11 +343,9 @@ theorem classify (n k d g : Int) (hl : 240 ≤ n) (hu : n ≤ 251)
   by_cases small : k ≤ 3
   · exact Or.inl (covers_small n k (Or.inl ⟨by omega,small⟩) hk)
   obtain ⟨S,b,v,L,hlo,hg,he,hhi,hv,hJ,hL,hM,hD⟩ := (h (by omega)).count
-  have hw : 450 ≤ W (n-k) := by
+  have hw : 450 ≤ W n (n-k) := by
     unfold W
-    split
-    · omega
-    · split <;> omega
+    repeat' first | omega | split
   have hb : S ≤ bound n k := eliminate _ _ _ _ _ _ hw hv hJ hL hM
   have ht := List.all_eq_true.mp (List.all_eq_true.mp checked n (belongs hl hu))
     k (belongs (by omega) (by omega))

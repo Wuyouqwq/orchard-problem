@@ -32,7 +32,11 @@ theorem augmented (u l r y q t z f D b n ans : Int)
     grind
   omega
 
-def W (m : Int) : Int := if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
+def ranked (a : Int) := (414*a-3675+49)/50
+
+def W (n m : Int) : Int :=
+  if n ≤ 227 ∧ m ≤ 185 then (414*m-3675+49)/50+120
+  else if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
 def price8 (n : Int) : Int :=
   if n ≤ 248 then
     if n ≤ 230 then (702*(n-OrchardNear.bonus n)-5128)/9
@@ -148,19 +152,19 @@ theorem sparse_price (n k S b v g w J : Int) (hk : 55 ≤ k) (hl : 249 ≤ n) (h
 
 def bound (n k : Int) : Int :=
   let m := n-k
-  if (255 ≤ n ∨ 55 ≤ k) ∧ n ≤ 257 then ((available n k-16*m*k)*W m-2160*m*(m-1))/(17*W m-2160)
-  else ((9*price8 n-8*m*k)*W m-1080*m*(m-1))/(9*(W m-120))
+  if (255 ≤ n ∨ 55 ≤ k) ∧ n ≤ 257 then ((available n k-16*m*k)*W n m-2160*m*(m-1))/(17*W n m-2160)
+  else ((9*price8 n-8*m*k)*W n m-1080*m*(m-1))/(9*(W n m-120))
 
-theorem eliminate (n k S b v L : Int) (hw : 450 ≤ W (n-k)) (hv : 0 ≤ v)
+theorem eliminate (n k S b v L : Int) (hw : 450 ≤ W n (n-k)) (hv : 0 ≤ v)
     (hJ : charge n k S b v) (hL : (n-k)*(n-k-1) ≤ L+S)
-    (hM : 15*L ≤ W (n-k)*b+45*v) : S ≤ bound n k := by
+    (hM : 15*L ≤ W n (n-k)*b+45*v) : S ≤ bound n k := by
   unfold charge at hJ
   unfold bound
   dsimp only
   split at hJ
   · rw [ite_eq_left (by assumption)]
     let m := n-k
-    let w := W (n-k)
+    let w := W n (n-k)
     apply (Int.le_ediv_iff_mul_le (show 0 < 17*w-2160 by unfold w; omega)).2
     have ha := Int.mul_nonneg (show 0 ≤ w by unfold w; omega)
       (show 0 ≤ 5*available n k-(80*m*k+85*S+720*b+72*v) by unfold m; omega)
@@ -205,7 +209,7 @@ theorem checked : (numbers 252 266).all (fun n =>
 structure Cover (n k d g : Int) : Prop where
   count : ∃ S b v L : Int, minimum n k+g ≤ S ∧ 0 ≤ g ∧ g ≤ E n ∧
     S ≤ (n-k)*k+E n ∧ 0 ≤ v ∧ charge n k S b v ∧
-    (n-k)*(n-k-1) ≤ L+S ∧ 15*L ≤ W (n-k)*b+45*v ∧ d ≤ n-k+S
+    (n-k)*(n-k-1) ≤ L+S ∧ 15*L ≤ W n (n-k)*b+45*v ∧ d ≤ n-k+S
 
 theorem classify (n k d g : Int) (hl : 252 ≤ n) (hu : n ≤ 266)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
@@ -213,11 +217,9 @@ theorem classify (n k d g : Int) (hl : 252 ≤ n) (hu : n ≤ 266)
   by_cases small : k ≤ 3
   · exact Or.inl (covers_small n k (Or.inl ⟨by omega,small⟩) hk)
   obtain ⟨S,b,v,L,hlo,hg,he,hhi,hv,hJ,hL,hM,hD⟩ := (h (by omega)).count
-  have hw : 450 ≤ W (n-k) := by
+  have hw : 450 ≤ W n (n-k) := by
     unfold W
-    split
-    · omega
-    · split <;> omega
+    repeat' first | omega | split
   have hb : S ≤ bound n k := eliminate _ _ _ _ _ _ hw hv hJ hL hM
   have ht := List.all_eq_true.mp (List.all_eq_true.mp checked n (belongs hl hu))
     k (belongs (by omega) (by omega))

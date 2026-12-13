@@ -248,11 +248,9 @@ theorem classify (n k d g : Int) (hl : 228 ≤ n) (hu : n ≤ 239)
   by_cases small : k ≤ 3
   · exact Or.inl (covers_small n k (Or.inl ⟨by omega,small⟩) hk)
   obtain ⟨S,b,v,L,hlo,hg,he,hhi,hv,hJ,hL,hM,hD⟩ := (h (by omega)).count
-  have hw : 450 ≤ W (n-k) := by
+  have hw : 450 ≤ W n (n-k) := by
     unfold W
-    split
-    · omega
-    · split <;> omega
+    repeat' first | omega | split
   have hb : S ≤ bound n k := eliminate _ _ _ _ _ _ hw hv hJ hL hM
   have ht := List.all_eq_true.mp (List.all_eq_true.mp checked n (belongs hl hu))
     k (belongs (by omega) (by omega))
@@ -279,13 +277,12 @@ theorem gap (n k x : Int) (ht : scan n k = true)
   obtain ⟨hr,hc⟩ := Bool.and_eq_true_iff.mp g
   exact exclude n k x hr hc (hs hr)
 
-theorem reinsertion (n k s r : Int) (ht : scan n k = true)
+theorem endpoint_proof (n k s r : Int) (hm : 161 ≤ n-k)
+    (h₀ : 0 < M n k) (hm' : 2*M n k < n-k-8) (ht : (numbers 0 6).all (endpoints n k) = true)
     (hs : 0 ≤ s) (hs' : s ≤ 6) (hr : 0 ≤ r)
     (h : Energy (n-k-s) r (M n k) (retained n k s)) :
     0 < margin (n-k-s) (k+s) r := by
-  have hd := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ht).1
-  obtain ⟨hm,_,_,_,_,_,h₀,hm'⟩ := of_decide_eq_true hd.1
-  obtain ⟨_,hlo,hhi⟩ := of_decide_eq_true (List.all_eq_true.mp hd.2 s (belongs hs hs'))
+  obtain ⟨_,hlo,hhi⟩ := of_decide_eq_true (List.all_eq_true.mp ht s (belongs hs hs'))
   have hv : r ≤ rad n k s := by
     apply (Int.le_ediv_iff_mul_le (show 0 < 9*(n-k-s-M n k) by omega)).2
     have he := energy _ _ _ _ (by omega) hr h₀ h
@@ -305,6 +302,14 @@ theorem reinsertion (n k s r : Int) (ht : scan n k = true)
     unfold margin; grind
   unfold v u at *
   omega
+
+theorem reinsertion (n k s r : Int) (ht : scan n k = true)
+    (hs : 0 ≤ s) (hs' : s ≤ 6) (hr : 0 ≤ r)
+    (h : Energy (n-k-s) r (M n k) (retained n k s)) :
+    0 < margin (n-k-s) (k+s) r := by
+  have hd := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ht).1
+  obtain ⟨hm,_,_,_,_,_,h₀,hm'⟩ := of_decide_eq_true hd.1
+  exact endpoint_proof _ _ _ _ (by omega) h₀ hm' hd.2 hs hs' hr h
 
 /-- In the nonuniform large-cubic case geometry supplies either an
     intermediate overlap or a closed retained coset. In the latter

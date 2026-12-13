@@ -72,11 +72,14 @@ def cost(a,l,r,N,HIGH):
         return 12*Z-7*H
     loss=max(value(n) for n in range(N-1,HIGH+1))
     mix=loss*np.maximum.reduce([(w-p*m)/(5*w+174*m) for m,w in PP[a] if m])
+    if N==226 and 131<=a<=132:
+        r=((414*a-3675+49)//50)/15
+        mix=np.minimum(mix,loss*(r-p)/(5*r+174))
     return np.where(tax==0,np.minimum(regular,mix),regular)
 
 
 def generate(N,HIGH,u,v,lx,rx):
-    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
+    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
     top=max(42,top)
     cap=(T<=top)
     shift=9 if u else 0
@@ -132,7 +135,8 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    if N==229:ans+=part(84,135,33,42)+part(84,142,43,160)
+    if N==226:ans+=part(80,132,33,42)+part(80,141,43,160)
+    elif N==229:ans+=part(84,135,33,42)+part(84,142,43,160)
     elif N<=244:ans+=part(86,142,33,42)+part(86,144 if N==232 else 146 if N==235 else 149 if N<=241 else 150,43,160)
     elif N<=250:ans+=part(88,147,33,42)+part(88,150 if N==247 else 154,43,160)
     elif N<=259:ans+=part(88,147,33,40)+part(88,153 if N==253 else 155,41,160)
@@ -148,7 +152,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scale',action='store_true')
     scaled=parser.parse_args().scale
-    frames=((229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    frames=((226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
     rows=[row for frame in frames for box in boxes(*frame) for row in box]
     path=Path(__file__).with_name('bands_scale.csv' if scaled else 'bands_credit.csv')
     with path.open('w',newline='',encoding='ascii') as f:

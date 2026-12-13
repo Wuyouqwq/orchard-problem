@@ -1,18 +1,18 @@
-# The real orchard problem from 219
+# The real orchard problem from 216
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_219.lean) holds for every
-integer $n\ge219$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_216.lean) holds for every
+integer $n\ge216$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
-218 nor the proposed optimal threshold is settled by this argument.
+215 nor the proposed optimal threshold is settled by this argument.
 
 ## Reading the proof
 
@@ -24,19 +24,20 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
-| 219–221 | [An ordinary triangle forces a double flag](threshold-219.md) | [219](orchard_219.lean) | [first 3 rows](every-scale-n.csv) |
-| 222–224 | [A second short path and distinct pivots](threshold-222.md) | [222](orchard_222.lean) | [rows 4–6](every-scale-n.csv) |
-| 225–227 | [The rank of a pivot and a folded pencil](threshold-225.md) | [225](orchard_225.lean) | [rows 7–9](every-scale-n.csv) |
-| 228–230 | [A two-sided singleton credit](threshold-228.md) | [228](orchard_228.lean) | [rows 10–12](every-scale-n.csv) |
-| 231–233 | [Exposed blocks and a shared missing apex](threshold-231.md) | [231](orchard_231.lean) | [rows 13–15](every-scale-n.csv) |
-| 234–236 | [Two edges after a rejected proposal](threshold-234.md) | [234](orchard_234.lean) | [rows 16–18](every-scale-n.csv) |
-| 237–239 | [A regular face and two diagonal allowances](threshold-237.md) | [237](orchard_237.lean) | [rows 19–21](every-scale-n.csv) |
-| 240–242 | [The middle flag and two short runs](threshold-240.md) | [240](orchard_240.lean) | [rows 22–24](every-scale-n.csv) |
-| 243–245 | [A separate bound on large classes](threshold-243.md) | [243](orchard_243.lean) | [rows 25–27](every-scale-n.csv) |
-| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [rows 28–30](every-scale-n.csv) |
-| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 31–33](every-scale-n.csv) |
-| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 34–36](every-scale-n.csv) |
-| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 37–39](every-scale-n.csv) |
+| 216–218 | [Opposite sectors and one shared payment](threshold-216.md) | [216](orchard_216.lean) | [first 3 rows](every-scale-n.csv) |
+| 219–221 | [An ordinary triangle forces a double flag](threshold-219.md) | [219](orchard_219.lean) | [rows 4–6](every-scale-n.csv) |
+| 222–224 | [A second short path and distinct pivots](threshold-222.md) | [222](orchard_222.lean) | [rows 7–9](every-scale-n.csv) |
+| 225–227 | [The rank of a pivot and a folded pencil](threshold-225.md) | [225](orchard_225.lean) | [rows 10–12](every-scale-n.csv) |
+| 228–230 | [A two-sided singleton credit](threshold-228.md) | [228](orchard_228.lean) | [rows 13–15](every-scale-n.csv) |
+| 231–233 | [Exposed blocks and a shared missing apex](threshold-231.md) | [231](orchard_231.lean) | [rows 16–18](every-scale-n.csv) |
+| 234–236 | [Two edges after a rejected proposal](threshold-234.md) | [234](orchard_234.lean) | [rows 19–21](every-scale-n.csv) |
+| 237–239 | [A regular face and two diagonal allowances](threshold-237.md) | [237](orchard_237.lean) | [rows 22–24](every-scale-n.csv) |
+| 240–242 | [The middle flag and two short runs](threshold-240.md) | [240](orchard_240.lean) | [rows 25–27](every-scale-n.csv) |
+| 243–245 | [A separate bound on large classes](threshold-243.md) | [243](orchard_243.lean) | [rows 28–30](every-scale-n.csv) |
+| 246–248 | [Paired exterior requests](threshold-246.md) | [246](orchard_246.lean) | [rows 31–33](every-scale-n.csv) |
+| 249–251 | [Two missing rays and additive energy](threshold-249.md) | [249](orchard_249.lean) | [rows 34–36](every-scale-n.csv) |
+| 252–254 | [Unused singleton ends and intermediate overlap](threshold-252.md) | [252](orchard_252.lean) | [rows 37–39](every-scale-n.csv) |
+| 255–257 | [One missing ray](threshold-255.md) | [255](orchard_255.lean) | [rows 40–42](every-scale-n.csv) |
 | 258–260 | [Scaled nine-unit cover](threshold-258.md) | [258](orchard_258.lean) | [last 3 rows](every-scale-n.csv) |
 | 261–263 | [Ordinary centers and a projective obstruction](threshold-261.md) | [261](orchard_261.lean) | [first 3 rows](every-credit-n.csv) |
 | 264–266 | [Complementary cuts](credit.md) and [restored cosets](augmented.md) | [264](orchard_264.lean) | [last 3 rows](every-credit-n.csv) |
@@ -48,8 +49,8 @@ are retained to allow separate checks.
 The [matrix reduction](orchard_reduction.lean) is used from 267
 onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_219`. The theorems
-`conditional_upper_219` and `conditional_maximum_219`
+`OrchardScale.exclude_from_216`. The theorems
+`conditional_upper_216` and `conditional_maximum_216`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
@@ -97,8 +98,8 @@ or pass the full executable path. [The native runner](verify_lean.py)
 reads the same module list and builds serially in a fresh directory.
 Omit `-Part lean` to run all Python checks first.
 
-On the five CSV reports the expected total is 1,181 consecutive
-integers, 751,778 size cases and 166,529 positive quadratic checks.
+On the five CSV reports the expected total is 1,184 consecutive
+integers, 784,265 size cases and 167,966 positive quadratic checks.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence

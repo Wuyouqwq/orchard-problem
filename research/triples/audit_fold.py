@@ -18,11 +18,11 @@ def price(m,early):
 def models(early=False):
     stats=Counter()
     slack=(10**30,)
-    for n in (range(219,225) if early else range(225,228)):
+    for n in (range(216,225) if early else range(225,228)):
         for u in range(120,186):
             k=n-u
             assert u*k-k*k-9*u-3*k+13>0
-    for m in (range(164,177) if early else range(167,179)):
+    for m in (range(161,177) if early else range(167,179)):
         cutoff=(100 if m<=167 else 101) if early else 102
         D=(cutoff-1)*(m-cutoff+1)-1
         R=price(m,early)
@@ -75,7 +75,7 @@ def models(early=False):
         arcs=Counter(min((p-q)%N,(q-p)%N) for p,q in zip(pos,pos[1:]+pos[:1]))
         assert max(arcs.values())<=3
         stats['folded grids']+=1
-    print('rank populations',219 if early else 225,dict(stats),'least squared slack',slack)
+    print('rank populations',216 if early else 225,dict(stats),'least squared slack',slack)
 
 
 def peak(n,k,x,d,g):
@@ -83,7 +83,7 @@ def peak(n,k,x,d,g):
     y=m-x
     q=n-2*(n%3==0)
     cutoff=(100 if m<=167 else 101) if n<225 else 102
-    assert (164<=m<=176 if n<225 else 167<=m<=178) and 0<y and x>=cutoff and g<=446
+    assert (161<=m<=176 if n<225 else 167<=m<=178) and 0<y and x>=cutoff and g<=446
     assert all(l*(m-l)>d for l in range(m-cutoff+1,cutoff))
     # Compare the three possibilities for a large step. All smaller
     # classes here can be padded to h positions in the rank table.
@@ -95,7 +95,7 @@ def peak(n,k,x,d,g):
     off=(x-2)*y
     T=max(U,U+(x-2*k-2)*y,off)
     best=max(i+min((2*(q-4)-i)//2,T-off) for i in range(min(T-U,2*(q-4))+1))
-    limit=85*q-625 if n<222 else Q(173*q,2)-631 if n<225 else Q(175*q,2)-641
+    limit=84*q-621 if n<219 else 85*q-625 if n<222 else Q(173*q,2)-631 if n<225 else Q(175*q,2)-641
     left=limit-m*k-Q(9*T-best,8)
     assert left>=0 and Q(7,8)*Q(10,3)>1
     gap,b=min((m*(m-1)-T-(rho+8)*b-Q(10,3)*(left-9*b),b)

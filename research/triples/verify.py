@@ -52,7 +52,7 @@ def stitch():
     integers=[]
     records=0
     comparisons=0
-    for name,start,stop in [('every-scale-n.csv',219,260),
+    for name,start,stop in [('every-scale-n.csv',216,260),
                             ('every-credit-n.csv',261,266),
                             ('every-mesh-n.csv',267,269),
                             ('every-chain-n.csv',270,281),('every-n.csv',282,1399)]:
@@ -66,7 +66,7 @@ def stitch():
             integers.append(int(r['n']))
             records+=int(r.get('cases',r.get('largest_size_cases')))
             comparisons+=int(r.get('quadratics',r.get('comparisons')))
-    if integers!=list(range(219,1400)):
+    if integers!=list(range(216,1400)):
         raise ArithmeticError('gap or duplicate')
     print('PASS every integer',min(integers),max(integers),len(integers),'sizes,',
           records,'size cases,',comparisons,'positive quadratics')
@@ -76,7 +76,7 @@ def stitch():
 def quick():
     for name in ['check_determinant','check_corners6','check_paired','audit_stars','audit_geometry','audit_augment',
                  'check_pentagon','audit_pentagon','check_ring','check_ring_rates','check_short_rates',
-                 'check_exposed','audit_exposed','audit_twins','check_flanks','audit_flanks','audit_fold',
+                 'check_exposed','audit_exposed','audit_twins','check_flanks','audit_flanks','check_relays','audit_relays','audit_fold',
                  'check_chain_caps','audit_chain_caps','audit_near_scan',
                  'check_components','audit_components','chain_data',
                  'check_mesh_range','check_chain_range','check_all']:

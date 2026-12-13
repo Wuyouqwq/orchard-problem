@@ -24,7 +24,7 @@ theorem rows_checked : boxes.all (fun q => (net q).parts.all (rowOK (net q))) = 
 theorem joins_checked : boxes.all (fun q => joined (net q) (net q).parts 0) = true :=
   List.all_eq_true.mpr (fun q hq => (box_checked q hq).2)
 
-theorem place (n A x : Int) (hl : 219 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
+theorem place (n A x : Int) (hl : 216 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
     (hs : ¬ (pivot n ≤ A ∧ x ≤ xend n)) :
     ∃ q ∈ boxes, active q (key n A) (refN n) (refN n+1) = true ∧
         q.loX ≤ x ∧ x ≤ q.hiX ∧ q.ref = refN n ∧ q.last = refN n+1 ∧ payable q = true := by

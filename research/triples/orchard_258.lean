@@ -22,7 +22,7 @@ def First (n : Int) : Prop :=
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 219 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 216 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs

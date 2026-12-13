@@ -28,7 +28,7 @@ def Account (n k x : Int) : Prop :=
 def rangeOK (n k x : Int) : Bool :=
   let m := n-k
   let y := m-x
-  decide (164 ≤ m ∧ m ≤ 178 ∧ high (early n) m ≤ x ∧ 0 < y ∧
+  decide (161 ≤ m ∧ m ≤ 178 ∧ high (early n) m ≤ x ∧ 0 < y ∧
     cap n k < (high (early n) m-1)*(m-high (early n) m+1) ∧ 130 ≤ positions (early n) m y ∧ positions (early n) m y ≤ 185)
 
 def costOK (n k x : Int) : Bool :=
@@ -64,7 +64,7 @@ def scan (n k : Int) : Bool :=
   let m := n-k
   let d := cap n k
   let g := omitted n k
-  decide (164 ≤ m ∧ 16 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
+  decide (161 ≤ m ∧ 13 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
       0 ≤ g ∧ g < 7*(m-8-d/m-k-1) ∧ 0 < M n k ∧ 2*M n k < m-8) &&
     (numbers 0 6).all (endpoints n k) &&
     (numbers (M n k+1) (m-9)).all (fun x =>
@@ -76,10 +76,10 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 219 227).all (fun n =>
+theorem checked : (numbers 216 227).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
-theorem classify (n k d g : Int) (hl : 219 ≤ n) (hu : n ≤ 227)
+theorem classify (n k d g : Int) (hl : 216 ≤ n) (hu : n ≤ 227)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -126,7 +126,7 @@ def Large (n : Int) : Prop :=
      (∃ s r : Int, 0 ≤ s ∧ 0 ≤ r ∧ s*(n-k-8-d/(n-k)-k-1) ≤ g ∧
       Energy (n-k-s) r (M n k) (d-2*s*(n-k-2*s)) ∧ margin (n-k-s) (k+s) r ≤ 0))
 
-theorem exclude_large (n : Int) (lo : 219 ≤ n) (hi : n ≤ 227) : ¬ Large n := by
+theorem exclude_large (n : Int) (lo : 216 ≤ n) (hi : n ≤ 227) : ¬ Large n := by
   rintro ⟨k,d,g,hk,hm,hn,hc,alt⟩
   rcases classify n k d g lo hi hk hm hc with short|⟨ht,hd,hg⟩
   · exact hn short

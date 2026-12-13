@@ -45,9 +45,11 @@ def allocations():
     run('check_contact')
     run('check_contact_caps')
     run('five_labels')
+    run('fan_labels_costs')
 
 
 def reverse():
+    run('fan_labels_audit')
     run('five_labels', '--reverse')
     for name in ['audit_mesh_profiles','audit_chain_profiles','audit_range','audit_rates220','audit_rates21','audit_ranked']:
         run(name)
@@ -57,7 +59,8 @@ def stitch():
     integers=[]
     records=0
     comparisons=0
-    for name,start,stop in [('every-five-n.csv',180,191),
+    for name,start,stop in [('every-fan-n.csv',120,179),
+                            ('every-five-n.csv',180,191),
                             ('every-blend-n.csv',192,203),
                             ('every-tile-n.csv',204,206),
                             ('every-slice-n.csv',207,209),
@@ -75,7 +78,7 @@ def stitch():
             integers.append(int(r['n']))
             records+=int(r.get('cases',r.get('largest_size_cases')))
             comparisons+=int(r.get('quadratics',r.get('comparisons')))
-    if integers!=list(range(180,1400)):
+    if integers!=list(range(120,1400)):
         raise ArithmeticError('gap or duplicate')
     print('PASS every integer',min(integers),max(integers),len(integers),'sizes,',
           records,'size cases,',comparisons,'positive quadratics')
@@ -90,6 +93,7 @@ def quick():
                  'check_components','audit_components','chain_data',
                  'check_mesh_range','check_chain_range','check_all']:
         run(name)
+    run('verify_120','--skip-flows')
     run('verify_180','--skip-flows')
     run('verify_192')
     run('verify_204','--skip-flows')

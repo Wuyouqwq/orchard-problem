@@ -49,6 +49,8 @@ main=(
   rays hundred hundred_gap blend_data blend_cost blend_check blend_bill 192
   quarter five_data five_cost five_check five_bill five_exclude
   bridge_paths bridge_data bridge_scan bridge_gap 180
+  polyfan_sign deep_cut_data deep_cut_scan deep_cut
+  fan_data fan_scan fan_pack fan_bill fan_exclude 120
 )
 for part in "${main[@]}"; do
   options=()

@@ -2,6 +2,15 @@
 
 Write `t3(n)` for the maximum number of lines containing exactly three of `n` distinct points in the real plane. This repository contains a quantitative threshold for the orchard formula, working proofs for small values of `n`, and archived computations.
 
+## Formalization
+
+The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed
+maximum theorem back to its mathematical inputs. The
+[current status](docs/formalization/STATUS.md), [open obligations](docs/formalization/OBLIGATIONS.md)
+and [rebuild instructions](docs/formalization/AUDIT.md) distinguish
+the numerical theorem, the real-plane reduction and the independent
+[small-case evidence](docs/formalization/SMALL_CASES.md).
+
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes

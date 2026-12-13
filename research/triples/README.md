@@ -14,6 +14,18 @@ labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
 74 nor the proposed optimal threshold is settled by this argument.
 
+## Formalization and independent lemmas
+
+The [proof map](../../docs/formalization/PROOF_MAP.md) links the
+[geometric inputs](../../docs/formalization/GEOMETRY.md) and
+[finite certificates](../../docs/formalization/FINITE.md) to their
+consumers. Run `python -B triples/verify_auxiliary.py` from
+`research/` to check the [single-cover tail](orchard_tail_bridge.lean),
+[folded order](orchard_arc_gap.lean) and [additive transform](orchard_transform.lean).
+The single-cover argument derives the existing tail input from
+price-eight pivot counts, classifications and local payments.
+Those counts and payments still need a real geometric derivation.
+
 ## Separate regional results
 
 The [exterior-pencil estimates](pencil-grid.md) treat a closed grid

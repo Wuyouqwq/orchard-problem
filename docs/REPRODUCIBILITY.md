@@ -4,6 +4,12 @@ Run the verification commands below from the repository root. The historical res
 
 ## Conditional threshold of 75
 
+The [formalization audit](formalization/AUDIT.md) includes tracked-source
+rebuilds, independent targets and the axiom allowlist. The
+[small-case register](formalization/SMALL_CASES.md) identifies the precise
+scope of the C++ and DRAT replays. The two DIMACS writers explicitly
+use LF to preserve the archived hashes on Windows.
+
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)
 gives the expected totals and the [audit guide](../research/triples/geometry-audit.md)

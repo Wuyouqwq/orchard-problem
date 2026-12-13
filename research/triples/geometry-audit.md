@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_192.lean) applies to integers and
+zero. The [entry module](orchard_180.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the eight tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the nine tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -34,7 +34,16 @@ such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
 
-At 192–203 the family includes sizes from 25. In the smaller branches the
+At 180–191, the [five-column entry](orchard_180.lean) takes the
+[smooth](orchard_branches.lean) or [quarter](quarter.md) alternative,
+a [single family with signed prices](orchard_five_bill.lean), or the
+[path and translation conditions](orchard_bridge_gap.lean). The
+latter include bounds at the listed support endpoints for every
+eligible chain count. The family includes sizes from 25. The external
+calculation of the short degree records is an input, as are the fees
+of the two padded label models.
+
+At 192–203 the family also includes sizes from 25. In the smaller branches the
 [raw counts](orchard_blend_bill.lean) supply the signed payment for the
 chosen price and the chain bounds on each row. Lean constructs the
 positive bill from them. In the larger branches the [local prices](orchard_rays.lean)
@@ -255,8 +264,20 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
-## Additional checks for 192 through 212
+## Additional checks for 180 through 212
 
+* At [180–191](threshold-180.md), check the same [five-column
+  assignments](five-count.md) in both counts. In particular remove
+  the path paying for an opposite middle cut, include both first
+  rows even at ends and keep the fifth column in the folded projection
+  and empty-gap arguments. At a coassigned pair the third pivot
+  need not be assigned. Check label colours at that actual column.
+  In the large branch check the two adjacent columns at a recognized
+  heavy triple, then the injection of shifted triples into sectors
+  of pure exterior vertices. The [local tests](check_five.py) and
+  [independent sizes](audit_180.py) use the counts after these steps.
+  The [regional argument](quarter.md) needs an actual subgroup,
+  the retained energy count and reinsertion on the real set.
 * At [192–203](threshold-192.md) retain the price of every long path
   in the two complementary systems. Check that skipped paths fund
   the credits and that each assigned direction is used only once
@@ -316,8 +337,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their eight
-subintervals and require an exact concatenation to 192 through 1399.
+[finite checks](verify.py) read every integer in each of their nine
+subintervals and require an exact concatenation to 180 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

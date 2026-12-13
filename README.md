@@ -5,8 +5,8 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 192**.
-The [Lean 4 theorem](research/triples/orchard_192.lean) excludes the
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 180**.
+The [Lean 4 theorem](research/triples/orchard_180.lean) excludes the
 specified numerical input on this entire range. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
@@ -14,14 +14,17 @@ identifies the geometric, combinatorial and computational steps that
 still need independent review. The equality also requires the
 [real construction](research/triples/cubic.md).
 
+The [180–191 argument](research/triples/threshold-180.md) uses a graph
+of shared pivots and counts adjacent triangles by sector. It also
+uses the direct quarter bound for large smooth subsets.
 The [192–203 argument](research/triples/threshold-192.md) combines
 coverage and recognition on the same paths. It also uses adjacent
 mixed triples to force a cost at the two other pivots.
 
-The finite checks cover each of the 1,208 integers from 192 through
+The finite checks cover each of the 1,220 integers from 180 through
 1399. The [infinite tail](research/triples/orchard_all.lean) is a
 separate proof for arbitrary integers from 1400 on. The
-[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-192)
+[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-180)
 include the generation and independent recheck of the profile tables.
 The [defect graph](research/triples/defect.md) and the
 [affine geometry](research/triples/plane.md) have separate checks.
@@ -35,7 +38,7 @@ argument](research/triples/quarter.md) works at `m ≥ 70` and
 `m ≥ 4k + 14`. [Three reflections and a cyclic projection](research/triples/spectrum.md)
 give a second region `70m ≥ 239k + 10200` and tests using local
 defect degrees. They have [separate Lean checks](research/triples/verify_regions.py)
-and do not settle the full range below 192.
+and do not settle the full range below 180.
 
 ## Earlier manuscript results
 

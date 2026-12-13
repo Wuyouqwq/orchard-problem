@@ -47,6 +47,8 @@ main=(
   contact_charge contact_shape contact_test contact_data contact_rows contact_joint
   occupancy tile_data tile 204
   rays hundred hundred_gap blend_data blend_cost blend_check blend_bill 192
+  quarter five_data five_cost five_check five_bill five_exclude
+  bridge_paths bridge_data bridge_scan bridge_gap 180
 )
 for part in "${main[@]}"; do
   options=()

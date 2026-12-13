@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_204.lean) applies to integers and
+zero. The [entry module](orchard_192.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the seven tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the eight tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -29,12 +29,19 @@ zero-one entries must work at all required prices. Each row is a
 distinct integral cubic. Its columns are the original points, with a
 one for each smooth original on the cubic. Overlap is at most nine by
 Bézout, even if one of the two cubics has a singular original. A family
-of curves of size at least 42 is finite since any ten originals in one
+of curves of size at least 25 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
 
-The hypothesis called `Bill` requires the permitted removal, the
+At 192–203 the family includes sizes from 25. In the smaller branches the
+[raw counts](orchard_blend_bill.lean) supply the signed payment for the
+chosen price and the chain bounds on each row. Lean constructs the
+positive bill from them. In the larger branches the [local prices](orchard_rays.lean)
+take actual path counts, first-row demand capacities and neighbor
+counts as inputs.
+
+The hypothesis called `Bill` in the earlier intervals requires the permitted removal, the
 remaining positive profile terms, their size bounds and enough total
 payment at the indicated price. The lower bound on this payment is a
 real obligation of the proof. The weight, incidence parameter, its
@@ -248,7 +255,18 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
-## Additional checks for 204 through 212
+## Additional checks for 192 through 212
+
+* At [192–203](threshold-192.md) retain the price of every long path
+  in the two complementary systems. Check that skipped paths fund
+  the credits and that each assigned direction is used only once
+  per pivot. When a recognized reducible direction has a nonrich
+  target, the charge to that target uses its own assigned path.
+  For mixed coverage, check the two first rows at each end and the
+  limit of four pure exterior ends. For the large curve, check the
+  triangles on the two sides of an exterior edge, the distinct
+  first-row positions, and the assignment of a single missing ray
+  at a path end. These are geometric obligations of the new bounds.
 
 * At [210–212](threshold-210.md), check the payment from the far side
   of a quadrilateral and the two possible enhanced rejections. The
@@ -298,8 +316,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their seven
-subintervals and require an exact concatenation to 204 through 1399.
+[finite checks](verify.py) read every integer in each of their eight
+subintervals and require an exact concatenation to 192 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

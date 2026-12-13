@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_237.lean) applies to integers and
+zero. The [entry module](orchard_234.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -87,7 +87,7 @@ do not, by themselves, build a matrix or a bill from real points.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 237–263 the two isolated letters with an
+   least four away. For 234–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -121,7 +121,11 @@ do not, by themselves, build a matrix or a bill from real points.
    verify each singleton transfer at the split vertex and verify that
    an unproposed single on a wholly flagged support still has the
    required spare. The [endpoint tests](check_ring_rates.py) include
-   the additional reserve at each failure.
+   the additional reserve at each failure. At [234–236](short-payments.md)
+   check the second edge after an isolated rejection and distinguish
+   an actual arrival from a possible one. The [two-edge checks](check_short_rates.py)
+   retain the failed-join allowance and price the other end of an
+   apex request on the same face.
    For [240–242](threshold-240.md#a-saving-at-every-four-letter-block)
    check which system skips the middle endpoint, and which token can
    release its spare when it is inactive. At the intervening split
@@ -157,7 +161,7 @@ do not, by themselves, build a matrix or a bill from real points.
    The averaging and grouping still require the real cubic reduction.
    The [off-diagonal estimate](orchard_diagonal.lean) takes as input
    the finite operation and translation identities. At [237–239](threshold-237.md)
-   the large-cubic alternative includes the cross nontriples and the
+   and [234–236](threshold-234.md) the large-cubic alternative includes the cross nontriples and the
    reduction either to an intermediate overlap or to a retained coset.
    In the latter case the energy input subtracts both ordered cross
    rectangles before checking reinsertion.
@@ -172,7 +176,7 @@ do not, by themselves, build a matrix or a bill from real points.
    Take positive parts in each system, then average. Preserve the
    extra half-unit when a budget is odd. In the repeat-charge tables
    use separate hulls on $j\le a$ and $j>a$.
-   At [237–245](threshold-243.md#split-off-one-class) the chains with
+   At [234–245](threshold-243.md#split-off-one-class) the chains with
    just one complete orbit need a closed coset. Check the completion
    relation from one actual triple before using the zero-hole margin.
    The [class proof](orchard_isolated.lean) uses this margin, the
@@ -206,7 +210,7 @@ do not, by themselves, build a matrix or a bill from real points.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 237 through 1399.
+subintervals and require an exact concatenation to 234 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

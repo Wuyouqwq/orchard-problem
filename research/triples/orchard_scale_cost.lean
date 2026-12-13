@@ -14,14 +14,15 @@ set_option maxRecDepth 7000
 
 /-- The sum of the two prices is integral even when their mean is not. -/
 def J2 (n : Int) :=
-  if n ≤ 239 then 182*(n-delta n)-1328
+  if n ≤ 236 then 179*(n-delta n)-1304
+  else if n ≤ 239 then 182*(n-delta n)-1328
   else if n ≤ 242 then 183*(n-delta n)-1344
   else if n ≤ 245 then (369*(n-delta n)-2736)/2
   else if n ≤ 248 then 185*(n-delta n)-1370
   else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def largest (n : Int) : Int :=
-  if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
+  if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
 def xend (n : Int) : Int := if n ≤ 251 then 42 else 40
 def ratio (n : Int) : Int := if n ≤ 251 then 36 else 35
 theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
@@ -51,7 +52,7 @@ def Payment (n a O v : Int) : Prop :=
     2*U n a+O+g ≤ S ∧ 80*a*k+45*S+360*b+36*v ≤ 40*J2 n+5*(g+z) ∧
     2*a*(a-1) ≤ L+S ∧ 15*L ≤ W a*b+45*v
 
-theorem half_paid (n a O v : Int) (ha : 143 ≤ a) (h : Payment n a O v) :
+theorem half_paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
     (2*O+v)*den a ≤ 4*spare n a := by
   obtain ⟨S,g,z,L,b,_,hv,hg,hbad,hS,hJ,hL,hM⟩ := h
   let w := W a
@@ -74,7 +75,7 @@ theorem half_paid (n a O v : Int) (ha : 143 ≤ a) (h : Payment n a O v) :
     grind
   omega
 
-theorem paid (n a O v : Int) (ha : 148 ≤ a) (h : Payment n a O v) :
+theorem paid (n a O v : Int) (ha : 128 ≤ a) (h : Payment n a O v) :
     (3*O+v)*den a ≤ 6*spare n a := by
   have hp := half_paid n a O v (by omega) h
   obtain ⟨_,_,_,_,_,_,hv,_⟩ := h
@@ -100,15 +101,15 @@ theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
 theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 237 260).all (fun n =>
+theorem cost_checked : (ints 234 260).all (fun n =>
     (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 237 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 234 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small
   have hc := h (by omega)
-  have hmin : 149 ≤ largest n := by unfold largest; repeat' first | omega | split
+  have hmin : 127 ≤ largest n := by unfold largest; repeat' first | omega | split
   have hs := paid _ _ _ _ (by omega) hc
   have hn := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp cost_checked n
     (belongs hl hu)) a (belongs (by omega) ha))
@@ -123,7 +124,7 @@ def Direct (n a : Int) : Prop :=
 theorem direct_exclusion (n a : Int) (hl : 246 ≤ n) (hu : n ≤ 260)
     (hb : 148 ≤ a) (ha : a ≤ largest n) : ¬ Direct n a := by
   rintro ⟨B,e,e',Y,O,v,h,hy,hv,hZ,hH,he,he'⟩
-  have hsp := paid _ _ _ _ hb h
+  have hsp := paid _ _ _ _ (by omega) h
   have ht := List.all_eq_true.mp (List.all_eq_true.mp direct_checked n (belongs hl hu))
     a (belongs hb ha)
   obtain ⟨hp,hp',hlt⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp ht).1

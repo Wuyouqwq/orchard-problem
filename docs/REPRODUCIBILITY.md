@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Conditional threshold of 237
+## Conditional threshold of 234
 
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)

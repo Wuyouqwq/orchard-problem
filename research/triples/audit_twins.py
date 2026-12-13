@@ -1,4 +1,4 @@
-"""Double-flank credits and actual side requests for the 228 cover.
+"""Double-flank credits and actual side requests for the 222 and 228 covers.
 
 Amounts below use sixteenths of one half unit in the mean, except where
 the sum is explicitly used. No point or line configurations are searched.
@@ -8,13 +8,13 @@ from collections import Counter
 from check_282_cap import require
 
 
-def funds():
+def funds(paired=False):
     # At v the six rays are a,w,t,e,u,b. The sending block at a is
     # full. The far sides of vb and vu continue to t and w respectively.
     s=6
     rate=30
     credit=12
-    charge=2
+    charge=6 if paired else 2
     cases=Counter()
     for g,send in product((0,1),repeat=2):
         if send and not g:continue
@@ -40,15 +40,24 @@ def funds():
                     for used in (0,1):
                         spare=[2*s-v*s for v in primaries]
                         spare[used]-=s
-                        require(min(spare)>=0 and sum(spare)>=2*charge)
+                        if paired:
+                            # The two reverse tokens cut at b/H and u/H'.
+                            # In each case count only the path on the D side.
+                            for l,r in product((3,4),repeat=2):
+                                new=sum(72-16*d for d in (l,r))
+                                require(2*sum(spare)+new>=4*charge)
+                                cases['other side']+=1
+                        else:require(sum(spare)>=2*charge)
+                        require(min(spare)>=0)
                         cases['opposite middle']+=1
     return cases
 
 
-def failures():
+def failures(paired=False):
     # Work with actual requests. Keep the largest total across the
     # choices separately on every failed sector.
     R,drop,G,B,Q0,beta,c=194,10,138,87,36,62,33
+    if paired:R,drop,G,B,Q0,beta,c=190,14,138,85,28,66,31
     double=(3*(R-G)+beta)//2-c
     require(double+c==(3*(R-G)+beta)//2)
     total=Counter()
@@ -80,7 +89,7 @@ def failures():
                     extra=(2-used)*(beta//2)
                     if off==0 and used<2:extra=max(extra,(3-used)*drop)
                     if off==1 and not (r if x[i] else l):extra+=drop
-                    if off==2 and l==r==B:extra-=4
+                    if off==2 and l==r==B:extra-=12 if paired else 4
                     amounts.append(l+r+extra)
                     total['choices']+=1
                 cost+=max(amounts)
@@ -92,5 +101,8 @@ def failures():
 
 if __name__=='__main__':
     print('double flank',dict(funds()))
+    print('new double flank',dict(funds(True)))
+    totals,margin=failures(True)
+    print('new multiple failures',dict(totals),'least spare in sixteenths',margin)
     totals,margin=failures()
     print('multiple failures',dict(totals),'least spare in sixteenths',margin)

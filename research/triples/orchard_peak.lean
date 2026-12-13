@@ -10,9 +10,11 @@ open OrchardAugment (W bound minimum cap omitted margin eliminate Cover)
 open OrchardLosses (Small covers_small)
 open OrchardDensity (Energy)
 open OrchardDiagonal (M endpoints retained endpoint_proof lower bill budget)
-open OrchardFold (rate positions)
-set_option maxHeartbeats 54000000
+open OrchardFold (rate positions high)
+set_option maxHeartbeats 110000000
 set_option maxRecDepth 16000
+
+def early (n : Int) : Bool := decide (n ≤ 224)
 
 def Account (n k x : Int) : Prop :=
   let m := n-k
@@ -21,17 +23,17 @@ def Account (n k x : Int) : Prop :=
     2*J ≤ bill n ∧
     40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+z) ∧
     (x-2)*(m-x) ≤ S-z ∧ 0 ≤ z ∧ (x-2*k-2)*(m-x) ≤ g ∧
-    0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ OrchardFold.Classes m (m-x) b M
+    0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ OrchardFold.Classes (early n) m (m-x) b M
 
 def rangeOK (n k x : Int) : Bool :=
   let m := n-k
   let y := m-x
-  decide (167 ≤ m ∧ m ≤ 178 ∧ 102 ≤ x ∧ 0 < y ∧
-    cap n k < 101*(m-101) ∧ 130 ≤ positions m y ∧ positions m y ≤ 185)
+  decide (164 ≤ m ∧ m ≤ 178 ∧ high (early n) m ≤ x ∧ 0 < y ∧
+    cap n k < (high (early n) m-1)*(m-high (early n) m+1) ∧ 130 ≤ positions (early n) m y ∧ positions (early n) m y ≤ 185)
 
 def costOK (n k x : Int) : Bool :=
   let m := n-k
-  let R := rate m (m-x)+120
+  let R := rate (early n) m (m-x)+120
   decide (450 ≤ R ∧ R*budget n k x < 10800*(m*(m-1)-lower m k x))
 
 theorem exclude (n k x : Int) (hr : rangeOK n k x = true) (ht : costOK n k x = true) :
@@ -46,14 +48,14 @@ theorem exclude (n k x : Int) (hr : rangeOK n k x = true) (ht : costOK n k x = t
     omega
   obtain ⟨hl,hu,_⟩ := of_decide_eq_true hr
   obtain ⟨hrate,hcost⟩ := of_decide_eq_true ht
-  let R := rate (n-k) (n-k-x)+120
+  let R := rate (early n) (n-k) (n-k-x)+120
   let T := lower (n-k) k x
   have hm := OrchardFold.combined hl hu h
   have c₁ := Int.mul_le_mul_of_nonneg_left pay (show 0 ≤ R by unfold R; omega)
   have c₂ := Int.mul_le_mul_of_nonneg_right (show 450 ≤ R from hrate) hv
   have c₃ := Int.mul_le_mul_of_nonneg_right (show 450 ≤ R from hrate)
     (show 0 ≤ S-T by unfold T; omega)
-  have eq : R*(720*b+72*v+70*(S-T)) = 720*(rate (n-k) (n-k-x)*b)+86400*b+
+  have eq : R*(720*b+72*v+70*(S-T)) = 720*(rate (early n) (n-k) (n-k-x)*b)+86400*b+
       72*(R*v)+70*(R*(S-T)) := by unfold R; grind
   unfold R T at *
   omega
@@ -62,7 +64,7 @@ def scan (n k : Int) : Bool :=
   let m := n-k
   let d := cap n k
   let g := omitted n k
-  decide (167 ≤ m ∧ 22 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
+  decide (164 ≤ m ∧ 19 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
       0 ≤ g ∧ g < 7*(m-8-d/m-k-1) ∧ 0 < M n k ∧ 2*M n k < m-8) &&
     (numbers 0 6).all (endpoints n k) &&
     (numbers (M n k+1) (m-9)).all (fun x =>
@@ -74,10 +76,10 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 225 227).all (fun n =>
+theorem checked : (numbers 222 227).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
-theorem classify (n k d g : Int) (hl : 225 ≤ n) (hu : n ≤ 227)
+theorem classify (n k d g : Int) (hl : 222 ≤ n) (hu : n ≤ 227)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -124,7 +126,7 @@ def Large (n : Int) : Prop :=
      (∃ s r : Int, 0 ≤ s ∧ 0 ≤ r ∧ s*(n-k-8-d/(n-k)-k-1) ≤ g ∧
       Energy (n-k-s) r (M n k) (d-2*s*(n-k-2*s)) ∧ margin (n-k-s) (k+s) r ≤ 0))
 
-theorem exclude_large (n : Int) (lo : 225 ≤ n) (hi : n ≤ 227) : ¬ Large n := by
+theorem exclude_large (n : Int) (lo : 222 ≤ n) (hi : n ≤ 227) : ¬ Large n := by
   rintro ⟨k,d,g,hk,hm,hn,hc,alt⟩
   rcases classify n k d g lo hi hk hm hc with short|⟨ht,hd,hg⟩
   · exact hn short

@@ -7,7 +7,8 @@ from collections import Counter
 from check_six import L, S, cycles, require
 
 FIRST, LAST = 130, 185
-BONUS = dict(zip(range(133,142), (4840,5000,5100,5270,5370,5550,5640,5830,5920)))
+BONUS32 = dict(zip(range(135,141), (6120,6350,6410,6640,6700,6940)))
+BONUS = dict(zip(range(130,142), (4470,4580,4730,4840,5000,5100,5270,5370,5550,5640,5830,5920)))
 
 
 def rate15(a):
@@ -42,20 +43,24 @@ def models(a):
 def main():
     counts=Counter()
     # A single complete orbit can have at most 119 places.
-    maxcost=0
+    maxcost=max32=0
     for b in range(13,120):
         for i in range(3):
             rows=[(6,x,y,z) for _,x,y,z in L.arc(b,i)]
             L.allocate(rows,S*rate15(FIRST)//15,0,('full',b,i))
             total=6*S*len(rows)
             maxcost=max(maxcost,total-L.allocate(rows,38*S,total,('full',b,i)))
+            max32=max(max32,total-L.allocate(rows,32*S,total,('full32',b,i)))
             counts['full']+=1
     require(maxcost<=min(BONUS.values())*S,'full allowance',maxcost)
+    require(max32<=min(BONUS32.values())*S,'full at 32',max32)
     # For the small two-cycle exception also retain the lower rate 47.
     C=Counter()
     later={}
     for n in range(12,LAST//2+1):
         c=cycles(n)
+        for limit in (38,44,50):
+            if n<=limit:require(all(v<=limit*j for j,v in c.items()),'subgroup',n,limit)
         if n<=47:
             require(all(v<=47*j for j,v in c.items()),'small pair',n)
         if 2*n<=FIRST:
@@ -70,6 +75,7 @@ def main():
         price=S*rate15(a)//15
         require(all(15*v<=rate15(a)*j for j,v in C.items()),'pairs',a)
         opts={'full':maxcost,'pairs':S*max(v-38*j for j,v in C.items())}
+        extra=max(max32,S*max(v-32*j for j,v in C.items()))
         for name,code,rows in models(a):
             counts[name]+=1
             L.allocate(rows,price,0,(name,a,code))
@@ -77,6 +83,12 @@ def main():
                 total=6*S*len(rows)
                 cost=total-L.allocate(rows,38*S,total,(name,a,code))
                 opts[name]=max(opts.get(name,0),cost)
+            if a in BONUS32:
+                total=6*S*len(rows)
+                extra=max(extra,total-L.allocate(rows,32*S,total,(name,a,code)))
+        if a in BONUS32:
+            require(extra<=S*BONUS32[a],'extra',a,extra)
+            print(a,'at 32',(extra+S-1)//S,flush=True)
         if a in BONUS:
             require(max(opts.values())<=S*BONUS[a],'allowance',a,opts)
             print(a,'allowances',{k:(v+S-1)//S for k,v in opts.items()},flush=True)

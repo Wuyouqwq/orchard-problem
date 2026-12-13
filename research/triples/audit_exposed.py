@@ -1,4 +1,4 @@
-"""Independent rational replay for the charges at 228 through 233.
+"""Independent rational replay for the charges at 222 through 233.
 
 The bits are exterior G slots and the variables are payments. There is
 no enumeration of point sets, line arrangements, or matroids.
@@ -9,7 +9,8 @@ from itertools import product
 from check_282_cap import require
 
 
-def audit(H,cover,twins=False):
+def audit(H,cover,twins=False,paired=False):
+    require(not paired or twins)
     require(not twins or cover)
     count=Counter()
     per=(H-2)/2
@@ -18,18 +19,18 @@ def audit(H,cover,twins=False):
     half=(q-free/2)/2
     payment=Q(3,4) if cover else 3
     price=3+4*per+cover+q+2*half-(free/2 if cover else Q(3,2))
-    R=price-(Q(5,8) if twins else Q(1,2) if cover else Q(3,2))
+    R=price-(Q(7,8) if paired else Q(5,8) if twins else Q(1,2) if cover else Q(3,2))
     G=3+3*per+2*half
-    beta=Q(31,8) if twins else Q(7,2) if cover else 2*half+9
-    extra=1 if twins else Q(1,2) if cover else 3
-    shared=Q(1,8) if twins else 0 if cover else Q(3,2)
+    beta=Q(33,8) if paired else Q(31,8) if twins else Q(7,2) if cover else 2*half+9
+    extra=Q(3,2) if paired else 1 if twins else Q(1,2) if cover else 3
+    shared=Q(5,8) if paired else Q(1,8) if twins else 0 if cover else Q(3,2)
     reserve=0 if cover else 3
     def isolated(n,p):
         return n*(half-payment)+p*reserve
     U=3+per+max(isolated(j,1) for j in range(3))
     def split(e,b,linked):
         return (3+3*per+cover+isolated(e,1-linked)
-                +(half if b else q)+linked*(extra-e*free*twins))
+                +(half if b else q)+linked*(extra-e*free*twins-paired*free/2))
     def blocks(slots):
         seq=(1,)+slots+(1,)
         return [seq[i:i+3] for i in range(0,8,2)]
@@ -60,7 +61,7 @@ def audit(H,cover,twins=False):
         if bill>0:
             if len(deficient)==1:
                 require(pattern[deficient[0]]==(1,0,1))
-                require(bill<=free+extra and bill<=2*free+reserve+twins*Q(1,4))
+                require(bill<=free+extra and bill<=2*free+reserve+twins*Q(3 if paired else 1,4))
                 count['one missing middle']+=1
             else:
                 require(len(deficient)==2 and min(sizes)==2)
@@ -76,6 +77,9 @@ def audit(H,cover,twins=False):
         for linked in (0,1):
             e,b=int(sizes[0]==3),int(sizes[3]==3)
             total=beta+split(e,b,linked)+sum(price_block(i,pattern,sizes,0)-G for i in range(4))
+            if paired and any(pattern[i:i+2]==[(1,1,0),(0,1,1)] for i in range(3)):
+                total-=shared
+            if paired:require(total<=R,slots,total)
             if total>R:
                 require(len(deficient)==1 and pattern[deficient[0]]==(1,0,1),slots,total)
                 require(total-free<=R,slots,total)
@@ -97,9 +101,9 @@ def audit(H,cover,twins=False):
             if full[i]:
                 used+=price
                 continue
-            single=Q(33,16) if twins else Q(9,4) if cover else half+3
+            single=Q(31,16) if paired else Q(33,16) if twins else Q(9,4) if cover else half+3
             l,r=full[i-1],full[(i+1)%4]
-            options=[3+2*single,3+2*per+q+single]
+            options=[3+2*single,3+2*per+q+single*(not (paired and l and r))]
             options.extend(3+2*per+cover+shared+isolated(a,1)+isolated(b,1)
                            for a,b in product(range(3),repeat=2))
             if not (l and r):options.append(G+single)
@@ -114,5 +118,6 @@ def audit(H,cover,twins=False):
 if __name__=='__main__':
     results=audit(Q(9,2),True)
     print('two-sided cover',dict(audit(Q(9,2),True,twins=True)))
+    print('opposite cuts',dict(audit(Q(9,2),True,twins=True,paired=True)))
     for h in (Q(11),Q(31,2)):results.update(audit(h,False))
     print('local counts',dict(results))

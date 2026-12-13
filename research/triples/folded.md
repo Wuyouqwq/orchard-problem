@@ -1,5 +1,9 @@
 # A folded pencil at an intermediate translation
 
+The [extension to 222](threshold-222.md#a-dominant-smooth-cubic)
+gives the variable gap and the common bounds used for both ranges
+in the current Lean module. Here we give the original estimates.
+
 Use $225\le n\le227$, $m=n-k$ smooth originals on one integral
 cubic and the [translation bounds](uniform.md). In this argument
 $D$ is an upper bound on ordered failures of completion

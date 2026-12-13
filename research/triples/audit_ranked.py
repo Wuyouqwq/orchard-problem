@@ -35,18 +35,24 @@ def blocks(a):
 def main():
     seen=Counter()
     bonuses={141:5920,140:5830,139:5640,138:5550,137:5370,136:5270,
-             135:5100,134:5000,133:4840}
+             135:5100,134:5000,133:4840,132:4730,131:4580,130:4470}
+    early={140:6940,139:6700,138:6640,137:6410,136:6350,135:6120}
     def price(a):
         return -((3675-414*a)//50)
     for n in range(119,12,-1):
         for rows in arc(n):
             require(cost(rows,price(130)*100//3)==0 and
-                    cost(rows,19000)<=500*4840,'cycle',n)
+                    cost(rows,19000)<=500*4470 and cost(rows,16000)<=500*6120,'cycle',n)
             seen['single']+=1
     for size in range(92,11,-1):
         r=price(max(130,2*size))
         for j,u in cycles(size).items():
             require(15*u<=j*r and (size>47 or u<=47*j),'two',size,j)
+            if size<=50:
+                price2=38 if size<=38 else 44 if size<=44 else 50
+                require(u<=price2*j,'second pair',size,j)
+            for s,e in early.items():
+                if size*2<=s:require(u<=e+32*j,'primary',size,j,s)
             for a,b in bonuses.items():
                 if 2*size<=a:
                     require(u-38*j<=b,'two',size,j,a)
@@ -57,6 +63,8 @@ def main():
         for name,kind,rows in blocks(a):
             seen[name]+=1
             require(cost(rows,price(a)*100//3)==0,'price',a,name,kind)
+            if a in early:
+                require(cost(rows,16000)<=500*early[a],'at 32',a,name,kind)
             if a in bonuses:
                 amount=cost(rows,19000)
                 top=max(top,amount)

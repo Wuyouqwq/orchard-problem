@@ -2,8 +2,9 @@
 
 [Roadmap](ROADMAP.md) · [Ledger](OBLIGATIONS.md) · [Checks](AUDIT.md)
 
-[The quadrilateral count](QUADRILATERALS.md) closes both branches from 1,107.
-It refines [joint credits](WHOLE.md), [ordinary crossings](CROSSINGS.md)
+[The two missing sides and the degree count](RIMS.md) close both branches from 986.
+They strengthen [the quadrilateral count](QUADRILATERALS.md).
+That count refines [joint credits](WHOLE.md), [ordinary crossings](CROSSINGS.md)
 and the [directional count](DIRECTIONS.md). The [initial proof](CONTINUOUS.md)
 gives the ordered strips and cubic supports.
 The sharper target 75 in the diagram includes the remaining ranges.
@@ -23,9 +24,12 @@ Greatest value F(n) for real S of size n, n ≥ 75
 │  └─ six orderings per line + repeated-index correction + cyclic_count
 └─ upper bound for arbitrary S
    ├─ equalities on point pairs and defects, including all high lines
-   ├─ n ≥ 1,107 → quadrilateral charges + rounded exterior price + three rows (proved)
-   ├─ open for 75–1106, real violation → an alternative at that size
+   ├─ n ≥ 986 → two missing sides + mandatory defects + rounded population (proved)
+   │  └─ n ≥ 1,107 → quadrilateral charges + rounded exterior price (proved)
+   ├─ open for 75–985, real violation → an alternative at that size
    │  ├─ smooth or small complement → real group, translations, restoration (proved)
+   │  ├─ angular bands at 90–323 and small complements from 282 (proved)
+   │  ├─ deep cut for one cubic → real loss and six directions per inner line (proved)
    │  ├─ angular branch at 75–89 → closed grids, pencil projection, spectrum (proved)
    │  ├─ real arrangement → sign chambers, sides, Euler and Melchior (proved)
    │  ├─ open: sharper charges for stars, pieces, strips, omissions

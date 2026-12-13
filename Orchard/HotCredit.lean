@@ -85,17 +85,26 @@ theorem credit (hs : Spans S) (hn : maxLine S + 4 < S.card) (U : Finset (Finset 
     (card_le_card inter_subset_right).trans card_image_le
   omega
 
+theorem charged_witnessed (hs : Spans S) (hn : maxLine S + 4 < S.card) (U : Finset (Finset Point))
+    (hh : ∀ ⦃A⦄, A ∈ U → A ∉ refunded S → 1 ≤ claimCount S T A) :
+    ∃ c : ArrangementRuns S, c.Witnessed ∧ 2 * total c.system.pivots Pivot.charge +
+      9 * ((pending S).card : ℤ) + 6 * (U.card : ℤ) ≤
+      2 * (2 * (badCorners S : ℤ) + 6 * ((broken S 0).card : ℤ) + 4 * (exits S : ℤ) +
+        6 * (freeSides S : ℤ) + 2 * (defects S : ℤ) - 8 * (mass S : ℤ)) := by
+  obtain ⟨c,hv,hc⟩ := following_witnessed hs
+  rw [← Nat.cast_sum] at hc
+  have := following_total hs
+  have := h.credit hs hn U hh
+  exact ⟨c,hv,by omega⟩
+
 theorem charged (hs : Spans S) (hn : maxLine S + 4 < S.card) (U : Finset (Finset Point))
     (hh : ∀ ⦃A⦄, A ∈ U → A ∉ refunded S → 1 ≤ claimCount S T A) :
     ∃ c : ArrangementRuns S, 2 * total c.system.pivots Pivot.charge +
       9 * ((pending S).card : ℤ) + 6 * (U.card : ℤ) ≤
       2 * (2 * (badCorners S : ℤ) + 6 * ((broken S 0).card : ℤ) + 4 * (exits S : ℤ) +
         6 * (freeSides S : ℤ) + 2 * (defects S : ℤ) - 8 * (mass S : ℤ)) := by
-  obtain ⟨c,hc⟩ := following_credit hs
-  rw [← Nat.cast_sum] at hc
-  have := following_total hs
-  have := h.credit hs hn U hh
-  exact ⟨c,by omega⟩
+  obtain ⟨c,_,hc⟩ := h.charged_witnessed hs hn U hh
+  exact ⟨c,hc⟩
 
 end PaidTwice
 

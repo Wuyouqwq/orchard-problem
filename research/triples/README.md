@@ -4,8 +4,8 @@ The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** The [real-plane Lean proof](../../docs/formalization/QUADRILATERALS.md)
-now establishes the exact maximum from 1,107. This includes the full infinite tail of the
+**Status.** The [real-plane Lean proof](../../docs/formalization/RIMS.md)
+now establishes the exact maximum from 986. This includes the full infinite tail of the
 numerical work below.
 [The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
@@ -30,6 +30,11 @@ price-eight pivot counts, classifications and local payments.
 Those counts and payments still need a real geometric derivation.
 
 ## Separate regional results
+
+The real Lean proof now supplies [the angular tests](../../docs/formalization/SMOOTH.md#additional-angular-ranges)
+and the [actual input to the deep cut](../../Orchard/DeepReal.lean) for each
+line-free cubic. The complete inventory and allocation on the common
+family at 75 remain open.
 
 The [exterior-pencil estimates](pencil-grid.md) treat a closed grid
 and an arbitrary large subset separately. At total size 96, for

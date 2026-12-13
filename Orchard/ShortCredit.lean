@@ -98,16 +98,24 @@ theorem short_fits (hp : p ∈ S) (hg : ∀ i, i+1 < w.m → E i → Good S (w.A
     rw [Nat.card_Ico] at hu
     omega
 
+theorem short_runs_for {R : Run → Prop} (hp : p ∈ S) (hg : ∀ i, i+1 < w.m → E i → Good S (w.A i))
+    (hr : ∀ a b : ℕ, a+5 ≤ b → b ≤ w.m → (∀ i, a ≤ i → i+1 < b → E i) →
+      ∃ d : Run, R d ∧ ∀ i, a ≤ i → i < b → w.block i ⊆ d.partners) :
+    ∃ L : List Run, (∀ v ∈ L, R v) ∧
+      8*L.length + (S.erase p \ System.union (L.map Run.partners)).card + 8*massAt S p +
+        w.shortTotal E ≤ 8*(gapCost w.m E+1)+defectDegree S p := by
+  obtain ⟨L,hL,hl⟩ := RealRows.partition_credit_for hp (w.short_fits E hp hg) w.all_blocks hr
+  rw [sum_add_distrib,w.isolated_sum hp] at hl
+  unfold shortTotal
+  exact ⟨L,hL,by omega⟩
+
 theorem short_runs (hp : p ∈ S) (hg : ∀ i, i+1 < w.m → E i → Good S (w.A i))
     (hr : ∀ a b : ℕ, a+5 ≤ b → b ≤ w.m → (∀ i, a ≤ i → i+1 < b → E i) →
       ∃ d : Run, d.Valid S p ∧ ∀ i, a ≤ i → i < b → w.block i ⊆ d.partners) :
     ∃ L : List Run, (∀ v ∈ L, v.Valid S p) ∧
       8*L.length + (S.erase p \ System.union (L.map Run.partners)).card + 8*massAt S p +
-        w.shortTotal E ≤ 8*(gapCost w.m E+1)+defectDegree S p := by
-  obtain ⟨L,hL,hl⟩ := partition_credit hp (w.short_fits E hp hg) w.all_blocks hr
-  rw [sum_add_distrib,w.isolated_sum hp] at hl
-  unfold shortTotal
-  exact ⟨L,hL,by omega⟩
+        w.shortTotal E ≤ 8*(gapCost w.m E+1)+defectDegree S p :=
+  w.short_runs_for E (R := fun d => d.Valid S p) hp hg hr
 
 end Sweep
 end Orchard.Dual

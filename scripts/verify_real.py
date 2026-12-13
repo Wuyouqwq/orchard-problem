@@ -218,6 +218,30 @@ THEOREMS = (
     "Small.ordinary_half_odd_strict",
     "Small.Blocking.impossible",
     "Small.remaining_19",
+    "maximum_from_986",
+    "upper_from_986",
+    "least_le_986",
+    "Violates.rim_charge",
+    "Dual.regular_credit",
+    "Dual.rim_joint",
+    "Dual.free_multiple",
+    "Dual.Face.no_second",
+    "RealRows.ArrangementRuns.price986",
+    "RealRows.Interior.transverse_ten",
+    "RealRows.Interior.common_label",
+    "RealRows.System.paired_price_exact",
+    "Violates.paired_round",
+    "Violates.paired_smooth",
+    "deep_cubic_input",
+    "cubic_curve_allowed",
+    "cubic_close_allowed",
+    "cubic_fan_allowed",
+    "angular_small_upper",
+    "angular_band_upper",
+    "Small.isolated_19_53",
+    "Wiring.strict_three_sectors",
+    "RealRows.Run.Valid.sum_transverse",
+    "RealRows.Run.Valid.sum_centered",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -231,6 +255,8 @@ DEFINITIONS += ("Dual.Gate", "Dual.gateLoad", "Dual.Pass", "RealRows.highPoints"
 DEFINITIONS += ("Dual.Surrounded", "Dual.Wing", "Dual.RefinedGate", "Dual.freeSides", "Dual.CommonSide", "GridWalk", "GridIntersections", "ProjectiveCubic.GridLaws", "ProjectiveCubic.GridGeometry", "Small.Surplus", "Small.ThreeDirections",)
 DEFINITIONS += ("Dual.flanked", "Dual.guarded", "Dual.pending", "Dual.sideDemand", "Dual.beside", "Dual.touch", "Dual.Frozen", "PencilProfile", "ProjectiveCubic.CurveRate", "ProjectiveCubic.UnitPath", "ProjectiveCubic.GridScale", "Wiring.Candidate", "Wiring.Bounded", "Wiring.OpenHit",)
 DEFINITIONS += ("Dual.PayingSide", "Dual.RimAt", "Dual.hotSide", "Dual.bankRate", "Dual.wideBank", "ProjectiveCubic.CubicArc", "Small.ArcSet", "Small.Blocking", "Wiring.Directed", "Wiring.Fan",)
+DEFINITIONS += ("RealRows.ArrangementRuns.Witnessed", "RealRows.Run.Traced", "RealRows.Run.OneSided", "RealRows.Interior", "RealRows.pairedOff", "Dual.hotRegular", "Dual.multiple", "Dual.rimRate", "ArcRange.check", "Wiring.Orbit.state",)
+DEFINITIONS += ("RealRows.CrossScore", "RealRows.Labelled",)
 
 
 def dependencies(entry):

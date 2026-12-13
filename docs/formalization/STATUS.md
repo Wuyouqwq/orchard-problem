@@ -7,30 +7,30 @@
 | Claim | Current evidence | Missing implication |
 |---|---|---|
 | Conditional continuous threshold **75** | [Merged PR 19](https://github.com/ky-reflection/orchard-problem/pull/19), [`OrchardScale.exclude_from_75`](../../research/triples/orchard_75.lean) | Produce the input from an arbitrary violating real configuration. |
-| Continuous real maximum | [Unconditional from 1,107](QUADRILATERALS.md), with [the improved upper endpoint](../../Orchard/QuadUpper.lean) and [least threshold](../../Orchard/Threshold.lean) | Improve the charge and support bounds. The exact least threshold is unknown. |
-| Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | The continuous Lean proof does not yet cover 75–1,106. |
+| Continuous real maximum | [Unconditional from 986](RIMS.md), with [the improved upper endpoint](../../Orchard/RimUpper.lean) and [least threshold](../../Orchard/Threshold.lean) | Improve the charge and support bounds. The exact least threshold is unknown. |
+| Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | The continuous Lean proof does not yet cover 75–985. |
 | Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete for all positive sizes. |
 | Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
 | Real arrangement | [Euler identity, side incidence and exact Melchior error](ARRANGEMENT.md) | [Ordered runs](../../Orchard/TripleCredit.lean) include opening, nontriple and singleton refunds. Improve the local charges. |
 | Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Sharpen the estimates at exceptional intersections. |
-| Real cubic regions | [All smooth from 17 and small complement](../../Orchard/CubicUpper.lean), [quarter and spectral ranges](../../Orchard/RestoreUpper.lean) | [The angular branch at 75–89](../../Orchard/PencilProjection.lean) uses the [mean value proof](../../research/triples/pencil-mean.md). The size requirement on the smooth set remains. |
+| Real cubic regions | [All smooth from 17 and small complement](../../Orchard/CubicUpper.lean), [quarter and spectral ranges](../../Orchard/RestoreUpper.lean) | [The angular branch at 75–89](../../Orchard/PencilProjection.lean) uses the [mean value proof](../../research/triples/pencil-mean.md). [Further angular tests](SMOOTH.md#additional-angular-ranges) cover 90–323 and small complements from 282. Each requires a sufficiently large smooth set. |
 | Ordinary lines | [Kelly–Moser and extremal restrictions](DEFECTS.md#the-kellymoser-bound) | Complete the individual candidate exclusions. |
 | Sets retaining at least 16 points of a projective image of the specified 19 | [Greatest value 55 at size 20](../../Orchard/NineteenOverlap.lean) | Does not determine the unrestricted 20-point maximum. |
-| Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. The [matching proof](../../Orchard/KMGraphBound.lean) gives 47 and 59 as upper bounds at 18 and 20. [The odd bound](../../Orchard/OddHalf.lean) gives 53 at 19. The manuscript upper bounds 46, 52 and 58 remain open in Lean. |
+| Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. The [matching proof](../../Orchard/KMGraphBound.lean) gives 47 and 59 as upper bounds at 18 and 20. [The odd bound](../../Orchard/OddHalf.lean) gives 53 at 19. [The saturated sector test](SMALL_CASES.md#three-saturated-sectors-at-19) reduces equality to an arc of seven to nine isolated points. The manuscript upper bounds 46, 52 and 58 remain open in Lean. |
 
 ## Real construction and obstruction
 
 The [real entry](../../Orchard.lean) was built from a Git tree export with
 no project build outputs and a new dependency directory, using the pinned
 manifest and official Mathlib cache. The manifest was unchanged.
-[The real verifier](../../scripts/verify_real.py) inspected 1,251 theorem
+[The real verifier](../../scripts/verify_real.py) inspected 1,376 theorem
 types and their transitive axioms in a fresh Lean process. All passed.
 The [proof guide](REAL.md) distinguishes the statement for positive sizes,
-the 19-point obstruction and the [continuous theorem](QUADRILATERALS.md). The
+the 19-point obstruction and the [continuous theorem](RIMS.md). The
 [defect and retention proofs](DEFECTS.md) use the same real line count.
 The [cubic regions](SMOOTH.md#real-upper-bounds-proved-here) no longer
 assume a group law or fibre estimates. The audited import closure contains
-411 local Lean files. The full baseline audit below runs independently
+473 local Lean files. The full baseline audit below runs independently
 of this target.
 
 ## Checks on the 75 baseline and additions
@@ -72,7 +72,7 @@ found 506 axiom reports across those 144 files, all within the allowlist.
 
 ## Next proof
 
-Count separately both sides of a triangle with two nontriangular neighbours.
-Use the defect degree to bound missing partners at each pivot. For smaller
-sizes investigate simultaneous incidence of different supports.
+Use [crossing widths](RIMS.md#intersecting-strips) in both directions of an
+ordered pair. Sum the score differences over the same system of strips,
+retaining the mandatory omissions and the total defect degree.
 See [the ledger](OBLIGATIONS.md) and [the real cubic proof](SMOOTH.md).

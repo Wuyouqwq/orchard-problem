@@ -4,12 +4,12 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
-**Lean proves the exact real-plane maximum for every integer `n ≥ 1,107`.**
-[The quadrilateral argument](docs/formalization/QUADRILATERALS.md) counts real
-chambers, builds ordered strips and forces a large cubic. Its
-[maximum theorem](Orchard/QuadUpper.lean) has only the size hypothesis.
+**Lean proves the exact real-plane maximum for every integer `n ≥ 986`.**
+[The proof](docs/formalization/RIMS.md) counts both missing sides of
+broken triangles and the partners that each pivot must omit. Its
+[maximum theorem](Orchard/RimUpper.lean) has only the size hypothesis.
 [The least threshold](Orchard/Threshold.lean) lies between 20 and
-1,107. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+986. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
 explains the common construction of the paths.
 
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every
@@ -22,7 +22,9 @@ retaining at least 16 points of a projective image of the 19-point
 example, Lean gives an exact maximum of 55. For arbitrary sets the
 [ordinary matching argument](Orchard/KMGraphBound.lean) gives upper
 bounds of 47 at 18 points and 59 at 20 points. The [odd case](Orchard/OddHalf.lean)
-gives 52 to 53 at 19 points together with the construction.
+gives 52 to 53 at 19 points together with the construction. A set attaining 53
+would have [seven to nine isolated points](Orchard/WiringSharp.lean) with
+no three collinear.
 
 The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
 chambers and sides, with an exact Melchior error for noncollinear sets.
@@ -45,6 +47,9 @@ upper bound for `m ≥ 70` and `m ≥ 4k + 14`, or for `70m ≥ 239k + 10200`.
 At sizes 75–89 [the angular theorem](Orchard/PencilProjection.lean) uses
 only the degree, absence of a line component and the specified minimum
 smooth population. For instance, 61 smooth originals suffice at size 75.
+At [90–323](Orchard/ArcRangeWide.lean) the condition is `m ≥ 3k + 14` for
+even sizes and `m ≥ 3k + 21` for odd sizes. [From 282](Orchard/ArcRangeReal.lean)
+`k ≤ 62` also suffices.
 
 Run `python -B scripts/verify_real.py --cache`
 with Lean 4.36.0 and Lake to build and inspect the declarations.

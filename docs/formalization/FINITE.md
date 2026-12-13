@@ -303,3 +303,21 @@ independent targets. These calculations remain external to the kernel.
    Equality of generated files is a useful regression check. The kernel
    proof must instantiate the semantic inequalities with these same
    rows, including the signs, all size caps and closed endpoints.
+
+## Actual inputs from one smooth set
+
+For a fixed full cubic with no line component let $W$ be its smooth
+originals. [The real deep cut](../../Orchard/DeepReal.lean) constructs
+`OrchardDeepCut.Input` in a violation with $m=|W|$, $k=n-m$ and
+`deepLoss S W`. [The exact identity](../../Orchard/DeepTables.lean)
+is $6|\operatorname{inner}(S,W)|=\operatorname{cutBase}(n,m)-\operatorname{deepLoss}(S,W)$.
+The inner lines are exact triples of $S$ wholly in $W$.
+
+The entries `cubic_curve_allowed`, `cubic_close_allowed` and
+`cubic_fan_allowed` bound **the same sixfold count** by the corresponding
+three table functions. The pure upper bound and both versions of the
+cut are checked from the real curve. This proves one component of the
+inventory. Selecting the family, paying for overlaps and meeting all
+the local allocation constraints remain distinct obligations.
+The [additional angular ranges](SMOOTH.md#additional-angular-ranges)
+use independent finite rows with real input.

@@ -70,12 +70,12 @@ theorem disjoint_sectors (h : ExactChart T T X Y)
   have hd' : d ∈ pointsOn T (line a b) := mem_pointsOn.mpr ⟨hd,heq ▸ right_mem_line _ _⟩
   exact he _ _ (h.all_inv ha hb hi hc' hd' hj.ne) hj
 
-theorem three_sectors (h : ExactChart T T X Y) (ht : T.card = 2*m) (hm : 0 < m)
-    (hx : Twice T X) (hy : Twice T Y) (hz : Twice T (X+Y))
+theorem sectors_card_le (h : ExactChart T T X Y)
     (hs : T ⊆ S)
     (hw : ∀ a ∈ T, ∀ b ∈ T, X a ≠ X b → Y a ≠ Y b → (X+Y) a ≠ (X+Y) b →
       pointsOn S (line a b) ⊆ T) :
-    3*((m+1)/2) ≤ (ordinaryLines S).card := by
+    (crossings T T (-X) Y 2).card + (crossings T T X (X+Y) 2).card +
+      (crossings T T (X+Y) Y 2).card ≤ (ordinaryLines S).card := by
   let A := crossings T T (-X) Y 2
   let B := crossings T T X (X+Y) 2
   let C := crossings T T (X+Y) Y 2
@@ -108,9 +108,18 @@ theorem three_sectors (h : ExactChart T T X Y) (ht : T.card = 2*m) (hm : 0 < m)
     exact mem_ordinaryLines.mp hu
   have hc := card_le_card hsub
   rw [card_union_of_disjoint hd,card_union_of_disjoint hab] at hc
-  have hu : (m+1)/2 ≤ A.card := h.opposite.minimum ht hm hx.neg hy
-  have hv : (m+1)/2 ≤ B.card := h.add_right.minimum ht hm hx hz
-  have hw : (m+1)/2 ≤ C.card := h.add_left.minimum ht hm hz hy
+  exact hc
+
+theorem three_sectors (h : ExactChart T T X Y) (ht : T.card = 2*m) (hm : 0 < m)
+    (hx : Twice T X) (hy : Twice T Y) (hz : Twice T (X+Y))
+    (hs : T ⊆ S)
+    (hw : ∀ a ∈ T, ∀ b ∈ T, X a ≠ X b → Y a ≠ Y b → (X+Y) a ≠ (X+Y) b →
+      pointsOn S (line a b) ⊆ T) :
+    3*((m+1)/2) ≤ (ordinaryLines S).card := by
+  have hc := sectors_card_le h hs hw
+  have hu := h.opposite.minimum ht hm hx.neg hy
+  have hv := h.add_right.minimum ht hm hx hz
+  have hw := h.add_left.minimum ht hm hz hy
   omega
 
 end Orchard.Wiring

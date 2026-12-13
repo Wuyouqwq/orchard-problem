@@ -46,6 +46,12 @@ import Orchard.StripExteriorRows
 import Orchard.PencilBound
 import Orchard.OddHalf
 import Orchard.WiringFan
+import Orchard.MixedSmooth
+import Orchard.DeepTables
+import Orchard.ArcRangeWide
+import Orchard.CrossTen
+import Orchard.WiringSharp
+import Orchard.CrossWidth
 
 /-!
 # The real orchard problem
@@ -56,8 +62,8 @@ formula below 20. `Orchard.Nineteen.best_retaining` fixes the maximum
 at 55 among 20-point sets retaining at least 16 points of this example.
 `Orchard.on_cubic_upper` and `Orchard.near_cubic_upper` give real upper
 bounds on explicitly specified cubic regions. `Orchard.restored_cubic_upper`
-adds the quarter and spectral regions. `Orchard.maximum_from_1107`
-proves the unrestricted maximum for every size from 1,107.
-`Orchard.least_bounds` and `Orchard.least_le_1107` put the least
+adds the quarter and spectral regions. `Orchard.maximum_from_986`
+proves the unrestricted maximum for every size from 986.
+`Orchard.least_bounds` and `Orchard.least_le_986` put the least
 threshold between 20 and that bound.
 -/

@@ -2,6 +2,8 @@
 
 [Status](STATUS.md) · [Proof map](PROOF_MAP.md) · [Previous count](WHOLE.md)
 
+[Counting two missing neighbours](RIMS.md) extends the bound to 986.
+
 For any integer $n\ge1107$ the greatest possible number of lines with
 exactly three originals in the real plane is $\lfloor n(n-3)/6\rfloor+1$.
 The [upper and maximum theorems](../../Orchard/QuadUpper.lean) require only

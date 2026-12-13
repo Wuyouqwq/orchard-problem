@@ -442,3 +442,48 @@ $75\le n\le89$, and $m$ at least [the listed start](../../research/triples/orcha
 
 These thresholds count smooth originals. The result leaves the
 smaller smooth populations open at each size.
+
+## Additional angular ranges
+
+Let $m$ count smooth originals on a full cubic without a line component,
+and $k=n-m$. This convention counts any singular original in $k$.
+[The real pattern](../../Orchard/ArcRangeReal.lean) follows from
+the pencil projection, closed grid and finite spectral estimates.
+[The residual test](../../Orchard/ArcRangeRefine.lean) checks only the
+interval of omissions between its geometric lower bound and charge
+ceiling. The theorem proving that these checks suffice also covers
+the endpoint alternatives.
+
+* [At sizes 90 through 323](../../Orchard/ArcRangeWide.lean) it suffices
+  to have $m\ge3k+14$ at even sizes or $m\ge3k+21$ at odd sizes.
+* [From 282](../../Orchard/ArcRangeReal.lean) it suffices to have
+  $k\le62$. Above the finite test range the existing $4k+14$ bound
+  suffices under this hypothesis.
+
+For the first statement the remaining
+[finite rows](../../Orchard/ArcRangeBand.lean) check
+$\lfloor(n-14)/5\rfloor<k\le\lfloor(n-b)/4\rfloor$ with the indicated
+offset $b$. For the second they check the
+[smaller interval](../../Orchard/ArcRangeSmall.lean) ending at 62.
+The statement `angular_price_upper` with 118 exterior points has an
+additional price hypothesis. The two bounds above do not use it.
+
+## Interior and exterior pivots on one curve
+
+There is also a different count for every [system of strips](../../Orchard/MixedPrice.lean).
+An exterior pivot must pay $\lceil8m/9\rceil$. At a smooth interior
+pivot, a strip on a different cubic contains at most eight other
+smooth originals. A strip on this cubic costs eight and the other
+exterior partners can be paired with distinct interior partners,
+except for triples with two exterior originals. Let $T_2$ count
+exact triple lines of the original set with exactly two such partners.
+The [exact count](../../Orchard/MixedSmooth.lean) gives
+
+$$
+\lceil8m/9\rceil k+m\min(m-1,k+8)\le J+2T_2\le J+k(k-1).
+$$
+
+Every exceptional triple is counted at its unique interior pivot in
+both directions. The distinction between smooth and singular originals
+is essential here. In a violation of size at least twelve the same
+$J$ can be chosen with [the bound in terms of defects](RIMS.md).

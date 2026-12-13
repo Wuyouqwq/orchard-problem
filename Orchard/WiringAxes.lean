@@ -48,10 +48,13 @@ theorem finite_chart (g : PairedGrid S p q c m) (hh : highLines S = ∅) :
   · exact fun _ _ _ _ _ _ _ he => (mem_pointsOn.mp he).1
   exact fun _ ha _ hb _ hc he => mem_line.mpr ((g.collinear _ ha _ hb _ hc).mp he)
 
-theorem isolated_third (hn : S.card = 2*m+3) (hm : 0 < m) (hh : highLines S = ∅)
+theorem isolated_directions (hn : S.card = 2*m+3) (hm : 0 < m) (hh : highLines S = ∅)
     (hp : p ∈ isolated S) (hq : q ∈ isolated S) (hr : r ∈ isolated S)
     (hpq : p ≠ q) (hrp : r ≠ p) (hrq : r ≠ q) (hl : r ∈ line p q) :
-    3*((m+1)/2) ≤ (ordinaryLines S).card := by
+    ∃ T : Finset Point, ∃ X Y : Point → ℝ, ExactChart T T X Y ∧
+      T.card = 2*m ∧ Twice T X ∧ Twice T Y ∧ Twice T (X+Y) ∧ T ⊆ S ∧
+      ∀ a ∈ T, ∀ b ∈ T, X a ≠ X b → Y a ≠ Y b → (X+Y) a ≠ (X+Y) b →
+        pointsOn S (line a b) ⊆ T := by
   have hp' := (mem_filter.mp hp).1
   have hq' := (mem_filter.mp hq).1
   have hr' := (mem_filter.mp hr).1
@@ -86,8 +89,8 @@ theorem isolated_third (hn : S.card = 2*m+3) (hm : 0 < m) (hh : highLines S = �
       card_erase_of_mem (mem_pointsOn.mpr ⟨hr',left_mem_line _ _⟩)]
     have hne : r ≠ a := fun e => (mem_off.mp ha).2 (e ▸ hl)
     rw [(mem_tripleLines.mp (isolated_line hr (mem_off.mp ha).1 hne)).2]
-  apply three_sectors ((finite_chart g hh).scale hv (neg_ne_zero.mpr hu))
-    ht hm hx hy hz (filter_subset _ _)
+  refine ⟨off S p q,X,Y,(finite_chart g hh).scale hv (neg_ne_zero.mpr hu),
+    ht,hx,hy,hz,filter_subset _ _,?_⟩
   intro a ha b hb hx' hy' hz' z hz
   obtain ⟨hs,hz⟩ := mem_pointsOn.mp hz
   obtain ⟨ha,hp''⟩ := mem_off.mp ha
@@ -105,6 +108,14 @@ theorem isolated_third (hn : S.card = 2*m+3) (hm : 0 < m) (hh : highLines S = �
   change (X+Y) a = (X+Y) b
   rw [hd]
   exact ((diagonal_eq_iff hc' hp'' hq'' h₁ h₂).mpr hz).symm
+
+theorem isolated_third (hn : S.card = 2*m+3) (hm : 0 < m) (hh : highLines S = ∅)
+    (hp : p ∈ isolated S) (hq : q ∈ isolated S) (hr : r ∈ isolated S)
+    (hpq : p ≠ q) (hrp : r ≠ p) (hrq : r ≠ q) (hl : r ∈ line p q) :
+    3*((m+1)/2) ≤ (ordinaryLines S).card := by
+  obtain ⟨T,X,Y,h,ht,hx,hy,hz,hs,hw⟩ :=
+    isolated_directions hn hm hh hp hq hr hpq hrp hrq hl
+  exact three_sectors h ht hm hx hy hz hs hw
 
 end Orchard.Wiring
 

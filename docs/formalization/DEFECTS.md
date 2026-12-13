@@ -324,6 +324,7 @@ the nonzero weight at $p$. This is a contradiction.
 The actual small-size reductions handle high lines separately. The
 resulting real upper bounds at 19, 21 and 23 are 53, 66 and 80.
 At 19 an example attains 52. A candidate at 53 has exactly twelve
-ordinary lines, no high lines and at least seven isolated originals.
+ordinary lines, no high lines and [seven to nine isolated originals](SMALL_CASES.md#three-saturated-sectors-at-19),
+no three collinear.
 At size 17 a candidate at 42 has seven or eight isolated originals,
 forming an arc.

@@ -35,11 +35,11 @@ private theorem cuts_at {a i b : ℕ} (hai : a ≤ i) (hib : i+1 < b) (hn : ¬ E
   rw [hi] at he
   exact he.symm
 
-private theorem split_credit (hc : CreditFits m E f W)
+private theorem split_credit {R : Run → Prop} (hc : CreditFits m E f W)
     (hrun : ∀ a b : ℕ, a+5 ≤ b → b ≤ m → (∀ i, a ≤ i → i+1 < b → E i) →
-      ∃ d : Run, d.Valid S p ∧ ∀ i, a ≤ i → i < b → f i ⊆ d.partners)
+      ∃ d : Run, R d ∧ ∀ i, a ≤ i → i < b → f i ⊆ d.partners)
     (a b : ℕ) (hb : b ≤ m) :
-    ∃ (L : List Run) (P : Finset Point), (∀ d ∈ L, d.Valid S p) ∧
+    ∃ (L : List Run) (P : Finset Point), (∀ d ∈ L, R d) ∧
       (∀ i, a ≤ i → i < b → f i ⊆ P ∪ System.union (L.map Run.partners)) ∧
       8*L.length + P.card + (∑ i ∈ Ico a b, W i) ≤ 8*(cuts E a b+1) := by
   by_cases h : ∀ i, a ≤ i → i+1 < b → E i
@@ -79,11 +79,11 @@ private theorem split_credit (hc : CreditFits m E f W)
 termination_by b - a
 decreasing_by all_goals omega
 
-theorem partition_credit (hp : p ∈ S) (hc : CreditFits m E f W)
+theorem partition_credit_for {R : Run → Prop} (hp : p ∈ S) (hc : CreditFits m E f W)
     (hcover : ∀ q ∈ S.erase p, line p q ∈ tripleLines S → ∃ i, i < m ∧ q ∈ f i)
     (hrun : ∀ a b : ℕ, a+5 ≤ b → b ≤ m → (∀ i, a ≤ i → i+1 < b → E i) →
-      ∃ d : Run, d.Valid S p ∧ ∀ i, a ≤ i → i < b → f i ⊆ d.partners) :
-    ∃ L : List Run, (∀ d ∈ L, d.Valid S p) ∧
+      ∃ d : Run, R d ∧ ∀ i, a ≤ i → i < b → f i ⊆ d.partners) :
+    ∃ L : List Run, (∀ d ∈ L, R d) ∧
       8*L.length + (S.erase p \ System.union (L.map Run.partners)).card +
         (∑ i ∈ range m, W i) ≤ 8*(gapCost m E+1)+defectDegree S p := by
   obtain ⟨L,P,hL,hP,hl⟩ := split_credit hc hrun 0 m le_rfl
@@ -105,6 +105,15 @@ theorem partition_credit (hp : p ∈ S) (hc : CreditFits m E f W)
   rw [Nat.Ico_zero_eq_range,he] at hl
   unfold defectDegree
   omega
+
+theorem partition_credit (hp : p ∈ S) (hc : CreditFits m E f W)
+    (hcover : ∀ q ∈ S.erase p, line p q ∈ tripleLines S → ∃ i, i < m ∧ q ∈ f i)
+    (hrun : ∀ a b : ℕ, a+5 ≤ b → b ≤ m → (∀ i, a ≤ i → i+1 < b → E i) →
+      ∃ d : Run, d.Valid S p ∧ ∀ i, a ≤ i → i < b → f i ⊆ d.partners) :
+    ∃ L : List Run, (∀ d ∈ L, d.Valid S p) ∧
+      8*L.length + (S.erase p \ System.union (L.map Run.partners)).card +
+        (∑ i ∈ range m, W i) ≤ 8*(gapCost m E+1)+defectDegree S p :=
+  partition_credit_for (R := fun d => d.Valid S p) hp hc hcover hrun
 
 end Orchard.RealRows
 

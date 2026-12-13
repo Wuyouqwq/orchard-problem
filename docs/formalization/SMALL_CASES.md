@@ -13,7 +13,7 @@ Lean upper bound at this baseline.
 | S18 | 46 at 18 points | 48 excluded in Lean. [Three directions](../../Orchard/SmallDirections.lean) at 47. Complete the two sectors. |
 | S-ORDINARY | [Preliminary bounds and candidate reductions](DEFECTS.md#the-kellymoser-bound) | Real Lean upper bounds at 17–23 are respectively 42, 47, 53, 59, 66, 73 and 80 after the [matching](../../Orchard/KMGraphBound.lean), [arc](../../Orchard/IsolatedArc.lean) and [moment](../../Orchard/OddHalf.lean) arguments. The remaining top candidates at 17–20 have no high lines. |
 | S19-RETAIN | [Sharp retention bound of 55](DEFECTS.md#s-edit-and-s19-retain) at 20 points | Proved for at least 16 retained points of a projective image of the example. The proof permits arbitrary extra points and high lines. |
-| S19 | 52 at 19 points | 54 excluded in Lean. The [52-line example](../../Orchard/NineteenResult.lean) is certified. The three branches at 53 need exclusion. |
+| S19 | 52 at 19 points | 54 excluded in Lean. The [52-line example](../../Orchard/NineteenResult.lean) is certified. The [isolated points at 53](#three-saturated-sectors-at-19) form an arc. Exclude the remaining cases. |
 | S20 | 57 to 58 at 20 points | 60 excluded in Lean. [Three directions](../../Orchard/SmallDirections.lean) at 59. Keep partial exclusions of 58 separate. |
 | S21 | 64 to 66 at 21 points | Partial 66 and 65 exclusions, including deletion transfers from 20. |
 | S22 | 70 to 73 at 22 points in the public draft | Singleton chart at 73, partial cases at 72 and reductions at 71. |
@@ -169,7 +169,7 @@ The direct excess search permits any compatible distribution, so it
 can be verified independently of the degree-seven deletion shortcut
 to S17.
 
-**S19.** S18 bounds the ordinary degrees by two at 54 and four at 53.
+**S19.** The following describes the archived route. The [new sector proof](#three-saturated-sectors-at-19) bypasses the collinear case. In the archived argument S18 bounds the ordinary degrees by two at 54 and four at 53.
 At [54](../../research/results/grid-19-eight-bundled-pairs.csv), the
 ten saturated points require a collinear triple. Justify the
 white-secant product normalization and its height-pair contradiction.
@@ -328,3 +328,36 @@ Two force a $6+6$ split. [The Lean reduction](../../Orchard/WiringBudget.lean)
 supplies necessary conditions. The remaining schedules must still
 be ruled out, including any geometric obstruction needed for the
 surviving combinatorial cases.
+
+## Three saturated sectors at 19
+
+[The odd bound](../../Orchard/OddHalf.lean) already gives at most 53
+triples. At equality there are twelve ordinary lines and no high
+lines. An isolated original lies on no ordinary line.
+Suppose three isolated originals lie on one line. The
+[three directions](../../Orchard/WiringThird.lean) turn the remaining
+sixteen originals into a wiring problem with eight double fibres in
+each direction. Each of the three sectors requires at least four pair
+moves. Since only twelve are available in total, all sectors are sharp.
+
+In a sharp sector, pair moves create two ascents between the paired
+positions and triple moves transfer an ascent. These
+[necessary local rules](../../Orchard/WiringStrict.lean) map to
+[digits of a word](../../Orchard/WiringOrbit.lean), one digit for each
+of the sixteen initial ranks. [The orbit checker](../../Orchard/WiringKernel.lean)
+verifies the initial state, the required successors and the terminal
+indices. [Induction on the actual schedule](../../Orchard/WiringSaturated.lean)
+puts each sharp sector in the terminal table. The
+[composition proof](../../Orchard/WiringCycle.lean) rules out the required
+reversal after three such sectors.
+
+The independent regeneration command
+`python -B scripts/wiring_saturated.py` checks both committed tables.
+It finds 11,062 states, 942 terminal words and a tree with 664 splits
+of depth at most eight. The Lean checker and the geometric reduction
+supply the proof. The generation program is outside the trust boundary.
+
+Consequently [`Small.isolated_19_53`](../../Orchard/WiringSharp.lean)
+forces an arc of seven to nine isolated originals. The exclusion of
+that arc remains a separate problem. This result does not rely on the
+archived large enumeration at 53.

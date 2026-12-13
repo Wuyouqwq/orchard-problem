@@ -145,7 +145,8 @@ def lower (m k x : Int) :=
   max ((x-2)*(m-x)) (k*(m-k+1)+max 0 ((x-2*k-2)*(m-x)))
 
 def bill (n : Int) : Int :=
-  if n ≤ 224 then 173*(n-bonus n)-1262
+  if n ≤ 221 then 170*(n-bonus n)-1250
+  else if n ≤ 224 then 173*(n-bonus n)-1262
   else if n ≤ 230 then 175*(n-bonus n)-1282
   else if n ≤ 233 then 177*(n-bonus n)-1296
   else if n ≤ 236 then 179*(n-bonus n)-1304 else 182*(n-bonus n)-1328
@@ -213,7 +214,7 @@ theorem exclude (n k x : Int) (hr : rangeOK n k x = true) (ht : costOK n k x = t
   have h₄ := combine h hw (by omega)
   cases he : tight n k x <;> rw [he] at h₄ ha hq <;> simp only [rate, Bool.false_eq_true, ↓reduceIte] at h₄ ha <;> omega
 
-def M (n k : Int) := min ((if n ≤ 224 then 125 else if n ≤ 230 then 128 else if n ≤ 233 then 130 else if n ≤ 236 then 132 else 135)-k) ((n-k-9)/2)
+def M (n k : Int) := min ((if n ≤ 221 then 124 else if n ≤ 224 then 125 else if n ≤ 230 then 128 else if n ≤ 233 then 130 else if n ≤ 236 then 132 else 135)-k) ((n-k-9)/2)
 def retained (n k s : Int) := cap n k-2*s*(n-k-2*s)
 def rad (n k s : Int) :=
   let u := n-k-s

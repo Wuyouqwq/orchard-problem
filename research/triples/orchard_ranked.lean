@@ -15,9 +15,9 @@ set_option maxHeartbeats 38000000
 set_option maxRecDepth 12000
 
 def Short (n : Int) := ∀ s : Int, s ≤ 185 → margin s (n-s) 0 ≤ 0 → s ≤ 119
-theorem full_checked : (ints 222 227).all (fun n =>
+theorem full_checked : (ints 219 227).all (fun n =>
     (ints 120 185).all (fun s => decide (0 < margin s (n-s) 0))) = true := by decide +kernel
-theorem short (n : Int) (hl : 222 ≤ n) (hu : n ≤ 227) : Short n := by
+theorem short (n : Int) (hl : 219 ≤ n) (hu : n ≤ 227) : Short n := by
   intro s hs h
   by_cases little : s ≤ 119
   · exact little

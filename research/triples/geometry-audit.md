@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_222.lean) applies to integers and
+zero. The [entry module](orchard_219.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -95,7 +95,7 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    For 264–266 the [opposite skipped path](credit.md) has four choices
    of enclosing cuts. A possible credit pointing into that path would
    need a D within three edges, whereas the nearest possible D is at
-   least four away. For 222–263 the two isolated letters with an
+   least four away. For 219–263 the two isolated letters with an
    exceptional neighbor can make at most one consecutive-D reservation.
    The [pentagon lemma](pentagon.md) is needed only in the last
    ordinary case. The integer tests compare the determinant in the
@@ -178,7 +178,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    that the complete-orbit pivot keeps an integer sum throughout the
    path. The two incomplete ranks and that sum count different entries.
    The averaging and grouping still require the real cubic reduction.
-   For [222–224](threshold-222.md) and [225–227](threshold-225.md),
+   For [219–221](threshold-219.md), [222–224](threshold-222.md) and
+   [225–227](threshold-225.md),
    the [ranked estimates](ranked.md)
    use the actual order of three positions on incomplete runs. Verify
    that different large pairs of complete orbits would require more
@@ -194,8 +195,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    The [off-diagonal estimate](orchard_diagonal.lean) takes as input
    the finite operation and translation identities. At [237–239](threshold-237.md)
    [234–236](threshold-234.md), [231–233](threshold-231.md)
-   [228–230](threshold-228.md), [225–227](threshold-225.md) and
-   [222–224](threshold-222.md),
+   [228–230](threshold-228.md), [225–227](threshold-225.md),
+   [222–224](threshold-222.md) and [219–221](threshold-219.md),
    the large-cubic alternative includes the cross nontriples and the
    reduction either to an intermediate overlap or to a retained coset.
    In the latter case the energy input subtracts both ordered cross
@@ -208,13 +209,21 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    In [mixed counts](mixed.md) a pure end blocks recognition and its
    inward ray can be counted at most once. The systems have the same
    price-independent cuts but can have different path counts.
-   At [222–224](threshold-222.md) check that the short path used by
+   At [219–221](threshold-219.md) and [222–224](threshold-222.md)
+   check that the short path used by
    the [opposite cut](opposite.md) has no competing credit. Verify
    the two selected pivots on every cross pair and the distinction
    between pivots and paths in the [joint payment](joint.md).
    Take positive parts in each system, then average. Preserve the
    extra half-unit when a budget is odd. In the repeat-charge tables
    use separate hulls on $j\le a$ and $j>a$.
+   For 219–221 check the [ordinary triangle](flanks.md) in both
+   affine charts. The outer intersections require the triangles
+   at the interior neighbor. Verify the priority for accepting a
+   proposal, the unused ends of each singleton, and the separation
+   of [the new credits](flank-prices.md) from the four-D cases.
+   Check also that a G cut counted in halves pays the whole
+   uncovered column when both incident paths are skipped.
    At [228–245](threshold-243.md#split-off-one-class) the chains with
    just one complete orbit need a closed coset. Check the completion
    relation from one actual triple before using the zero-hole margin.
@@ -249,7 +258,7 @@ its assumptions. The entry theorem now calls each numerical exclusion.
 
 No test extrapolates from a random sample. The
 [finite checks](verify.py) read every integer in each of their five
-subintervals and require an exact concatenation to 222 through 1399.
+subintervals and require an exact concatenation to 219 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

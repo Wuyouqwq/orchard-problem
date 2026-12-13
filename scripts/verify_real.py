@@ -132,6 +132,21 @@ THEOREMS = (
     "Small.diagonals_19",
     "ArcBudget.short",
     "GridCounterexample.large_fibre",
+    "upper_from_95496492",
+    "maximum_from_95496492",
+    "least_spec",
+    "least_bounds",
+    "last_witness",
+    "threshold_eq_iff",
+    "Dual.sweep_exists",
+    "Dual.Row.valid",
+    "Dual.cost_three",
+    "RealRows.ArrangementRuns.upper",
+    "RealRows.upper_of_runs",
+    "quarter_cubic_upper",
+    "spectral_cubic_upper",
+    "KM.Matching.eighteen",
+    "Small.missing_pair_20",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -140,6 +155,7 @@ DEFINITIONS += ("Nineteen.editBound",)
 DEFINITIONS += ("GroupModel", "ExteriorControl", "SmoothBudget", "ProjectiveCubic.Medial", "RealRows.CubicTests", "RealRows.System.Budget", "RealRows.System.Classified",)
 DEFINITIONS += ("ProjectiveCubic.Curve", "ProjectiveCubic.Pt", "ProjectiveCubic.star", "RealRows.smoothSet", "RestoredCounts", "SpectrumCounts",)
 DEFINITIONS += ("Dual.chambers", "Dual.sides", "Dual.Spans", "Dual.excess", "Dual.lineExcess", "Dual.badCorners", "RealRows.System.Paths", "RealRows.Run.Valid", "RealRows.Regular", "KM.PairedGrid", "ArcBudget", "ArcLabel",)
+DEFINITIONS += ("ContinuousFrom", "leastThreshold", "Dual.Tri", "Dual.Patch", "Dual.Sweep", "Dual.Row", "Dual.cost", "RealRows.ArrangementRuns", "Restoration.Witness",)
 
 
 def dependencies(entry):

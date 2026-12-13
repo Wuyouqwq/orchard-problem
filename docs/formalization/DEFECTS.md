@@ -204,3 +204,19 @@ fibres. In the perfect matching cases (48 at 18 and 60 at 20),
 grid with $m-2$ used rows and columns, still with all fibres doubled.
 These restrictions precede the individual case exclusions and the
 [archived certificate checks](SMALL_CASES.md).
+
+## Relations among ordinary matching edges
+
+In the perfect matching case without high lines, orient a relation
+between ordinary lines using which endpoints are exposed. The
+[extremal coordinate calculation](../../Orchard/KMExtremal.lean)
+leads to [disjoint exposure lists](../../Orchard/KMCommon.lean)
+and [exclusion of mutual arcs](../../Orchard/KMMutual.lean).
+For more than six originals, each edge has four distinct incoming
+and four distinct outgoing relations. [Counting them](../../Orchard/KMGraph.lean)
+requires at least nine ordinary lines and hence at least eighteen
+points. For eighteen points with 48 triples the relation is a tournament.
+For twenty with 60 triples each edge has a unique unrelated edge.
+The same argument proves the formula as an upper bound at 8 and 12
+and gives at most 27 triples at 14. The two large candidate counts
+still need separate exclusions.

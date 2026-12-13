@@ -16,10 +16,14 @@ are as follows.
 * `near_cubic_upper` bounds the count **on all of $S$** by the formula
   at $m+k$ when $m\ge161$ and $64(k+4)\le15(m-4)$.
 
+* [The two restored regions](../../Orchard/RestoreUpper.lean) give the
+  upper bound on $S$ if $m\ge70$ and $m\ge4k+14$, or if
+  $70m\ge239k+10200$. Both statements allow $k=0$.
+
 The hypotheses describe incidence with the chosen cubic. They require
 neither a maximal cubic nor an assumed group, projection or arithmetic
 certificate. They do not cover an arbitrary set for which no such cubic
-has been found. The two bounds yield `Violates.cubic_tests`, which
+has been found. The first two bounds yield `Violates.cubic_tests`, which
 supplies the smooth exclusions of the retained-strip theorem.
 
 ## Finite incidence family
@@ -203,7 +207,26 @@ is counted by sums and differences in the same subgroup. The
 actual failures and holes. [`SmoothBudget.quarter_upper`](../../Orchard/QuarterUpper.lean)
 uses the preceding capacity for $k+s\le11$. For $k+s\ge12$ it requires
 `RestoredCounts`, including the ordinary-line inequality on the augmented
-configuration. Its derivation from the arrangement remains open.
+configuration. [The common chart](../../Orchard/RestoreChart.lean)
+realizes this input for any finite closed coset. Take the union of
+the original points and the entire projective coset, then choose an
+affine chart avoiding all of them at infinity. [Transport](../../Orchard/RestoreTransport.lean)
+preserves the triple count, common set of labels and ordered defects.
+
+In that chart write $P$ for the restored coset, $B=S\cap P$ and $U=S\cup P$.
+[The line count](../../Orchard/RestoreLines.lean) uses Melchior on $U$.
+Each original triple retaining exactly two points and passing through
+a hole becomes a high line in $U$. If there are $q$ such lines, then
+$t_2(U)\ge3+q$. [Ordinary lines of the closed coset](../../Orchard/RestoreTangents.lean)
+number at most $|P|$. Put $g$ equal to the number of ordered pairs of
+points of $B$ that are defective in $S$. The
+[ordered-pair identity](../../Orchard/RestorePairs.lean) gives, under a violation,
+$$
+2t_2(U)+g+2q+8\le2|S|+2t_2(P)+2|P\setminus S|\,|S\setminus P|.
+$$
+Here we spend pairs on each original triple involving an exterior
+point before bounding the ordinary lines. The [witness](../../Orchard/RestoreReal.lean)
+supplies both restoration certificates for the actual group model.
 
 ## G-TAIL
 
@@ -243,7 +266,9 @@ eligible partners on each strip. These tests apply to the actual
 list at each pivot. `System.upper_of_paths` therefore needs just
 `c.Paths` and `c.Budget` on the same system for $n\ge1400$.
 The [ordered row data](../../Orchard/StripRun.lean) encode the
-incidences to be obtained from the [real arrangement](ARRANGEMENT.md).
+incidences obtained from the [real arrangement](ARRANGEMENT.md).
+[Ordered runs](../../Orchard/ArrangementRuns.lean) now yield these paths.
+The [continuous proof](CONTINUOUS.md) uses a coarser joint price bound.
 
 ## D3-ARC and the spectral region
 
@@ -267,8 +292,9 @@ same defect relation and counts failures and holes on the same retained
 part. [`spectrum_linear_upper`](../../Orchard/SpectrumUpper.lean) handles
 $239k+10200\le70m$, $k\ge1$, with the stated restoration assumptions.
 They include `RestoredCounts` and `SpectrumCounts`. The latter fixes the
-actual defect relation on the retained set and still needs the geometric
-counts of two-inside triples, restored chords and ordinary lines. The
+actual defect relation on the retained set. `ProjectiveCubic.restore_counts`
+derives both inputs, so `spectral_cubic_upper` only requires the cubic
+and the size condition. The
 separate angular cases at 75–89 need further projection and order data.
 
 ### Short arcs at 75–89

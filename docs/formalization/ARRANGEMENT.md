@@ -64,13 +64,14 @@ The last estimate uses $d\le4(d-3)$ for $d\ge4$. Only the noncollinear
 case uses the minimum of three sides. A positive exact triple count on
 at least four originals supplies this hypothesis.
 
-## Remaining use in the upper bound
+## Use in the upper bound
 
 The sum over nontriangular chambers counts all their incidences on
 the antipodal lift. Converting it into a bound on omitted partners
-requires the order of the intersections on each wall and the local
-continuation of regular triples. The [run data](../../Orchard/StripRun.lean)
+uses the [ordered pencil](../../Orchard/SweepOrder.lean) and
+[triangle propagation](../../Orchard/DualRow.lean). The [run data](../../Orchard/StripRun.lean)
 specify distinct central directions, both adjacent shifted rows and
 a second row on a choice of side in each five-column window. The
-[strip classification](../../Orchard/StripCover.lean) still needs
-paths and a charge bound on a common system.
+[strip classification](../../Orchard/StripCover.lean) applies to
+these paths. See the [continuous proof](CONTINUOUS.md) for the
+charge derived from three layers of neighbours.

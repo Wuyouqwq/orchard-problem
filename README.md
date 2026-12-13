@@ -4,6 +4,13 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
+**Lean proves the exact real-plane maximum for every integer `n ≥ 95,496,492`.**
+[The end-to-end proof](docs/formalization/CONTINUOUS.md) counts real
+chambers, builds ordered strips and forces a large cubic. Its
+[maximum theorem](Orchard/SweepUpper.lean) has only the size hypothesis.
+[The least threshold](Orchard/Threshold.lean) lies between 20 and
+95,496,492. The lower end of this interval is still open.
+
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every
 positive size. A [separate real example](Orchard/NineteenResult.lean)
 attains 52 lines on 19 points, proving that every continuous threshold
@@ -17,7 +24,8 @@ The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
 chambers and sides, with an exact Melchior error for noncollinear sets.
 The [charged path theorem](Orchard/StripCover.lean) derives the upper
 bound at sizes from 1400 given the specified paths and their joint budget.
-Constructing those paths with that budget remains open.
+The unconditional proof constructs paths with a larger charge allowance.
+The tighter allowance for 1400 remains open.
 
 There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
 For a real cubic without a line component, let `m` count the original
@@ -26,7 +34,8 @@ singular point. The formula is an upper bound if `k = 0` and `m ≥ 17`,
 or if `m ≥ 161` and `64(k + 4) ≤ 15(m − 4)`. The
 [proof guide](docs/formalization/SMOOTH.md) traces the projective group,
 finite losses and exterior lines. These conditions concern the chosen
-cubic. The unrestricted continuous threshold remains open.
+cubic. [Restoring a closed coset](Orchard/RestoreUpper.lean) also proves the
+upper bound for `m ≥ 70` and `m ≥ 4k + 14`, or for `70m ≥ 239k + 10200`.
 
 Run `python -B scripts/verify_real.py --cache`
 with Lean 4.36.0 and Lake to build and inspect the declarations.

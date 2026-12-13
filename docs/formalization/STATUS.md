@@ -7,12 +7,13 @@
 | Claim | Current evidence | Missing implication |
 |---|---|---|
 | Conditional continuous threshold **75** | [Merged PR 19](https://github.com/ky-reflection/orchard-problem/pull/19), [`OrchardScale.exclude_from_75`](../../research/triples/orchard_75.lean) | Produce the input from an arbitrary violating real configuration. |
-| Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | No unconditional continuous real-plane threshold has yet been established by the Lean chain. |
-| Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete. The general upper bound remains separate. |
+| Continuous real maximum | [Unconditional from 95,496,492](CONTINUOUS.md), with [an explicit least-threshold bracket](../../Orchard/Threshold.lean) | Improve the charge and support bounds. The exact least threshold is unknown. |
+| Real upper bound from 75 | [Geometric draft](../../research/triples/geometry-audit.md) and [interface review](GEOMETRY.md) | The continuous Lean proof does not yet cover 75–95,496,491. |
+| Real lower bound | [Orchard.cyclic_lower](../../Orchard/Lower.lean) for every positive size, from the [exact affine statistic](REAL.md) | Complete for all positive sizes. |
 | Obstruction below 20 | [Nineteen.threshold_lower](../../Orchard/NineteenResult.lean) from 52 lines against $F(19)=51$ | The lower witness suffices to obstruct a smaller threshold. It does not prove equality from 20 or maximality at 19. |
-| Real arrangement | [Euler identity, side incidence and exact Melchior error](ARRANGEMENT.md) | Order the intersections and construct the charged paths. |
-| Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Derive projective rotations, face walks and the price estimates. |
-| Real cubic regions | [All smooth from 17 and the small complement region](../../Orchard/CubicUpper.lean) | Prove that an arbitrary violation supplies the remaining strip and payment hypotheses. |
+| Real arrangement | [Euler identity, side incidence and exact Melchior error](ARRANGEMENT.md) | [Ordered runs](../../Orchard/SweepRun.lean) use the coarse cost. Sharper local charges remain open. |
+| Real defects and edits | [Pair, cut and degree identities](DEFECTS.md), including the residue budget and largest-line cap | Sharpen the estimates at exceptional intersections. |
+| Real cubic regions | [All smooth from 17 and small complement](../../Orchard/CubicUpper.lean), [quarter and spectral ranges](../../Orchard/RestoreUpper.lean) | Further angular cases require their own projection and endpoint arguments. |
 | Ordinary lines | [Kelly–Moser and extremal restrictions](DEFECTS.md#the-kellymoser-bound) | Complete the individual candidate exclusions. |
 | Sets retaining at least 16 points of a projective image of the specified 19 | [Greatest value 55 at size 20](../../Orchard/NineteenOverlap.lean) | Does not determine the unrestricted 20-point maximum. |
 | Finite values and exclusions | [S17–S23](SMALL_CASES.md) | Separate the original classifications, archived verdicts and live replays. No unconditional Lean proof of these upper bounds is claimed. |
@@ -22,14 +23,14 @@
 The [real entry](../../Orchard.lean) was built from a Git tree export with
 no project build outputs and a new dependency directory, using the pinned
 manifest and official Mathlib cache. The manifest was unchanged.
-[The real verifier](../../scripts/verify_real.py) inspected 482 theorem
+[The real verifier](../../scripts/verify_real.py) inspected 590 theorem
 types and their transitive axioms in a fresh Lean process. All passed.
 The [proof guide](REAL.md) distinguishes the statement for positive sizes,
-the 19-point obstruction and the outstanding maximum problem. The
+the 19-point obstruction and the [continuous theorem](CONTINUOUS.md). The
 [defect and retention proofs](DEFECTS.md) use the same real line count.
 The [cubic regions](SMOOTH.md#real-upper-bounds-proved-here) no longer
 assume a group law or fibre estimates. The audited import closure contains
-166 local Lean files. The full baseline audit below runs independently
+198 local Lean files. The full baseline audit below runs independently
 of this target.
 
 ## Checks on the 75 baseline and additions
@@ -50,8 +51,8 @@ All results below are local unless explicitly marked otherwise.
 * **Single-cover tail.** [`OrchardTail.Cover.tail`](../../research/triples/orchard_tail_bridge.lean)
   gives `TailInput` for $n\ge809$ from the specified price-eight cover.
   `Cover.exclude` gives a contradiction at $n\ge1400$. Both print only
-  the three standard axioms. Constructing these pivot lists, counts,
-  curve partitions and their charges remains open. The number 809 here
+  the three standard axioms. The [run lists](../../Orchard/ArrangementRuns.lean) now
+  give these partitions and counts. Their sharper charge remains open. The number 809 here
   is a bound on this intermediate implication.
 * **Class bounds.** [The new integer replay](../../research/triples/audit_primary_short.py)
   certifies ten primary bounds with 157 splitting nodes under the
@@ -71,6 +72,7 @@ found 506 axiom reports across those 144 files, all within the allowlist.
 
 ## Next proof
 
-Construct ordered runs and bound the total cost on the same real system.
-The path version of the cover already proves its support classification.
+Reduce the number of charged failures by using both orientations of
+a sweep and counting high vertices by incidences. The sharper charge
+for 1400 and the finite classification for 75–1399 remain separate.
 See [the ledger](OBLIGATIONS.md) and [the real cubic proof](SMOOTH.md).

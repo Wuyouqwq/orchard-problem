@@ -4,7 +4,9 @@ The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_75.lean) holds for every
+**Status.** The [real-plane Lean proof](../../docs/formalization/CONTINUOUS.md)
+now establishes the exact maximum from 95,496,492.
+[The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of

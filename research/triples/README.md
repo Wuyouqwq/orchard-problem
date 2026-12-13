@@ -14,6 +14,16 @@ labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
 119 nor the proposed optimal threshold is settled by this argument.
 
+## Work below the current threshold
+
+The [exterior-pencil estimates](pencil-grid.md) treat a closed grid
+and an arbitrary large subset separately. At total size 96, for
+example, 64 originals in a closed grid of order at most 82 suffice.
+The [large-cubic test](deep_cut_96.md) and
+[progression bounds](deep_cut_ap.md) apply to parts of 96–119.
+These tests are independent of the main 120 certificate. Each
+note gives commands for the supplementary checks.
+
 ## Reading the proof
 
 Begin with [the six-direction count](six.md), then the

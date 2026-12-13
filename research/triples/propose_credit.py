@@ -14,6 +14,7 @@ for a,g,m,w in read_csv("curves_mesh.csv"):
 
 def budget(n):
     b=n-2*(n%3==0)
+    if n<=224:return 173*b-1262
     if n<=230:return 175*b-1282
     if n<=233:return 177*b-1296
     if n<=236:return 179*b-1304
@@ -31,13 +32,17 @@ def second(n,a):
 
 
 # Nonnegative prices for additional paths at the same pivot and on the same cubic.
-upl=np.asarray([0,1,3,14])
-q0=np.arange(1800,2691,5)
-q=np.tile(q0,len(upl))
-tax=np.repeat(upl,len(q0))
-p=q.astype(float)/100
-T=np.asarray(sorted(PP))
-E=np.asarray([np.maximum.reduce([w-p*m-tax*max(0,m-a) for m,w in PP[a]]) for a in T]).T
+def axes(fine=False):
+    global q,tax,p,T,E
+    upl=np.asarray([0,1,3,12,14] if fine else [0,1,3,14])
+    q0=np.arange(1800,2691,2 if fine else 5)
+    q=np.tile(q0,len(upl))
+    tax=np.repeat(upl,len(q0))
+    p=q.astype(float)/100
+    T=np.asarray(sorted(PP))
+    E=np.asarray([np.maximum.reduce([w-p*m-tax*max(0,m-a) for m,w in PP[a]]) for a in T]).T
+    charge.cache_clear()
+    cost.cache_clear()
 
 
 @cache
@@ -79,7 +84,7 @@ def cost(a,l,r,N,HIGH):
 
 
 def generate(N,HIGH,u,v,lx,rx):
-    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
+    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (76 if N==223 else 79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
     top=max(42,top)
     cap=(T<=top)
     shift=9 if u else 0
@@ -135,7 +140,8 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    if N==226:ans+=part(80,132,33,42)+part(80,141,43,160)
+    if N==223:ans+=part(77,119,33,42)+part(77,140,43,160)
+    elif N==226:ans+=part(80,132,33,42)+part(80,141,43,160)
     elif N==229:ans+=part(84,135,33,42)+part(84,142,43,160)
     elif N<=244:ans+=part(86,142,33,42)+part(86,144 if N==232 else 146 if N==235 else 149 if N<=241 else 150,43,160)
     elif N<=250:ans+=part(88,147,33,42)+part(88,150 if N==247 else 154,43,160)
@@ -152,8 +158,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scale',action='store_true')
     scaled=parser.parse_args().scale
-    frames=((226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
-    rows=[row for frame in frames for box in boxes(*frame) for row in box]
+    frames=((223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    rows=[]
+    axes(scaled)
+    for frame in frames:
+        if frame[0]==226:axes()
+        rows.extend(row for box in boxes(*frame) for row in box)
     path=Path(__file__).with_name('bands_scale.csv' if scaled else 'bands_credit.csv')
     with path.open('w',newline='',encoding='ascii') as f:
         w=csv.writer(f,lineterminator='\n')

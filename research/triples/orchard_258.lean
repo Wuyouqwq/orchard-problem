@@ -1,6 +1,7 @@
 import triples.orchard_scale
 import triples.orchard_isolated
 import triples.orchard_ranked
+import triples.orchard_joint
 import triples.orchard_261
 
 namespace OrchardScale
@@ -13,14 +14,15 @@ def First (n : Int) : Prop :=
   ∃ A x : Int, 0 ≤ A ∧ A ≤ 160 ∧ 33 ≤ x ∧ x ≤ 160 ∧
     if largest n < A then ∃ O v, Payment n A O v
     else if pivot n ≤ A ∧ x ≤ xend n then
-      (if n ≤ 227 then OrchardRanked.Direct n A else if n ≤ 245 then Isolated n A else Direct n A) else
+      (if n ≤ 224 then OrchardJoint.Direct n A
+       else if n ≤ 227 then OrchardRanked.Direct n A else if n ≤ 245 then Isolated n A else Direct n A) else
       Bills (max n (refN n)) (fun ps b =>
         ∃ q ∈ boxes, active q (key n A) (refN n) (refN n+1) = true ∧
           q.loX ≤ x ∧ x ≤ q.hiX ∧ payable q = true ∧
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 225 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 222 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs
@@ -32,9 +34,13 @@ theorem first_exclusion (n : Int) (hl : 225 ≤ n) (hu : n ≤ 260) : ¬ First n
     have hb := h.1
     unfold pivot at hb
     split at hs
-    · exact OrchardRanked.exclusion n A hl (by omega)
+    · exact OrchardJoint.exclusion n A hl (by omega)
         (by rw [ite_eq_left (by omega)] at hb; exact hb)
         (by unfold largest at ha'; rw [ite_eq_left (by omega)] at ha'; exact ha') hs
+    split at hs
+    · exact OrchardRanked.exclusion n A (by omega) (by omega)
+        (by repeat' first | omega | split at hb)
+        (by unfold largest at ha'; repeat' first | omega | split at ha') hs
     split at hs
     · exact isolated_exclusion n A (by omega) (by omega) (by repeat' first | omega | split at hb | split)
         (by unfold largest at ha'; repeat' first | omega | split at ha') hs

@@ -52,7 +52,7 @@ def stitch():
     integers=[]
     records=0
     comparisons=0
-    for name,start,stop in [('every-scale-n.csv',225,260),
+    for name,start,stop in [('every-scale-n.csv',222,260),
                             ('every-credit-n.csv',261,266),
                             ('every-mesh-n.csv',267,269),
                             ('every-chain-n.csv',270,281),('every-n.csv',282,1399)]:
@@ -66,7 +66,7 @@ def stitch():
             integers.append(int(r['n']))
             records+=int(r.get('cases',r.get('largest_size_cases')))
             comparisons+=int(r.get('quadratics',r.get('comparisons')))
-    if integers!=list(range(225,1400)):
+    if integers!=list(range(222,1400)):
         raise ArithmeticError('gap or duplicate')
     print('PASS every integer',min(integers),max(integers),len(integers),'sizes,',
           records,'size cases,',comparisons,'positive quadratics')

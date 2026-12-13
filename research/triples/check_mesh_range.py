@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 225..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 222..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -120,7 +120,61 @@ def ranked(n,a,slack,mins):
     record(mins,'ranked',11*(target-worst)/21,n,a,J,worst)
 
 
+def joint(n,a,mins):
+    from check_ranked import BONUS, BONUS32, rate15
+    k=n-a
+    q=n-2*(n%3==0)
+    Z=n*n-3*a*k-4-(n-q)
+    H=n*n-186*n+1352+185*(n-q)
+    P=4*(173*q-1262)+q-4-8*a*k-9*k*(a-k+1)
+    # Clear denominators at the three possible prices.
+    if a<=132:
+        cash,part,total=21*H-10*Z-500*k+34000,11,21
+    elif a<=134:
+        cash,part,total=1071*H-198*Z-182*P,873,1071
+    else:
+        cash,part,total=36*H-7*P,36,36
+    p=38 if a<=134 else 32
+    i0=p*3//2+1
+    D=(cash-1)//part
+    J=(Z-D-1)//(p+4)
+    upper=max(a,130)
+    worst=max((BONUS if p==38 else BONUS32)[upper],Z-(p+4)*(J+1),(58-p)*J)
+    def c(t):
+        return min(2*t*t//3,rate15(upper)*t//15)
+    def small(t):
+        return min(c(t),max(44*t,(t*t+3)//2))
+    for i in range(i0,J-i0+1):
+        t=J-i
+        left=small(i)+small(t)
+        right=c(i)+min(c(t),49*t,max(38*t,(t*t+3)//2))
+        worst=max(worst,max(left,right)-p*J)
+    record(mins,'joint',Q(cash-part*worst,total),n,a,J,worst)
+
+
+def secondary():
+    # Positive secondary curves have 33..42 exterior points here.
+    for a in range(42,52):
+        require(price(a,1800,0)<=40*(a-9)-1296)
+    for k in range(90,105):
+        # Cauchy: at t>=17, (33^2-9k)t>24k.
+        require(17*(33**2-9*k)>24*k)
+        for t in range(17):
+            S=min([42*t]+[(k*l*(l+1)+9*t*(t-1))//(2*l) for l in range(1,11)])
+            require(S<33*t or 500*S-15876*t<=500*k-34000)
+    # If a largest complete pair is present, a second class
+    # uses at most this many positions, or is itself a pair.
+    for a in range(120,141):
+        for m in range(45,a//2+1):
+            r=max(2*(a-2*m)+3,a-m)
+            require(3*r-23<=5*(58 if m<=50 else 49))
+            require(m<=50 or max(m//2,a-2*m)<=38)
+
+
 def scaled_direct(n,a,mins):
+    if n<=224 and a<=140:
+        joint(n,a,mins)
+        return
     q=n-2*(n%3==0)
     k=n-a
     w=9*a+(21 if a>=148 else 51) if n>=228 else (414*a-3675+49)//50+120
@@ -133,9 +187,10 @@ def scaled_direct(n,a,mins):
     if n<=236:net=4*(179*q-1304)+q-4
     if n<=233:net=4*(177*q-1296)+q-4
     if n<=230:net=4*(175*q-1282)+q-4
+    if n<=224:net=4*(173*q-1262)+q-4
     slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
     require(1000<=w<=1500)
-    if a>=(142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
+    if a>=(141 if n<=224 else 142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
         return
     if n<=245:
@@ -157,10 +212,11 @@ def main(credit=False,scale=False):
     start,stop,pivot,xstop=(88,155,148,40) if scale else (90,160,154,42)
     counts,mins=Counter(),{}
     rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
-    for ref,last in (((226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+    if scale:secondary()
+    for ref,last in (((223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
         if scale:
-            start,pivot=(80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
-            stop=141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
+            start,pivot=(77,120) if ref==223 else (80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
+            stop=140 if ref==223 else 141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
             xstop=42 if ref<=250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]

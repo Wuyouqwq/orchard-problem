@@ -1,4 +1,4 @@
-"""Recheck each size 225..281 without imports from other project files.
+"""Recheck each size 222..281 without imports from other project files.
 
 In particular this does not assume monotonicity in n, the transformed polynomial,
 a particular division rounding convention, or the reference partition.
@@ -72,6 +72,7 @@ def inspected(n,a,x):
     if n<237:budget2-=3*(n0-8)
     if n<234:budget2-=2*(n0-4)
     if n<231:budget2-=2*(n0-7)
+    if n<225:budget2-=2*(n0-10)
     cap=max(0,(budget2-2*payment)//9)
     must(9*(cap+1)+2*payment>budget2)
     if cap>0:must(9*cap+2*payment<=budget2)
@@ -198,6 +199,73 @@ def inspect_all(mesh=False,credit=False,scale=False):
                                 [all_caps[i]+normal[j-i] for i in range(1,j)]))
         return all_caps
 
+    @cache
+    def secondary(k):
+        # Direct integer minimum of the pair count, attained at
+        # adjacent multiplicities. Include every feasible sum.
+        def spare(s):
+            h=s+9
+            profile=max(w-18*j for j,w in terms[h])
+            must(profile<=24+40*(s-33))
+            gain=max((3*i*o+21*o-36*i-36*o)//2
+                     for i in range(10) for o in range(s+1))
+            must(gain<=6*(s-27))
+            return 11*profile+10*gain
+        single=[spare(s) for s in range(33,43)]
+        sums={0:0}
+        best=0
+        cap=24*k//(1089-9*k)
+        for t in range(1,cap+1):
+            new={}
+            for i,z in sums.items():
+                for s,bill in enumerate(single,33):
+                    d,r=divmod(i+s,k)
+                    if d*((d-1)*k+2*r)<=9*t*(t-1):
+                        new[i+s]=max(new.get(i+s,0),z+bill)
+                        best=max(best,z+bill)
+            sums=new
+        must(best<=500*k-34000,k,best)
+        return Q(best,21)
+
+    @cache
+    def joint_caps(a):
+        # Keep the two cases for a large complete pair separate.
+        # Each case includes any number of components of zero value.
+        p=38 if a<135 else 32
+        d=(4470,4580,4730,4840,5000,6120,6350,6410,6640,6700,6940)[max(a-130,0)]
+        rate=-((3675-414*max(130,a))//50)
+        basic=[0]
+        few=[0]
+        many=[0]
+        for j in range(1,261):
+            common=min(rate*j//15,2*j*j//3,p*j+d)
+            simple=min(common,max(44*j,(j*j+3)//2))
+            outside=min(common,49*j,max(38*j,(j*j+3)//2))
+            basic.append(max([simple]+[basic[i]+basic[j-i] for i in range(1,j)]))
+            few.append(max([outside]+[few[i]+few[j-i] for i in range(1,j)]))
+            many.append(max([common,few[j]]+[many[i]+few[j-i] for i in range(1,j)]))
+        return [max(58*j,basic[j],many[j]) for j in range(261)]
+
+    def joint(n,a,raw):
+        Z,H=at_eighteen(n,a)
+        k=n-a
+        if a<133:
+            c=Q(10,21)
+            pay=secondary(k)
+            multiplier=0
+        else:
+            c=Q(22,119) if a<135 else Q(0)
+            multiplier=8*(Q(12,7)-c) if a<135 else 14
+            pay=multiplier*(raw+Q(n-4-2*(n%3==0),8)-Q(9,8)*k*(a-k+1))/9
+        possible=[(Z-(22+multiplier)*261,261)]
+        for j,maximum in enumerate(joint_caps(a)):
+            w=min(maximum,Z-4*j)
+            possible.append((w-(18+multiplier)*j+c*(Z-w-4*j),j))
+        amount,j=max(possible)
+        must(amount+pay<H,n,a,j,amount+pay,H)
+        COUNT['joint bounds']+=1
+        split_slack.append((H-amount-pay,n,a,j))
+
     def scaled(n,a):
         # Eliminate b separately using the two original price-nine bills.
         # The pure outsider count and the two kinds of omissions can differ.
@@ -213,6 +281,11 @@ def inspect_all(mesh=False,credit=False,scale=False):
         if n<237:raw-=Q(3*(q-8),2)
         if n<234:raw-=q-4
         if n<231:raw-=q-7
+        if n<225:
+            raw-=q-10
+            if a<=140:
+                joint(n,a,raw)
+                return
         U=k*(a-k+1)
         l=a*(a-1)-U
         rho=Q(3*a-(33 if a>=148 else 23),5) if n>=228 else Q(-((3675-414*a)//50),15)
@@ -222,7 +295,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
         omission=Q(9,8)-9/(rho+8)
         missing=Q(9,10)-27/(rho+8)
         must(omission>Q(1,16) and missing>0)
-        if a>(141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
+        if a>(140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155):
             must(remain<0,n,a)
             COUNT['large size payment']+=1
             return
@@ -260,9 +333,9 @@ def inspect_all(mesh=False,credit=False,scale=False):
         must(upper<H,n,a,upper,H)
         COUNT['direct bounds']+=1
 
-    for n in (range(225,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
-        start=80 if n<228 else 84 if n<231 else 86 if n<246 else 88 if scale else 90
-        upper=141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155
+    for n in (range(222,261) if scale else range(261,267) if credit else range(267,270) if mesh else range(270,282)):
+        start=77 if n<225 else 80 if n<228 else 84 if n<231 else 86 if n<246 else 88 if scale else 90
+        upper=140 if n<225 else 141 if n<228 else 142 if n<231 else 144 if n<234 else 146 if n<237 else 149 if n<243 else 150 if n<249 else 154 if n<252 else 153 if n<255 else 155
         picked=[r for r in rows if r[0]-1<=n<=r[1]]
         cases=Counter()
         raw=0
@@ -303,7 +376,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 p=Q(price,100)
                 actual=n*(n-1)-(n-4-(2 if n%3==0 else 0))*(((14 if n<234 else 17 if n<237 else 20 if n<240 else 23 if n<243 else 26 if n<249 else 29 if n<252 else 32 if n<255 else 35 if n<258 else 38 if n<264 else 41) if credit else 44)+Q(19,2)*p)+24*(11*(2+p/2)-7)/4-36*((n<243)+(n<240))
                 # Euler subtracts 24R in the price bound.
-                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(6588 if n<228 else 6678 if n<231 else 6768 if n<234 else 6165 if n<237 else 5544 if n<240 else 4941 if n<243 else 4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
+                need=nref**2-45*nref+266-p*Q(19*nref-142,2)-money+(6498 if n<225 else 6588 if n<228 else 6678 if n<231 else 6768 if n<234 else 6165 if n<237 else 5544 if n<240 else 4941 if n<243 else 4320 if n<246 else 4374 if n<249 else 3690 if n<252 else 2988 if n<255 else 2268 if n<258 else 1530 if scale else (1548 if n<264 else 783) if credit else 0)
                 must(actual-money>=need>0,n,row,need,actual-money)
                 demand.append(need)
                 tested=False
@@ -319,7 +392,7 @@ def inspect_all(mesh=False,credit=False,scale=False):
                 if not tested:zero+=1
             must(edge>=9 and area(edge,nref,u)<=0,n,prefix,edge)
         if scale:
-            for a in range(133 if n<228 else 136 if n<231 else 143 if n<246 else 148,161):
+            for a in range(120 if n<225 else 133 if n<228 else 136 if n<231 else 143 if n<246 else 148,161):
                 scaled(n,a)
                 for x in range(33,(43 if n<252 else 41) if a<=upper else 161):cases[a,x]+=1
         elif mesh:

@@ -13,7 +13,7 @@ set_option maxHeartbeats 320000000
 set_option maxRecDepth 64000
 
 def refN (n : Int) : Int := if n ≤ 263 then 262 else 265
-def off (n : Int) : Int := if n ≤ 239 then 24 else if n ≤ 242 then 21 else if n ≤ 248 then 18 else if n ≤ 251 then 15 else if n ≤ 254 then 12 else if n ≤ 257 then 9 else if n ≤ 263 then 6 else 3
+def off (n : Int) : Int := if n ≤ 236 then 27 else if n ≤ 239 then 24 else if n ≤ 242 then 21 else if n ≤ 248 then 18 else if n ≤ 251 then 15 else if n ≤ 254 then 12 else if n ≤ 257 then 9 else if n ≤ 263 then 6 else 3
 def correction (n : Int) : Int := if n ≤ 239 then 72 else if n ≤ 242 then 36 else 0
 def gain (n : Int) := off n * (n-4) - correction n
 def H18 (n : Int) := OrchardMesh.H18 n + off n*(n-4-delta n) - correction n

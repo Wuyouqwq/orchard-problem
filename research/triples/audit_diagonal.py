@@ -1,4 +1,4 @@
-"""Independent overlap and population calculations for 237 through 239.
+"""Independent overlap and population calculations for 234 through 239.
 
 Enumerate the numerical populations, and combine all class sizes by
 dynamic programming, independently of the two affine bounds in Lean.
@@ -25,7 +25,7 @@ def cycle_rate():
 
 @cache
 def populations(m,y,d,tight):
-    limit=160 if tight else 166
+    limit=(159 if tight else 165) if m<177 else (160 if tight else 166)
     partial,two,length=other_models(m)
     partial=max(partial,(3*(limit-8)**2+3)//4)
     for p in range(6,m-11):
@@ -50,14 +50,14 @@ def populations(m,y,d,tight):
 def diagonal(n,k,x,d,g):
     m=n-k
     y=m-x
-    tight=177<=m<=184 and 53<=y<=69 and m*m-4*d>768 and m-2*y>=39
-    check(175<=m<=188 and 50<=k<=63 and 47<=y<=81 and m-2*y>=26)
+    tight=(176 if n<237 else 177)<=m<=184 and 53<=y<=69 and m*m-4*d>768 and m-2*y>=39
+    check(174<=m<=188 and 50<=k<=63 and 47<=y<=81 and m-2*y>=26)
     check(m*m-4*d>600 and x>82)
     # The first loss gap forces all powers of the step of a very
     # long run to have low loss. A translate off its coset could
     # cover at most twice the number of outsiders.
     low=79 if tight else 82
-    limit=160 if tight else 166
+    limit=(159 if tight else 165) if m<177 else (160 if tight else 166)
     check(all(i*(m-i)>d for i in range(low+1,m-low)))
     check(low+m-limit<m-low and 2*(m-limit-1)<y)
     # Full orbits, using the actual overlap and actual outlier bound.
@@ -88,7 +88,8 @@ def diagonal(n,k,x,d,g):
     E=2*(q-4)
     # Maximize g+v over all allowed integer g and v at S=T.
     gv=max(i+min((E-i)//2,T-H) for i in range(min(E,T-U)+1))
-    left=91*q-664-m*k-Q(9*T-gv,8)
+    price=Q(179*q,2)-652 if n<237 else 91*q-664
+    left=price-m*k-Q(9*T-gv,8)
     check(0<=left//9<=278)
     # Increasing S by one reduces the available amount by >= 7/8.
     # One unit left over pays for at most 10/3 directions.

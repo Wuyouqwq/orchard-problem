@@ -558,6 +558,108 @@ def ring_costs(H,cover):
             count['split opposite ring masks']+=1
 
 
+def short_prices(H,cover):
+    # Independent accounting in the sum of the two systems.
+    # Test distances in the G run, then all patterns of missing
+    # exterior slots. These are costs, not realizations.
+    run=H if cover else H-2
+    q=run/2
+    s=(run-3)/4
+    half=(q-s)/2
+    old=Q(1,2) if cover else Q(3)
+    credit=Q(3,2) if cover else Q(6)
+    for distance in (1,2):
+        for earlier in range(1,distance+1):
+            charge=(earlier+1 if cover else 3*(earlier-1))
+            need(credit+charge+old*(earlier<distance)<=run)
+            count['rejection distances']+=1
+    for active,second in product((0,1),repeat=2):
+        funds=run if active else 4*half
+        if second:funds+=run-(4 if cover else 6)
+        need(funds>=credit+second*old)
+        count['rejection with other end']+=1
+    reserve=0 if cover else 3
+    def isolated(arrivals,possible):
+        return reserve*possible+arrivals*(half-credit/2)
+    per=(H-2)/2
+    regular=3+4*per+cover+q+2*half-(s if cover else Q(3,2))
+    R=regular-(Q(1,2) if cover else Q(3,2))
+    beta=Q(3) if cover else 2*half+Q(15,2)
+    base=3+3*per+2*half
+    h=base-(3+2*per+q)
+    gain=base-3-per-max(isolated(j,True) for j in range(3))
+    def split(e,b,linked):
+        add=Q(3,2) if linked and not cover else 0
+        return 3+3*per+cover+isolated(e,not linked)+(half if b else q)+add
+    def lost_middle(l,r):
+        return q-max(isolated(l,fr)+isolated(r,fl)
+                     for fl,fr in product((0,1),repeat=2) if not (fl and fr))
+    for word0 in product((0,1),repeat=7):
+        word=(1,)+word0+(1,)
+        if all(word):continue
+        blocks=[word[i:i+3] for i in range(0,8,2)]
+        sizes=list(map(sum,blocks))
+        losses=(base-3,gain,h,0)
+        bad=[i for i,n in enumerate(sizes) if n<3]
+        needed=beta+regular-R-sum(losses[n] for n in sizes)
+        count['short full opposite']+=1
+        if needed>0:
+            need(min(sizes)==2)
+            if len(bad)==1:
+                need(blocks[bad[0]]==(1,0,1))
+                need(needed<=q-2*isolated(1,False)+2*s)
+                need(needed<=lost_middle(1,1)+2*s+(0 if cover else Q(3,2)))
+            else:
+                # Take exposed ends only. A shared missing flank
+                # cannot propose to the pair facing the full side.
+                paid=0
+                for i in bad:
+                    l,r=int(i-1 not in bad),int(i+1 not in bad)
+                    if l+r==0:continue
+                    paid+=q-half if blocks[i][1] else lost_middle(l,r)
+                need(paid>=needed,word,paid,needed)
+        a,d,f,z=sizes
+        if min(a,z)<2:continue
+        e,b=int(a==3),int(z==3)
+        for linked in (0,1):
+            total=split(e,b,linked)+beta-sum(losses[n] for n in sizes)
+            if total>R:
+                if not e:
+                    need(d==f==3 and blocks[0]==(1,0,1))
+                    need(total-2*s<=R and (linked or total-reserve<=R))
+                elif d==f==3:
+                    need(not b and blocks[-1]==(1,0,1))
+                    need(total-2*s-lost_middle(1,0)<=R)
+                elif z==2 and d==3:
+                    need(f==2)
+                    if word[6]:
+                        extra=2*q-isolated(1,True)-isolated(0,True)
+                    else:extra=q-2*half
+                    need(total-extra<=R)
+                else:need(sorted([d,f])==[2,3] and total-2*s<=R)
+            count['short split opposite']+=1
+    # Two separated letters can each have two arrivals if opposite,
+    # and at most one otherwise. Consecutive letters have no z term.
+    top=max(3+2*per+cover+isolated(l,True)+isolated(r,True)
+            for l,r in product(range(3),repeat=2))
+    c=Q(9,4)+(0 if cover else half)
+    for full in product((0,1),repeat=4):
+        if all(full):continue
+        total=0
+        for i in range(4):
+            if full[i]:
+                total+=regular
+                continue
+            l,r=full[i-1],full[(i+1)%4]
+            options=[top,base-h+c,3+2*c]
+            if l+r<2:options.append(base+c)
+            for e,b,linked in product((0,1),repeat=3):
+                if (e>=l and b>=r) or (e>=r and b>=l):options.append(split(e,b,linked))
+            total+=max(options)
+        need(total<=4*R)
+        count['short regular corners']+=1
+
+
 def paired_faces(boost=0,middle=False):
     # Count requests and sectors with the prices scaled by 16.
     fee=13+2*boost
@@ -608,6 +710,8 @@ if __name__=='__main__':
     middle_flags()
     ring_costs(Q(9,2),True)
     for h in [Q(11),Q(31,2)]:ring_costs(h,False)
+    short_prices(Q(9,2),True)
+    for h in [Q(11),Q(31,2)]:short_prices(h,False)
     paired_faces(1,True)
     linked_ends(Q(9,2),True,True)
     linked_ends(Q(9,2),True)

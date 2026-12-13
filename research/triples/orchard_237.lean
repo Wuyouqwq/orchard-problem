@@ -11,12 +11,12 @@ def Input237 (n : Int) : Prop :=
     Every size at least 240 keeps the preceding alternatives. -/
 theorem exclude_from_237 (n : Int) (hn : 237 ≤ n) : ¬ Input237 n := by
   rintro (h|⟨hi,h⟩)
-  case inr => exact OrchardDiagonal.exclude_large n hn hi h
+  case inr => exact OrchardDiagonal.exclude_large n (by omega) hi h
   by_cases old : 240 ≤ n
   · exact exclude_from_240 _ old h
   unfold Input at h
   rw [ite_eq_left (by omega)] at h
-  exact first_exclusion n hn (by omega) h
+  exact first_exclusion n (by omega) (by omega) h
 
 theorem conditional_upper_237 (n triples : Int) (hn : 237 ≤ n)
     (reduction : n*(n-3)/6+1 < triples → Input237 n) :

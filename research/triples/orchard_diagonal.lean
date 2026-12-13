@@ -112,8 +112,8 @@ def window (tight : Bool) (m : Int) : Bool :=
     let z := B tight m-j
     decide (3*limit tight m j-90*j+max 0 (2*z*z-90*z) ≤ 3*gamma tight m))
 
-theorem narrow_checked : (numbers 177 184).all (window true) = true := by decide +kernel
-theorem wide_checked : (numbers 175 188).all (window false) = true := by decide +kernel
+theorem narrow_checked : (numbers 176 184).all (window true) = true := by decide +kernel
+theorem wide_checked : (numbers 174 188).all (window false) = true := by decide +kernel
 
 theorem combine {tight : Bool} {m b M : Int} (h : Window tight m b M)
     (hw : window tight m = true) (hsmall : b ≤ B tight m) :
@@ -142,25 +142,28 @@ theorem combine {tight : Bool} {m b M : Int} (h : Window tight m b M)
 def lower (m k x : Int) :=
   max ((x-2)*(m-x)) (k*(m-k+1)+max 0 ((x-2*k-2)*(m-x)))
 
+def bill (n : Int) : Int :=
+  if n ≤ 236 then 179*(n-bonus n)-1304 else 182*(n-bonus n)-1328
+
 def budget (n k x : Int) : Int :=
   let m := n-k
   let t := lower m k x
   let q := n-bonus n
-  let c := 8*(91*q-664)-8*(m*k)
+  let c := 4*bill n-8*(m*k)
   let u := k*(m-k+1)
   min (10*(c+q-4)-5*u-85*t) (10*(c-7*t-u-(x-2)*(m-x)))
 
 def tight (n k x : Int) : Bool :=
   let m := n-k
   let y := m-x
-  decide (177 ≤ m ∧ m ≤ 184 ∧ 53 ≤ y ∧ y ≤ 69 ∧
+  decide (176 ≤ m ∧ m ≤ 184 ∧ 53 ≤ y ∧ y ≤ 69 ∧ (n ≤ 236 ∨ 177 ≤ m) ∧
      4*cap n k+768 < m*m ∧ 39 ≤ m-2*y)
 
 def Account (n k x : Int) : Prop :=
   let m := n-k
   let U := k*(m-k+1)
   ∃ S g z J b v L M : Int, U+g ≤ S ∧ 0 ≤ g ∧ g+2*z ≤ E n ∧
-    J ≤ 91*(n-bonus n)-664 ∧
+    2*J ≤ bill n ∧
     40*m*k+45*S+360*b+36*v ≤ 40*J+5*(g+z) ∧
     (x-2)*(m-x) ≤ S-z ∧ 0 ≤ z ∧ (x-2*k-2)*(m-x) ≤ g ∧
     0 ≤ v ∧ m*(m-1) ≤ L+S ∧ L ≤ M+8*b+3*v ∧ Window (tight n k x) m b M
@@ -168,7 +171,7 @@ def Account (n k x : Int) : Prop :=
 def rangeOK (n k x : Int) : Bool :=
   let m := n-k
   let y := m-x
-  decide (175 ≤ m ∧ m ≤ 188 ∧ 50 ≤ k ∧ k ≤ 63 ∧ 47 ≤ y ∧ y ≤ 81 ∧
+  decide (174 ≤ m ∧ m ≤ 188 ∧ 50 ≤ k ∧ k ≤ 63 ∧ 47 ≤ y ∧ y ≤ 81 ∧
     max (2*y) (m-(y+1)/2) ≤ 164 ∧ 26 ≤ m-2*y ∧ 82 < x ∧
     4*cap n k+600 < m*m ∧ cap n k < 83*(m-83) ∧
     (tight n k x = true → cap n k < 80*(m-80)))
@@ -202,7 +205,7 @@ theorem exclude (n k x : Int) (hr : rangeOK n k x = true) (ht : costOK n k x = t
   have h₄ := combine h hw (by omega)
   cases he : tight n k x <;> rw [he] at h₄ ha hq <;> simp only [rate, Bool.false_eq_true, ↓reduceIte] at h₄ ha <;> omega
 
-def M (n k : Int) := min (135-k) ((n-k-9)/2)
+def M (n k : Int) := min ((if n ≤ 236 then 132 else 135)-k) ((n-k-9)/2)
 def retained (n k s : Int) := cap n k-2*s*(n-k-2*s)
 def rad (n k s : Int) :=
   let u := n-k-s
@@ -217,7 +220,7 @@ def scan (n k : Int) : Bool :=
   let m := n-k
   let d := cap n k
   let g := omitted n k
-  decide (175 ≤ m ∧ 34 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
+  decide (174 ≤ m ∧ 31 ≤ k ∧ k ≤ 63 ∧ d < (m-6)*(m-12) ∧
       0 ≤ g ∧ g < 7*(m-8-d/m-k-1) ∧ 0 < M n k ∧ 2*M n k < m-8) &&
     (numbers 0 6).all (endpoints n k) &&
     (numbers (M n k+1) (m-9)).all (fun x =>
@@ -229,10 +232,10 @@ def test (n k : Int) : Bool :=
   decide (204 ≤ m ∧ 1 ≤ k ∧ 64*(k+4) ≤ 15*(m-4)) ||
     decide (bound n k < minimum n k) || scan n k
 
-theorem checked : (numbers 237 239).all (fun n =>
+theorem checked : (numbers 234 239).all (fun n =>
     (numbers 4 (n-161)).all (test n)) = true := by decide +kernel
 
-theorem classify (n k d g : Int) (hl : 237 ≤ n) (hu : n ≤ 239)
+theorem classify (n k d g : Int) (hl : 234 ≤ n) (hu : n ≤ 239)
     (hk : 1 ≤ k) (hm : 161 ≤ n-k) (h : 4 ≤ k → Cover n k d g) :
     Small (n-k) k ∨ (scan n k = true ∧ d ≤ cap n k ∧ g ≤ omitted n k) := by
   by_cases small : k ≤ 3
@@ -308,7 +311,7 @@ def Large (n : Int) : Prop :=
      (∃ s r : Int, 0 ≤ s ∧ 0 ≤ r ∧ s*(n-k-8-d/(n-k)-k-1) ≤ g ∧
       Energy (n-k-s) r (M n k) (d-2*s*(n-k-2*s)) ∧ margin (n-k-s) (k+s) r ≤ 0))
 
-theorem exclude_large (n : Int) (lo : 237 ≤ n) (hi : n ≤ 239) : ¬ Large n := by
+theorem exclude_large (n : Int) (lo : 234 ≤ n) (hi : n ≤ 239) : ¬ Large n := by
   rintro ⟨k,d,g,hk,hm,hn,hc,alt⟩
   rcases classify n k d g lo hi hk hm hc with short|⟨ht,hd,hg⟩
   · exact hn short

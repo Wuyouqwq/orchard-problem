@@ -295,8 +295,7 @@ $239k+10200\le70m$, $k\ge1$, with the stated restoration assumptions.
 They include `RestoredCounts` and `SpectrumCounts`. The latter fixes the
 actual defect relation on the retained set. `ProjectiveCubic.restore_counts`
 derives both inputs, so `spectral_cubic_upper` only requires the cubic
-and the size condition. The
-separate angular cases at 75–89 need further projection and order data.
+and the size condition. The angular argument at 75–89 uses the projection proved below.
 
 ### Short arcs at 75–89
 
@@ -362,7 +361,7 @@ now gives the complete integer pattern. The [real theorem](../../Orchard/ArcUppe
 applies to every designated size pair under `ArcProjection`. For
 larger smooth sets the quarter theorem supplies the upper bound.
 
-### What projection still requires
+### The ordered-path interface
 
 For a fixed completion-closed coset $P$ and an exterior original $E$,
 mark each line through $E$ containing at least two distinct smooth
@@ -393,8 +392,8 @@ gaps of cost $i$. The [pencil list](../../Orchard/GridCode.lean)
 and [global count](../../Orchard/GridTotal.lean) convert these
 inequalities to the existing integer tests. Thus
 `ProjectiveCubic.large_grid_upper` consumes geometric information
-at individual exterior points. Neither remaining geometric hypothesis
-is taken for granted in the unconditional continuous theorem.
+at individual exterior points. The next proof supplies the needed numerical
+bound directly for every exterior original.
 
 ### A finite-grid alternative by mean values
 
@@ -418,6 +417,28 @@ in the open gap at which the ratio equals the ratio of the jumps.
 [The test polynomial](../../Orchard/PencilRatio.lean) is nonzero and
 has degree at most six. Disjoint open gaps give distinct directions.
 [Summing the costs](../../Orchard/PencilTotal.lean) applies this estimate
-to a walk equipped with these data. A full application to an arbitrary
-real cubic still needs the global projection intervals, path construction
-and multiplicities at the exceptional directions.
+to a walk equipped with these data. [The ordered roots](../../Orchard/PencilChains.lean)
+give at most three chains. [Joining the marks](../../Orchard/PencilConnection.lean)
+uses primitives continuous at the limiting sites. [Site packing](../../Orchard/PencilPacking.lean)
+and [the chart count](../../Orchard/PencilChartTotal.lean) cover the
+endpoints and multiplicities.
+
+For a finite completion-closed grid $P$, let $d$ count directions
+from an exterior point off the cubic that meet two distinct sites.
+For every integer $t\ge2$ [the resulting bound](../../Orchard/PencilBound.lean)
+is
+
+$$2td\le |P|+6t-3+t(t-1)(t-2).$$
+
+Taking $t=5$ gives $10d\le |P|+87$. One can round down at each
+exterior point before summing. The [angular theorem](../../Orchard/PencilProjection.lean)
+`Orchard.angular_cubic_upper` uses the real projection, group and
+character inequalities. It assumes a full cubic with no line component,
+$75\le n\le89$, and $m$ at least [the listed start](../../research/triples/orchard_fibre_bound.lean).
+
+| $n$ | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Minimum $m$ | 61 | 60 | 62 | 62 | 64 | 63 | 67 | 66 | 68 | 70 | 70 | 72 | 73 | 74 | 74 |
+
+These thresholds count smooth originals. The result leaves the
+smaller smooth populations open at each size.

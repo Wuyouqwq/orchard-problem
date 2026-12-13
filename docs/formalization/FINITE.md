@@ -178,10 +178,12 @@ is $(19191-18336-672)/16=183/16$ at $(75,58)$.
 **F-ARC.** At 75–89 give [`Frame.Pattern`](../../research/triples/orchard_fibre.lean)
 once [`Ready`](../../research/triples/orchard_fibre_bound.lean) is known.
 The latter contains a conditional spectrum estimate for `Marked` data.
-Construct actual subgroup, projection gaps and defect data, then prove the
-character and common-partner alternatives leading to the endpoint or interior
-inequalities. The projection allowance changes from 87 to 90 at 80.
-Check the exceptional stabilizer at $(76,60)$ in the [angular argument](../../research/triples/fibres-75.md).
+The [real projection](../../Orchard/PencilProjection.lean) now supplies
+the required estimate from [the pencil proof](../../research/triples/pencil-mean.md).
+It gives a uniform allowance of 87, also sufficient where the numerical
+argument permits 90. The [angular proof](SMOOTH.md#short-arcs-at-7589)
+includes the exceptional size pair $(76,60)$. Its population requirement
+leaves the other real branches at these sizes open.
 
 ### F-BOOK · A shorter certificate for the ten nonzero-length rows
 

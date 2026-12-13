@@ -4,12 +4,12 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
-**Lean proves the exact real-plane maximum for every integer `n ≥ 1,198`.**
-[The joint counting argument](docs/formalization/WHOLE.md) counts real
+**Lean proves the exact real-plane maximum for every integer `n ≥ 1,107`.**
+[The quadrilateral argument](docs/formalization/QUADRILATERALS.md) counts real
 chambers, builds ordered strips and forces a large cubic. Its
-[maximum theorem](Orchard/SideUpper.lean) has only the size hypothesis.
+[maximum theorem](Orchard/QuadUpper.lean) has only the size hypothesis.
 [The least threshold](Orchard/Threshold.lean) lies between 20 and
-1,198. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+1,107. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
 explains the common construction of the paths.
 
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every
@@ -21,7 +21,8 @@ prove the residue budget for every real violation. For 20-point sets
 retaining at least 16 points of a projective image of the 19-point
 example, Lean gives an exact maximum of 55. For arbitrary sets the
 [ordinary matching argument](Orchard/KMGraphBound.lean) gives upper
-bounds of 47 at 18 points and 59 at 20 points.
+bounds of 47 at 18 points and 59 at 20 points. The [odd case](Orchard/OddHalf.lean)
+gives 52 to 53 at 19 points together with the construction.
 
 The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
 chambers and sides, with an exact Melchior error for noncollinear sets.
@@ -40,6 +41,10 @@ or if `m ≥ 161` and `64(k + 4) ≤ 15(m − 4)`. The
 finite losses and exterior lines. These conditions concern the chosen
 cubic. [Restoring a closed coset](Orchard/RestoreUpper.lean) also proves the
 upper bound for `m ≥ 70` and `m ≥ 4k + 14`, or for `70m ≥ 239k + 10200`.
+
+At sizes 75–89 [the angular theorem](Orchard/PencilProjection.lean) uses
+only the degree, absence of a line component and the specified minimum
+smooth population. For instance, 61 smooth originals suffice at size 75.
 
 Run `python -B scripts/verify_real.py --cache`
 with Lean 4.36.0 and Lake to build and inspect the declarations.
@@ -132,7 +137,7 @@ The working proof derives exact values for 17, 18, and 19 points by excluding co
 | 19 | `t3(19) = 52` | 53 and 54 |
 | 20 | `57 <= t3(20) <= 58` | 59 and 60 |
 
-At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResult.lean) suffices to certify the lower limit of 20 on a continuous threshold. The upper bound at 19 still depends on the working proof.
+At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResult.lean) suffices to certify the lower limit of 20 on a continuous threshold. The exclusion of 53 at 19 still depends on the working proof.
 
 ## Repository Layout
 

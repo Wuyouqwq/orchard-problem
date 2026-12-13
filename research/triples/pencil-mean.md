@@ -71,21 +71,32 @@ $$
 $$
 Such a mark is the end of just one positive interval.
 
-Choose the missing direction of the chart as follows.
+Begin with a chart omitting an unmarked direction. If the
+discriminant is positive everywhere in this chart, use one interval.
+Otherwise choose a finite parameter $v_0$ with nonpositive
+discriminant. If this is a marked zero, replace it by a nearby
+negative direction, which exists by the simple-zero observation.
+Now omit this unmarked direction by replacing $(U,V)$ with
+$(V,U+v_0V)$. The coefficient of degree six in the new discriminant
+is the old $\Delta(v_0)$, so it is nonpositive.
 
-* If $\Delta$ is negative somewhere, omit a negative direction.
-  Every positive interval is bounded and there are at most three.
-  Each uses two zeros with multiplicity, since a shared endpoint has
-  multiplicity at least two.
-* If $\Delta$ is nonnegative and has a zero, omit a zero. It is
-  unmarked by the simple-zero observation. The resulting polynomial
-  has degree below six, and its nonnegativity on the real line gives
-  degree at most four. There are at most two distinct finite zeros.
-* If $\Delta>0$ everywhere, omit an unmarked direction and use one
-  interval.
+Join consecutive marks whenever $\Delta$ is positive throughout
+the open gap. There can be at most two failed joins. Indeed three
+failures give three ordered nonpositive samples in open gaps.
+Choose a positive sample on either side of these and in each of
+the two intervening intervals. Each choice is possible because
+there is a mark in the required open interval and every mark has
+positive values arbitrarily nearby. For a positive $\varepsilon$
+smaller than the four positive samples, $\Delta-\varepsilon$
+has six distinct real zeros by the intermediate value theorem.
+Its degree must be six, so its leading coefficient is negative.
+After the last positive sample it must cross zero once more, a
+contradiction. This also handles nonpositive samples at which
+the discriminant only touches zero.
 
-In each case use just the subinterval from first to last mark of
-each occupied interval. A single mark needs no gap.
+Thus the joined marks form at most three occupied intervals,
+including singleton intervals. A mark joining to its neighbours
+on both sides has positive discriminant.
 
 ## A common unit of length
 
@@ -117,12 +128,32 @@ hence finite. The real smooth group is infinite. The two secant
 formulas are regular locally for this choice, proving preservation
 of $\omega$ at $x$.
 
+For local coordinates fix a smooth point represented by $B$,
+a tangent direction $U$ and a transverse direction $W$. Write
+$d(X)=\det(X,U,W)$, $c=d(B)\,D F(B,W)$ and use the coordinate
+$$
+  L(X)=c\,\det(B,X,W)/d(X).
+$$
+It is injective near $B$. Indeed, for two nearby representatives
+$X,Y$ with the same coordinate, put $b=\det(X,U,Y)$. Then
+$d(X)Y=d(Y)X+bW$. Substituting in the cubic and factoring out $b$
+leaves a coefficient tending to $d(B)^2 D F(B,W)\ne0$, so $b=0$.
+The derivative of $L$ along a path is its intrinsic velocity times
+$$
+  A(X)=c\,d(B)\,D F(X,W)/d(X)^2,
+$$
+which is positive near $B$. If two unit speed paths start
+together, their local coordinates increase strictly. Composing
+one with the inverse of the other gives derivative one on the
+common range because the velocities agree at equal positions.
+This gives local uniqueness, including a starting endpoint with
+only one-sided continuity.
+
 The nonempty grid $H$ is a coset. Translation by the difference of
 any two sites preserves $H$. Each simple oriented arc with endpoints
 in $H$ and no other site in its interior has the same absolute
 $\omega$-length, say $\delta$. Indeed orient two such arcs
-positively and translate their initial sites to agree. Integration
-of $\omega$ gives a local increasing coordinate, so the two arcs
+positively and translate their initial sites to agree. The two arcs
 parametrized by positive length agree near the start. They agree up
 to the shorter length by local uniqueness and continuity. If one
 continued farther it would have an interior site. This comparison
@@ -132,12 +163,24 @@ actually traversed between marks need to be compared.
 ## Velocities in a gap
 
 On a positive interval write $s_1<s_2<s_3$ for the three depressed
-roots. They vary smoothly in its interior, and extend continuously
-to the limiting marks. Their paths have disjoint interiors since
+roots. To construct them up to the limiting marks, put $R=\sqrt P$,
+which is positive even at a marked double root. The function
+$u\mapsto 3u-u^3$ increases strictly from $-2$ to $2$ on $[-1,1]$.
+Apply its continuous inverse to $Q/R^3$ and multiply by $R$ to
+obtain $s_2$. The other roots are
+$(-s_2\pm\sqrt{12P-3s_2^2})/2$. These formulas are continuous
+through a marked tangency. Subtracting two cubic equations and
+dividing by the difference of their parameters gives
+differentiability wherever the root is simple.
+The three paths have disjoint interiors since
 the direction is single-valued at every site. At a simple tangency
 the two merging paths have opposite signs of $\omega$. The arc
-lengths to the endpoint are finite since the paths there are pieces
-of the smooth real curve in a local regular coordinate.
+lengths to the endpoint are finite. In fact, near a smooth endpoint
+the factor $A$ above has a positive lower bound $m$. For any two
+interior parameters sufficiently near it, Cauchy's mean value
+theorem bounds the difference of a primitive of the intrinsic
+velocity by the absolute difference of the $L$ coordinates divided
+by $m$. Continuity of $L$ gives a Cauchy limit of the primitive.
 
 Along the branch $X_i=U+vV+x_i(v)E$ the numerator
 $\det(X_i,\dot X_i,E)$ is $\det(U,V,E)$. Differentiating in $x$
@@ -183,12 +226,16 @@ most $3(j-1)$ gaps have cost $j=a+b$.
 
 ## The site budget
 
-For $r\le3$ occupied intervals the number of gaps is $T-r$. For
-each gap count the three half-open paths, including the starting
-sites and excluding the final sites. Add the three final sites of
-each occupied interval. The total with multiplicity is
-$2\sum j+3r$. Coincidences occur only at the ends of the intervals
-and lose at most two sites per interval. Hence $2\sum j+r\le h$.
+For $r\le3$ occupied intervals the number of gaps is $T-r$. In a
+gap of cost $j=a+b$ the three open paths contain $a-1$, $b-1$ and
+$j-1$ sites respectively. These site sets are pairwise disjoint,
+including across different gaps. Each marked direction contributes
+at least one site plus one for each adjacent gap, because a mark
+with two neighbours has three distinct roots. Thus the occupied
+sites number at least
+$$
+  2\sum j-3(T-r)+T+2(T-r)=2\sum j+r.
+$$
 
 Raising all costs below $t$ to $t$ adds at most
 $3\sum_{j=2}^{t-1}(j-1)(t-j)=t(t-1)(t-2)/2$. Combining gives
@@ -198,20 +245,40 @@ $$
 
 ## Lean status
 
-The real polynomial supplied by any pencil chart, the affine
-change of root variable and the exclusion of affine roots are in
-[PencilAxes](../../Orchard/PencilAxes.lean) and
-[PencilPolynomial](../../Orchard/PencilPolynomial.lean).
-[PencilRatio](../../Orchard/PencilRatio.lean) proves the nonzero
-sextic and the two root counts.
-[PencilMeans](../../Orchard/PencilMeans.lean) uses Cauchy's
-theorem and the root-difference identity.
-[PencilGaps](../../Orchard/PencilGaps.lean) counts disjoint gaps,
-and [PencilTotal](../../Orchard/PencilTotal.lean) gives the finite
-grid estimate for all thresholds. The separate half-open site
-count is proved in [GridPacking](../../Orchard/GridPacking.lean).
+The real finite-grid inequality is
+`Orchard.ProjectiveCubic.GridClosed.pencil_bound` in
+[PencilBound](../../Orchard/PencilBound.lean). The same module
+contains `pencil_five` and the rounded sum over exterior points.
+[PencilProjection](../../Orchard/PencilProjection.lean) supplies
+the full list of costs to the angular proof. Its
+`Orchard.angular_cubic_upper` uses the smooth-point lower threshold
+`OrchardFibre.start` for $75\le n\le89$ and the full-degree and
+no-line hypotheses on the real cubic.
 
-The passage from a real curve to the ordered paths, differential
-coordinates and uniform site lengths still requires Lean proofs.
-The reduction to disjoint gaps keeps these obligations distinct from
-the translated-intersection problem for general rank spacings.
+The proof has four main parts.
+
+* [PencilAxes](../../Orchard/PencilAxes.lean),
+  [PencilMiddle](../../Orchard/PencilMiddle.lean) and
+  [PencilContinuity](../../Orchard/PencilContinuity.lean) construct
+  the real pencil and its ordered roots.
+  [PencilCut](../../Orchard/PencilCut.lean) chooses a chart and
+  [PencilChains](../../Orchard/PencilChains.lean) proves the
+  three-interval bound by horizontal crossings.
+* [PencilTranslation](../../Orchard/PencilTranslation.lean) proves
+  translation invariance of the differential.
+  [PencilUnit](../../Orchard/PencilUnit.lean) proves local and global
+  uniqueness and [PencilSiteCount](../../Orchard/PencilSiteCount.lean)
+  gives a common spacing.
+  [PencilPrimitive](../../Orchard/PencilPrimitive.lean) constructs
+  primitives continuous up to the limiting sites.
+* [PencilConnection](../../Orchard/PencilConnection.lean) applies
+  these results to joined marks.
+  [PencilMeans](../../Orchard/PencilMeans.lean) and
+  [PencilRatio](../../Orchard/PencilRatio.lean) give the Cauchy
+  witness and the sextic and cubic root counts.
+* [PencilPacking](../../Orchard/PencilPacking.lean) counts the
+  marked and interior sites.
+  [PencilChartTotal](../../Orchard/PencilChartTotal.lean) combines
+  the budget with the split counts and
+  [PencilDirection](../../Orchard/PencilDirection.lean) covers the
+  affine chords, including chords through a site at infinity.

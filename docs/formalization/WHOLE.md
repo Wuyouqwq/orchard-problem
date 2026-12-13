@@ -2,6 +2,8 @@
 
 [Status](STATUS.md) · [Dependencies](PROOF_MAP.md) · [Preceding count](CROSSINGS.md)
 
+The [quadrilateral and population bounds](QUADRILATERALS.md) extend this result to 1,107.
+
 The [entry](../../Orchard/SideUpper.lean) proves
 `Orchard.maximum_from_1198 (n : ℕ) (hn : 1198 ≤ n) : Orchard.Maximum n`.
 Here `Maximum` says that the formula is the greatest attainable

@@ -284,3 +284,46 @@ with $s$ ordinary events of which $q'$ start at odd positions satisfies
 $m+3q'\le2s$. See [the adjacent comparison](../../Orchard/WiringGain.lean)
 and [the induction on the schedule](../../Orchard/WiringBudget.lean).
 The two sectors need the same chart and the same points.
+
+## Odd sets and blocked arcs
+
+Write $n=2m+3$ with $m\ge3$. Assume there are no lines of multiplicity
+four or more. Then [the strict odd bound](../../Orchard/OddHalf.lean)
+gives $t_2\ge m+2$. Here is the argument.
+
+An isolated original has no incident defect pair. If three such points
+are collinear, send their common line to infinity. On the remaining
+$2m$ points, the three directions give doubled coordinates $X,Y,X+Y$.
+[The three open sectors](../../Orchard/WiringThird.lean) are disjoint.
+Each uses at least $\lceil m/2\rceil$ ordinary lines. If $t_2\le m+1$,
+the isolated originals must therefore form [an arc](../../Orchard/IsolatedArc.lean),
+a set with no three collinear. The pencil through one of them has at
+most $m+1$ directions, so there are at most $m+2$ isolated originals.
+Parity gives positive ordinary degree at least two for each remaining
+point. Thus there must be exactly $m+2$ isolated originals.
+
+Let $I$ be this arc and $B=S\setminus I$. Every pair of arc points
+has a unique third point in $B$. For each $p\in I$, the map sending
+$q\in I\setminus\{p\}$ to that blocker is a bijection onto $B$.
+[Each blocker](../../Orchard/Blocking.lean) pairs all of $I$. The
+[product of the signed ratios](../../Orchard/BlockingWeights.lean)
+at each pencil gives nonzero weights $w_p$ such that
+$w_p L(p)+w_q L(q)=0$ for a pair blocked by $b$ and any affine
+linear form $L$ vanishing at $b$.
+
+Choose an odd $d<|B|$ with $2d\ge |B|$, possible for $|B|\ge4$.
+The polynomial $\sum_{p\in I}(w_p L(p))^d$ in the coefficients of
+$L$ vanishes on the $|B|$ distinct planes $L(b)=0$. By
+[interpolation](../../Orchard/Moments.lean) it is identically zero.
+Fix any $p$. Pair off the other arc points and take one linear
+form per pair vanishing on that pair and nonzero at $p$. A singleton
+can be removed by one more form. [Successive coefficient identities](../../Orchard/BlockingMoments.lean)
+lower the degree and multiply the weights by these forms, isolating
+the nonzero weight at $p$. This is a contradiction.
+
+The actual small-size reductions handle high lines separately. The
+resulting real upper bounds at 19, 21 and 23 are 53, 66 and 80.
+At 19 an example attains 52. A candidate at 53 has exactly twelve
+ordinary lines, no high lines and at least seven isolated originals.
+At size 17 a candidate at 42 has seven or eight isolated originals,
+forming an arc.

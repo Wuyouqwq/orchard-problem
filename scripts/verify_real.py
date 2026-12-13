@@ -197,6 +197,27 @@ THEOREMS = (
     "Wiring.ordinary_separation",
     "Small.bounded_18",
     "Small.bounded_20",
+    "upper_from_1107",
+    "maximum_from_1107",
+    "least_le_1107",
+    "maximum_from_1147",
+    "Violates.quad_charge",
+    "RealRows.System.population94",
+    "RealRows.ArrangementRuns.support_three",
+    "RealRows.ArrangementRuns.exterior_rows",
+    "Dual.RimAt.conflict",
+    "Dual.bank_joint",
+    "Dual.quad_credit",
+    "Dual.hot_credit",
+    "angular_cubic_upper",
+    "ProjectiveCubic.pencil_projection",
+    "ProjectiveCubic.GridClosed.pencil_five",
+    "Small.upper_19_53",
+    "Small.upper_21_66",
+    "Small.upper_23_80",
+    "Small.ordinary_half_odd_strict",
+    "Small.Blocking.impossible",
+    "Small.remaining_19",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -209,6 +230,7 @@ DEFINITIONS += ("ContinuousFrom", "leastThreshold", "Dual.Tri", "Dual.Patch", "D
 DEFINITIONS += ("Dual.Gate", "Dual.gateLoad", "Dual.Pass", "RealRows.highPoints", "ArcProjection", "HasShortArc", "ArcWindow", "KM.Matching",)
 DEFINITIONS += ("Dual.Surrounded", "Dual.Wing", "Dual.RefinedGate", "Dual.freeSides", "Dual.CommonSide", "GridWalk", "GridIntersections", "ProjectiveCubic.GridLaws", "ProjectiveCubic.GridGeometry", "Small.Surplus", "Small.ThreeDirections",)
 DEFINITIONS += ("Dual.flanked", "Dual.guarded", "Dual.pending", "Dual.sideDemand", "Dual.beside", "Dual.touch", "Dual.Frozen", "PencilProfile", "ProjectiveCubic.CurveRate", "ProjectiveCubic.UnitPath", "ProjectiveCubic.GridScale", "Wiring.Candidate", "Wiring.Bounded", "Wiring.OpenHit",)
+DEFINITIONS += ("Dual.PayingSide", "Dual.RimAt", "Dual.hotSide", "Dual.bankRate", "Dual.wideBank", "ProjectiveCubic.CubicArc", "Small.ArcSet", "Small.Blocking", "Wiring.Directed", "Wiring.Fan",)
 
 
 def dependencies(entry):

@@ -4,12 +4,12 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
-**Lean proves the exact real-plane maximum for every integer `n ≥ 2,240`.**
-[The ordinary crossing argument](docs/formalization/CROSSINGS.md) counts real
+**Lean proves the exact real-plane maximum for every integer `n ≥ 1,198`.**
+[The joint counting argument](docs/formalization/WHOLE.md) counts real
 chambers, builds ordered strips and forces a large cubic. Its
-[maximum theorem](Orchard/WheelUpper.lean) has only the size hypothesis.
+[maximum theorem](Orchard/SideUpper.lean) has only the size hypothesis.
 [The least threshold](Orchard/Threshold.lean) lies between 20 and
-2,240. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+1,198. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
 explains the common construction of the paths.
 
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every
@@ -27,8 +27,9 @@ The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
 chambers and sides, with an exact Melchior error for noncollinear sets.
 The [charged path theorem](Orchard/StripCover.lean) derives the upper
 bound at sizes from 1400 given the specified paths and their joint budget.
-The unconditional proof constructs paths with a larger charge allowance.
-The tighter allowance for 1400 remains open.
+The [integer strip argument](docs/formalization/WHOLE.md) now covers this
+entire range with a different allowance. The original sharper budget
+remains a separate question.
 
 There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
 For a real cubic without a line component, let `m` count the original

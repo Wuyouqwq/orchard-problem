@@ -2,8 +2,8 @@
 
 [Roadmap](ROADMAP.md) · [Ledger](OBLIGATIONS.md) · [Checks](AUDIT.md)
 
-[The ordinary crossing proof](CROSSINGS.md) closes both branches from 2,240.
-It sharpens [the directional count](DIRECTIONS.md) at ordinary vertices.
+[Joint credits and integer strip counts](WHOLE.md) close both branches from 1,198.
+They refine [ordinary crossings](CROSSINGS.md) and the [directional count](DIRECTIONS.md).
 It uses the [initial proof](CONTINUOUS.md) for the ordered strips and
 cubic supports.
 The sharper target 75 in the diagram includes the remaining ranges.
@@ -23,12 +23,12 @@ Greatest value F(n) for real S of size n, n ≥ 75
 │  └─ six orderings per line + repeated-index correction + cyclic_count
 └─ upper bound for arbitrary S
    ├─ equalities on point pairs and defects, including all high lines
-   ├─ n ≥ 2,240 → ordinary crossings + directional runs + clean pivot + large cubic (proved)
-   ├─ open: real violation → an alternative at that same size
+   ├─ n ≥ 1,198 → joint charges + integer minimum + large cubic (proved)
+   ├─ open for 75–1197: real violation → an alternative at that size
    │  ├─ smooth or small complement → real group, translations, restoration (proved)
    │  ├─ real arrangement → sign chambers, sides, Euler and Melchior (proved)
    │  ├─ open: sharper charges for stars, pieces, strips, omissions
-   │  │  ├─ n ≥ 1400 → cubic cap and eight-unit cover → TailInput
+   │  │  ├─ alternative tail from 1400 → cubic cap and eight-unit cover → TailInput
    │  │  └─ n ≤ 1399 → one finite family and common inventories
    │  │     ├─ neighbor, endpoint, class, component and allocation bounds
    │  │     ├─ direct, overlap or angular alternatives where applicable

@@ -268,7 +268,8 @@ list at each pivot. `System.upper_of_paths` therefore needs just
 The [ordered row data](../../Orchard/StripRun.lean) encode the
 incidences obtained from the [real arrangement](ARRANGEMENT.md).
 [Ordered runs](../../Orchard/ArrangementRuns.lean) now yield these paths.
-The [continuous proof](CONTINUOUS.md) uses a coarser joint price bound.
+The [joint price and integer minimum](WHOLE.md) cover the whole
+range from 1,400 without needing this particular `c.Budget`.
 
 ## D3-ARC and the spectral region
 
@@ -394,3 +395,29 @@ inequalities to the existing integer tests. Thus
 `ProjectiveCubic.large_grid_upper` consumes geometric information
 at individual exterior points. Neither remaining geometric hypothesis
 is taken for granted in the unconditional continuous theorem.
+
+### A finite-grid alternative by mean values
+
+The [pencil argument](../../research/triples/pencil-mean.md) uses
+a differential invariant of the real cubic. [Local homogeneous lifts](../../Orchard/PencilVelocity.lean)
+define tangent rate independently of a change of scale. Reflection
+reverses rate. [Translation](../../Orchard/PencilTranslation.lean) preserves
+it by choosing two auxiliary reflections where the secant formula is
+regular. [Unit paths](../../Orchard/PencilUnit.lean) are unique on their
+common interval given a common start. For a finite set closed under third
+intersection, [every consecutive step](../../Orchard/PencilSites.lean)
+therefore has a common length. [The point count](../../Orchard/PencilSiteCount.lean)
+gives the length of an injective unit-speed arc whose endpoints belong
+to the grid in terms of its interior sites.
+
+An exterior point supplies [axes for a pencil](../../Orchard/PencilAxes.lean).
+On a three-root interval the [velocity relations](../../Orchard/PencilSpeed.lean)
+determine a ratio from the roots. For jumps of prescribed sizes the
+[mean value theorem](../../Orchard/PencilMeans.lean) forces a direction
+in the open gap at which the ratio equals the ratio of the jumps.
+[The test polynomial](../../Orchard/PencilRatio.lean) is nonzero and
+has degree at most six. Disjoint open gaps give distinct directions.
+[Summing the costs](../../Orchard/PencilTotal.lean) applies this estimate
+to a walk equipped with these data. A full application to an arbitrary
+real cubic still needs the global projection intervals, path construction
+and multiplicities at the exceptional directions.

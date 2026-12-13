@@ -263,3 +263,24 @@ are distinct and at least two are leaves. The coordinate map is
 injective and preserves collinearity in both directions. These are
 necessary conditions at 47 and 59. The sectors and their exhaustive
 exclusions still require separate proofs.
+
+## Separation at a leaf pair
+
+Suppose there are $2m+2$ originals with $m>0$ and no high lines. Suppose
+$p,q$ span an ordinary line and each is incident to no other ordinary line.
+Among the **other** ordinary lines, at least $\lceil m/2\rceil$ meet the
+open segment $pq$ and at least $\lceil m/2\rceil$ miss it. The
+[separation theorem](../../Orchard/WiringSeparation.lean) proves both
+estimates for every such real configuration.
+
+Put $pq$ at infinity in the paired chart. The two sectors, distinguished
+by the sign of the slope, partition the remaining ordinary lines. For a
+single sweep of the $2m$ chart points, compare adjacent entries in positions
+$(1,2),(3,4),\ldots$ by their first coordinates. The number of strict
+ascents starts at zero and finishes at $m$. A simultaneous triple reversal
+cannot increase the number. A pair reversal can gain at most two and
+a pair starting at an odd one-based position loses one. Thus a sweep
+with $s$ ordinary events of which $q'$ start at odd positions satisfies
+$m+3q'\le2s$. See [the adjacent comparison](../../Orchard/WiringGain.lean)
+and [the induction on the schedule](../../Orchard/WiringBudget.lean).
+The two sectors need the same chart and the same points.

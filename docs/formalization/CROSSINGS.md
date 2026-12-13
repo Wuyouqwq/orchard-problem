@@ -1,5 +1,7 @@
 # Ordinary crossings and the maximum from 2,240
 
+[Whole strip counts and joint credits](WHOLE.md) extend this range to 1,198.
+
 [Directional tests](DIRECTIONS.md) · [Theorem](../../Orchard/WheelUpper.lean) · [Audit](AUDIT.md)
 
 For every integer $n\ge2240$, `Orchard.maximum_from_2240` identifies

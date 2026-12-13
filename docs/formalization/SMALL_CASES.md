@@ -305,3 +305,26 @@ implication from every real counterexample through the chart and the
 certified exclusion of every branch claimed. For S-CONSTR it requires
 an actual real point set of the specified cardinality and line count.
 Apply the same axiom and clean-build audit to both routes.
+
+## Numbered schedules at 18 and 20
+
+[The finite grid reduction](../../Orchard/WiringCells.lean) sends each
+remaining candidate to a single subset of $m\times m$ cells with two
+occupied cells per row and per column. The two sweeps have opposite
+first-coordinate orders. [The real events](../../Orchard/WiringMoves.lean)
+reverse consecutive blocks. [The indexing argument](../../Orchard/WiringOrder.lean)
+retains that property when the labels are replaced by ranks.
+
+| Entry | $m$ | Pair moves across both sweeps | Triple moves across both sweeps |
+|---|---:|---:|---:|
+| `Small.bounded_18` at 47 or more | 8 | 11 | 31 |
+| `Small.bounded_20` at 59 or more | 9 | 12 | 41 |
+
+By [separation](DEFECTS.md#separation-at-a-leaf-pair), at most two
+pair moves in all can start at odd positions, using one-based indexing.
+At 18 all such moves occur in the same sweep. Two of them force a
+$4+7$ or $7+4$ split of pair moves. At 20 each sweep has at most one.
+Two force a $6+6$ split. [The Lean reduction](../../Orchard/WiringBudget.lean)
+supplies necessary conditions. The remaining schedules must still
+be ruled out, including any geometric obstruction needed for the
+surviving combinatorial cases.

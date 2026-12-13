@@ -177,6 +177,26 @@ THEOREMS = (
     "Small.Surplus.graph_cases",
     "Small.three_directions_18",
     "Small.three_directions_20",
+    "upper_from_1198",
+    "maximum_from_1198",
+    "least_le_1198",
+    "Violates.side_charge",
+    "RealRows.System.price96",
+    "RealRows.System.whole_price",
+    "maximum_from_1385",
+    "maximum_from_1553",
+    "maximum_from_1710",
+    "Dual.joint_price",
+    "Dual.triple_credit",
+    "Dual.beside_total",
+    "Dual.guarded_weight",
+    "ProjectiveCubic.CurveRate.translate",
+    "ProjectiveCubic.PencilAxes.branch_relations",
+    "ProjectiveCubic.GridScale.count",
+    "GridWalk.mean_total",
+    "Wiring.ordinary_separation",
+    "Small.bounded_18",
+    "Small.bounded_20",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -188,6 +208,7 @@ DEFINITIONS += ("Dual.chambers", "Dual.sides", "Dual.Spans", "Dual.excess", "Dua
 DEFINITIONS += ("ContinuousFrom", "leastThreshold", "Dual.Tri", "Dual.Patch", "Dual.Sweep", "Dual.Row", "Dual.cost", "RealRows.ArrangementRuns", "Restoration.Witness",)
 DEFINITIONS += ("Dual.Gate", "Dual.gateLoad", "Dual.Pass", "RealRows.highPoints", "ArcProjection", "HasShortArc", "ArcWindow", "KM.Matching",)
 DEFINITIONS += ("Dual.Surrounded", "Dual.Wing", "Dual.RefinedGate", "Dual.freeSides", "Dual.CommonSide", "GridWalk", "GridIntersections", "ProjectiveCubic.GridLaws", "ProjectiveCubic.GridGeometry", "Small.Surplus", "Small.ThreeDirections",)
+DEFINITIONS += ("Dual.flanked", "Dual.guarded", "Dual.pending", "Dual.sideDemand", "Dual.beside", "Dual.touch", "Dual.Frozen", "PencilProfile", "ProjectiveCubic.CurveRate", "ProjectiveCubic.UnitPath", "ProjectiveCubic.GridScale", "Wiring.Candidate", "Wiring.Bounded", "Wiring.OpenHit",)
 
 
 def dependencies(entry):

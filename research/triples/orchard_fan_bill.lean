@@ -139,52 +139,53 @@ private theorem keep {α : Type} (R : List α) (p : α → Int) :
       simp only [decide_eq_true_eq] at h
       omega
 
-theorem bill (hd : s.need ≤ revenue n s.price) (hs : goodRow b s = true) (hv : Inventory F m stock L)
+/-- The incidence step does not depend on a particular local price table.
+    If a primary is removed, only its remaining total is used. -/
+def Prices (F : Family n) (m : Int) (amount : F.α → Int) (b : Block) (s : Slice) : Prop :=
+  ∃ (R : List F.α) (z : F.α → Int × Int),
+    ((b.low=0 ∧ F.C.Perm R) ∨
+      (b.low≠0 ∧ ∃ i, F.C.Perm (i::R) ∧ F.a i=m)) ∧
+    s.need ≤ total R amount ∧
+    ∀ i ∈ R, (z i).1=F.a i ∧ ((z i).2=0 ∨ z i ∈ s.rates) ∧ amount i ≤ (z i).2
+
+theorem assemble {amount : F.α → Int}
+    (hsize : ∀ i ∈ F.C, F.a i ≤ m)
     (hm : handles n m b = true)
     (hb : b.low=0 ∨ (18 ≤ b.low ∧ 9*b.last < b.low*b.low))
-    (hq : Quotes F stock L m b s) :
+    (hq : Prices F m amount b s) :
     Bill F.C F.a (profiles s) b.last (band b s) := by
-  obtain ⟨h₀,h₁,_⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp hs).1
   obtain ⟨hl,_,ht⟩ := of_decide_eq_true hm
-  have hx := star h₀ h₁ (hv.counts _ h₀ h₁)
-  obtain ⟨R,z,hr,hz⟩ := hq
+  obtain ⟨R,z,hr,hdebit,hz⟩ := hq
   have ha : Removal F.C R F.a b.last (band b s) ∧
-      (∀ i ∈ R, i ∈ F.C ∧ F.a i ≤ b.top) ∧
-      s.need ≤ total R (fun i => income (stock i) s.price) := by
+      (∀ i ∈ R, i ∈ F.C ∧ F.a i ≤ b.top) := by
     unfold top at ht
-    rcases hr with ⟨h,hp⟩|⟨h,i,hp,hi,hcut,hq⟩
+    rcases hr with ⟨h,hp⟩|⟨h,i,hp,hi⟩
     · rw [ite_eq_left h] at ht
-      rw [total_perm hp] at hx
-      refine ⟨Or.inl ⟨h,hp⟩,?_,by omega⟩
+      refine ⟨Or.inl ⟨h,hp⟩,?_⟩
       intro j hj
       have h' := hp.mem_iff.mpr hj
-      exact ⟨h',Int.le_trans (hv.size j h') ht⟩
+      exact ⟨h',Int.le_trans (hsize j h') ht⟩
     · rw [ite_eq_right h] at ht
       obtain ⟨hi₀,hb₀⟩ := hb.resolve_left h
       have hic := hp.mem_iff.mpr List.mem_cons_self
-      have hu := hv.pureLines i hic
-      rw [hi] at hu
-      have hc := bound (hv.legal i hic) (afterCut hu hcut) hq
-      rw [total_perm hp,cons_sum] at hx
-      refine ⟨Or.inr ⟨hi₀,hb₀,i,hp,by change b.low ≤ F.a i; omega⟩,?_,by omega⟩
+      refine ⟨Or.inr ⟨hi₀,hb₀,i,hp,by change b.low ≤ F.a i; omega⟩,?_⟩
       intro j hj
       have hjc := hp.mem_iff.mpr (List.mem_cons_of_mem i hj)
       have hne : i ≠ j := by
         intro he
         exact (List.nodup_cons.mp (hp.nodup_iff.mp F.matrix.nodup)).1 (he.symm ▸ hj)
       have := two F i j hic hjc hne
-      have := hv.size j hjc
+      have := hsize j hjc
       exact ⟨hjc,by omega⟩
-  obtain ⟨hrem,ha,hdebit⟩ := ha
+  obtain ⟨hrem,ha⟩ := ha
   let p := fun i => pay (band b s) (profile (z i))
   have he (i : F.α) : p i = 250000*max 0 (z i).2 := by
     simp [p,pay,profile]
     omega
-  have hh : total R (fun i => 250000*income (stock i) s.price) ≤ total R p := by
+  have hh : total R (fun i => 250000*amount i) ≤ total R p := by
     apply total_le
     intro i hi
-    have h := (ha i hi).1
-    have hc := bound (hv.legal i h) (hv.pureLines i h) (hz i hi).2.2
+    have hc := (hz i hi).2.2
     rw [he]
     omega
   rw [sum_scale] at hh
@@ -204,9 +205,37 @@ theorem bill (hd : s.need ≤ revenue n s.price) (hs : goodRow b s = true) (hv :
     change 250000*s.need ≤ total (R.filter (fun i => decide (0 < p i))) p
     omega
 
+theorem bill (hd : s.need ≤ revenue n s.price) (hs : goodRow b s = true) (hv : Inventory F m stock L)
+    (hm : handles n m b = true)
+    (hb : b.low=0 ∨ (18 ≤ b.low ∧ 9*b.last < b.low*b.low))
+    (hq : Quotes F stock L m b s) :
+    Bill F.C F.a (profiles s) b.last (band b s) := by
+  obtain ⟨h₀,h₁,_⟩ := of_decide_eq_true (Bool.and_eq_true_iff.mp hs).1
+  have hx := star h₀ h₁ (hv.counts _ h₀ h₁)
+  obtain ⟨R,z,hr,hz⟩ := hq
+  apply assemble (amount:=fun i => income (stock i) s.price) hv.size hm hb
+  have hh : ∀ i ∈ R, i ∈ F.C := by
+    rcases hr with ⟨_,hp⟩|⟨_,j,hp,_⟩
+    · exact fun i hi => hp.mem_iff.mpr hi
+    · exact fun i hi => hp.mem_iff.mpr (List.mem_cons_of_mem j hi)
+  refine ⟨R,z,?_,?_,?_⟩
+  · exact hr.imp_right (fun ⟨h,i,hp,hi,_⟩ => ⟨h,i,hp,hi⟩)
+  · rcases hr with ⟨_,hp⟩|⟨_,i,hp,hi,hcut,hq⟩
+    · rw [total_perm hp] at hx; omega
+    have hic := hp.mem_iff.mpr List.mem_cons_self
+    have hu := hv.pureLines i hic
+    rw [hi] at hu
+    have hc := bound (hv.legal i hic) (afterCut hu hcut) hq
+    rw [total_perm hp,cons_sum] at hx
+    omega
+  · intro i hi
+    obtain ⟨ha,hrate,hu⟩ := hz i hi
+    exact ⟨ha,hrate,bound (hv.legal i (hh i hi)) (hv.pureLines i (hh i hi)) hu⟩
+
 end OrchardFan
 #print axioms OrchardFan.reserves
 #print axioms OrchardFan.star
 #print axioms OrchardFan.afterCut
 #print axioms OrchardFan.two
+#print axioms OrchardFan.assemble
 #print axioms OrchardFan.bill

@@ -195,9 +195,12 @@ def nonpair(m, h):
 
 
 def value(n, m, U=None):
+    return at_limit(n, m, circle_cap(n), U)
+
+
+def at_limit(n, m, h, U=None):
     if m < 12:
         return np.zeros(len(PRICES), dtype=np.int64)
-    h = circle_cap(n)
     if U is None:
         U = ordinary(m)
     z = nonpair(m, min(m, h))[U // 6]

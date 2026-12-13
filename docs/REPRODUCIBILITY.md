@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Conditional threshold of 120
+## Conditional threshold of 90
 
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)
@@ -21,6 +21,12 @@ python -B -u research/triples/verify.py --part allocations
 python -B -u research/triples/verify.py --part reverse
 ```
 
+For 90–119 run `python -B research/triples/verify_90.py`.
+It checks both local tables, the full loss and interval certificates
+and the independent bills for the [sector completion proof](../research/triples/threshold-90.md).
+Use `--skip-flows` when the common label table has already been
+checked. See the [scope of the numerical proof](../research/triples/threshold-90.md#what-the-checks-cover).
+
 For 120–179 run `python -B research/triples/verify_120.py`.
 It checks local prices, both label allocation directions, the
 loss table, two different partition calculations and the scalar
@@ -37,7 +43,7 @@ For the earlier three-size extensions, use
 defect targets are `python -B research/triples/verify_plane.py` and
 `python -B research/triples/verify_defect.py`.
 
-The quick pass verifies the ten per-size reports, reading the five
+The quick pass verifies the eleven per-size reports, reading the six
 newest and regenerating the five earlier ones. The two
 allocation passes take longer and include the comparison of newly
 generated tables with the checked-in files. On Windows with Lean in

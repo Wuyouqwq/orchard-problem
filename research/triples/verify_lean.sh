@@ -51,6 +51,8 @@ main=(
   bridge_paths bridge_data bridge_scan bridge_gap 180
   polyfan_sign deep_cut_data deep_cut_scan deep_cut
   fan_data fan_scan fan_pack fan_bill fan_exclude 120
+  close_data close_scan close_bill 90
+  pencil_graph pencil_rank pencil_shift pencil_bound pencil_grid
 )
 for part in "${main[@]}"; do
   options=()

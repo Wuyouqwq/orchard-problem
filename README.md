@@ -5,8 +5,8 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 120**.
-The [Lean 4 theorem](research/triples/orchard_120.lean) excludes the
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 90**.
+The [Lean 4 theorem](research/triples/orchard_90.lean) excludes the
 specified numerical input on this entire range. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
@@ -14,6 +14,11 @@ identifies the geometric, combinatorial and computational steps that
 still need independent review. The equality also requires the
 [real construction](research/triples/cubic.md).
 
+The [90–119 argument](research/triples/threshold-90.md) uses a cubic
+through eight intersections to complete a missing triangular sector.
+It also pairs the two ends of a boundary triangle. The [local
+rules](research/triples/polyfan_80.md) and [per-size report](research/triples/every-close-n.csv)
+give the new prices and checks.
 The [120–179 argument](research/triples/threshold-120.md) constructs
 a cubic from three adjacent regular stars. It counts the six immediate
 neighbours of the retained vertices on each integral cubic. The
@@ -26,10 +31,10 @@ The [192–203 argument](research/triples/threshold-192.md) combines
 coverage and recognition on the same paths. It also uses adjacent
 mixed triples to force a cost at the two other pivots.
 
-The finite checks cover each of the 1,280 integers from 120 through
+The finite checks cover each of the 1,310 integers from 90 through
 1399. The [infinite tail](research/triples/orchard_all.lean) is a
 separate proof for arbitrary integers from 1400 on. The
-[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-120)
+[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-90)
 include the generation and independent recheck of the profile tables.
 The [defect graph](research/triples/defect.md) and the
 [affine geometry](research/triples/plane.md) have separate checks.
@@ -43,7 +48,7 @@ argument](research/triples/quarter.md) works at `m ≥ 70` and
 `m ≥ 4k + 14`. [Three reflections and a cyclic projection](research/triples/spectrum.md)
 give a second region `70m ≥ 239k + 10200` and tests using local
 defect degrees. They have [separate Lean checks](research/triples/verify_regions.py)
-and do not settle the full range below 120.
+and do not settle the full range below 90.
 
 ## Earlier manuscript results
 
@@ -76,7 +81,7 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/triples/](research/triples/) | Proposed threshold 192, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/](research/triples/) | Proposed threshold 90, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |

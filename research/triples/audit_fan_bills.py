@@ -192,15 +192,19 @@ def bills(one, total, expanded):
 
 @cache
 def bounds(n, m, positive):
+    return at_limit(n, m, circle_limits()[n], cuts().get((n, m), 0) if positive else None)
+
+
+@cache
+def at_limit(n, m, limit, loss):
     if m < 12:
         return (0,)*len(PRICES)
-    limit = circle_limits()[n]
     ordinary = m*(m-1) if m < 17 else m*(m-3)+6
     f = n-4-2*(n % 3 == 0)
     k = n-m
     allowed = ordinary
-    if positive:
-        allowed = min(allowed, n*(n-1)+f-3*m*k-cuts().get((n, m), 0))
+    if loss is not None:
+        allowed = min(allowed, n*(n-1)+f-3*m*k-loss)
     check(allowed >= 0, n, m, allowed)
     main = bills(capacities(m, min(m, limit)), ordinary//6, allowed//6)
     size = m//2
@@ -214,7 +218,7 @@ def bounds(n, m, positive):
     return tuple(map(max, zip(main, pair)))
 
 
-def verify(records):
+def verify(records, valid=lambda n, m: 120 <= n <= 179 and m < 4*(n-m)+14, cap=bounds):
     """Check all claims or raise ValueError. Return counts on success."""
     seen = set()
     rows = exact = 0
@@ -224,9 +228,9 @@ def verify(records):
             n, m, positive, price, claim = map(index, row)
         except (ValueError, TypeError) as error:
             raise ValueError(('invalid integer bill', rows, row)) from error
-        check(120 <= n <= 179 and 0 <= m < n and m < 4*(n-m)+14
+        check(valid(n, m) and 0 <= m < n
               and positive in (0, 1) and price in PRICES, 'bill domain', rows, row)
-        needed = bounds(n, m, positive)[price-44]
+        needed = cap(n, m, positive)[price-44]
         check(needed <= claim, 'bill too small', rows, row, needed)
         exact += needed == claim
         seen.add((n, m, positive, price))

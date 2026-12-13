@@ -35,7 +35,8 @@ theorem augmented (u l r y q t z f D b n ans : Int)
 def W (m : Int) : Int := if m ≤ 165 then 9*m+51 else if m ≤ 220 then 9*m+21 else 10*m+120
 def price8 (n : Int) : Int :=
   if n ≤ 248 then
-    if n ≤ 233 then (710*(n-OrchardNear.bonus n)-5184)/9
+    if n ≤ 230 then (702*(n-OrchardNear.bonus n)-5128)/9
+    else if n ≤ 233 then (710*(n-OrchardNear.bonus n)-5184)/9
     else if n ≤ 236 then (718*(n-OrchardNear.bonus n)-5216)/9
     else if n ≤ 239 then (730*(n-OrchardNear.bonus n)-5312)/9
     else if n ≤ 242 then (734*(n-OrchardNear.bonus n)-5376)/9
@@ -58,7 +59,8 @@ theorem scaled_price (n m k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 260)
   omega
 
 theorem paired_price (n m k S b v g w J : Int) (hu : n ≤ 248)
-    (hprice : 4*J ≤ if n ≤ 233 then 354*(n-OrchardNear.bonus n)-2592
+    (hprice : 4*J ≤ if n ≤ 230 then 350*(n-OrchardNear.bonus n)-2564
+      else if n ≤ 233 then 354*(n-OrchardNear.bonus n)-2592
       else if n ≤ 236 then 358*(n-OrchardNear.bonus n)-2608
       else if n ≤ 239 then 364*(n-OrchardNear.bonus n)-2656
       else if n ≤ 242 then 366*(n-OrchardNear.bonus n)-2688
@@ -88,7 +90,8 @@ def minimum (n k : Int) := max 0 (k*(n-k-k+1))
     last elimination. The factor 17 comes from 9 minus one half. -/
 def available (n k : Int) :=
   2*(if n ≤ 248 then
-       if n ≤ 233 then 709*(n-OrchardNear.bonus n)-5188
+       if n ≤ 230 then 701*(n-OrchardNear.bonus n)-5132
+       else if n ≤ 233 then 709*(n-OrchardNear.bonus n)-5188
        else if n ≤ 236 then 717*(n-OrchardNear.bonus n)-5220
        else if n ≤ 239 then 729*(n-OrchardNear.bonus n)-5316
        else if n ≤ 242 then 733*(n-OrchardNear.bonus n)-5380
@@ -114,7 +117,8 @@ theorem internal_price (n k S b v g w J : Int) (hl : 255 ≤ n) (hu : n ≤ 257)
   omega
 
 theorem paired_internal (n k S b v g w J : Int) (hk : 55 ≤ k) (hu : n ≤ 248)
-    (hprice : 4*J ≤ if n ≤ 233 then 354*(n-OrchardNear.bonus n)-2592
+    (hprice : 4*J ≤ if n ≤ 230 then 350*(n-OrchardNear.bonus n)-2564
+      else if n ≤ 233 then 354*(n-OrchardNear.bonus n)-2592
       else if n ≤ 236 then 358*(n-OrchardNear.bonus n)-2608
       else if n ≤ 239 then 364*(n-OrchardNear.bonus n)-2656
       else if n ≤ 242 then 366*(n-OrchardNear.bonus n)-2688

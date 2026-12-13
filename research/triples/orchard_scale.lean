@@ -24,7 +24,7 @@ theorem rows_checked : boxes.all (fun q => (net q).parts.all (rowOK (net q))) = 
 theorem joins_checked : boxes.all (fun q => joined (net q) (net q).parts 0) = true :=
   List.all_eq_true.mpr (fun q hq => (box_checked q hq).2)
 
-theorem place (n A x : Int) (hl : 231 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
+theorem place (n A x : Int) (hl : 228 ≤ n) (hu : n ≤ 260) (ha : A ≤ largest n) (hx : 33 ≤ x) (hy : x ≤ 160)
     (hs : ¬ (pivot n ≤ A ∧ x ≤ xend n)) :
     ∃ q ∈ boxes, active q (key n A) (refN n) (refN n+1) = true ∧
         q.loX ≤ x ∧ x ≤ q.hiX ∧ q.ref = refN n ∧ q.last = refN n+1 ∧ payable q = true := by
@@ -40,7 +40,7 @@ theorem place (n A x : Int) (hl : 231 ≤ n) (hu : n ≤ 260) (ha : A ≤ larges
     · exact List.mem_cons_self
     · exact List.mem_cons.mpr (Or.inr (belongs (by omega) (by omega)))
   have he : startAt n (key n A) ≤ x := by
-    have hp : 143 ≤ pivot n := by unfold pivot; split <;> omega
+    have hp : 0 < pivot n := by unfold pivot; repeat' first | omega | split
     unfold startAt key
     split <;> split <;> omega
   obtain ⟨q,hq,h₁,h₂,h₃⟩ := coverX_sound _ _ _ _ hy boxes _ he scan

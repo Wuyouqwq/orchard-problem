@@ -14,7 +14,8 @@ set_option maxRecDepth 7000
 
 /-- The sum of the two prices is integral even when their mean is not. -/
 def J2 (n : Int) :=
-  if n ≤ 233 then 177*(n-delta n)-1296
+  if n ≤ 230 then 175*(n-delta n)-1282
+  else if n ≤ 233 then 177*(n-delta n)-1296
   else if n ≤ 236 then 179*(n-delta n)-1304
   else if n ≤ 239 then 182*(n-delta n)-1328
   else if n ≤ 242 then 183*(n-delta n)-1344
@@ -23,7 +24,7 @@ def J2 (n : Int) :=
   else if n ≤ 254 then (377*(n-delta n)-2768)/2
   else if n ≤ 257 then (379*(n-delta n)-2776)/2 else 191*(n-delta n)-1394
 def largest (n : Int) : Int :=
-  if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
+  if n ≤ 230 then 142 else if n ≤ 233 then 144 else if n ≤ 236 then 146 else if n ≤ 242 then 149 else if n ≤ 248 then 150 else if n ≤ 251 then 154 else if n ≤ 254 then 153 else 155
 def xend (n : Int) : Int := if n ≤ 251 then 42 else 40
 def ratio (n : Int) : Int := if n ≤ 251 then 36 else 35
 theorem rate_42 (n e Y O : Int) (hn : n ≤ 251) (he : 7*e ≤ 7*Y+12*O) :
@@ -102,10 +103,10 @@ theorem small_rates : profiles.all (fun z => decide (49 < z.a) ||
 theorem direct_checked : (ints 246 260).all (fun n =>
     (ints 148 (largest n)).all (directOK n)) = true := by decide +kernel
 
-theorem cost_checked : (ints 231 260).all (fun n =>
+theorem cost_checked : (ints 228 260).all (fun n =>
     (ints (largest n+1) 160).all (fun a => decide (spare n a < 0))) = true := by decide +kernel
 
-theorem reduce_size (n a O v : Int) (hl : 231 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
+theorem reduce_size (n a O v : Int) (hl : 228 ≤ n) (hu : n ≤ 260) (ha : 160 ≥ a)
     (h : largest n < a → Payment n a O v) : a ≤ largest n := by
   by_cases small : a ≤ largest n
   · exact small

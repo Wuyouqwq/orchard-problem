@@ -315,8 +315,25 @@ The label respects the required pair sums and triples. The
 prove [`ArcBudget.short`](../../Orchard/ArcShort.lean). All pivot
 arguments differ by strictly less than $\pi$ under its hypotheses.
 This includes the second cosine test used when the simpler test fails.
-The real configuration must still supply those hypotheses, and the
-endpoint and common-partner estimates remain separate.
+[The real input](../../Orchard/ArcRealShort.lean) now produces this
+short arc for a real violation in all 58 designated size pairs.
+It uses the actual smooth labels, the [ambient budget](../../Orchard/ArcRealBudget.lean)
+and [exterior matching](../../Orchard/ArcRealMarked.lean).
+One hypothesis, `ArcProjection`, supplies `Frame.Projection` for
+each completion-closed finite coset retaining at least 59 labels
+and missing at most one. The second count in that projection is
+the number of exact triples with two retained originals.
+
+Given an [arc window](../../Orchard/ArcWindow.lean), the two endpoint
+and remote degree estimates imply [the charge](../../Orchard/ArcCharge.lean).
+A [common partner](../../Orchard/ArcCommon.lean) can first be located
+by losing both missing rows and up to three times the number of omitted
+labels. Its two reflected completions force the two endpoint phases.
+The sets of omitted labels reflecting back inside at each endpoint
+are then disjoint. This saves one copy of the omitted count and
+gives the three fibre lower bounds in `ArcWindow.named_sizes`.
+This result assumes the window, angular budget and strict inequality
+on the common count. The full endpoint exclusion remains separate.
 
 The two multiplication estimates alone cannot provide the required
 small-fibre cyclic projection. In the [abstract order-75 example](../../Orchard/ArcCounterexample.lean)

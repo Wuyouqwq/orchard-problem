@@ -218,5 +218,29 @@ requires at least nine ordinary lines and hence at least eighteen
 points. For eighteen points with 48 triples the relation is a tournament.
 For twenty with 60 triples each edge has a unique unrelated edge.
 The same argument proves the formula as an upper bound at 8 and 12
-and gives at most 27 triples at 14. The two large candidate counts
-still need separate exclusions.
+and gives at most 27 triples at 14. The following argument now excludes both
+large candidate counts.
+
+### A matching requires at least 22 points
+
+Suppose two ordinary lines are both exposed at a point and one has
+an endpoint exposed at the other. Put the latter line at infinity.
+The [coordinate chart](../../Orchard/KMAffine.lean) gives two families
+of doubled rows. [The signs at the corner](../../Orchard/KMSector.lean)
+put just one of the two axis partners of a specified point in the
+strict positive half of its axis. But the counts strictly to the right
+and strictly above are both even. The [parity identity](../../Orchard/KMParity.lean)
+then contradicts the paired negative slopes in this configuration.
+
+Consequently every exposed point on the four-corner list of an
+ordinary edge also exposes an unrelated edge. If only one unrelated
+edge were available, their lists of four corners would coincide.
+At one such corner the four distinct axis endpoints need four
+distinct partner corners. Only three are available. The
+[matching proof](../../Orchard/KMGraphBound.lean) therefore gives
+at least two unrelated edges in addition to the eight related ones.
+The ordinary matching has at least eleven edges for more than six
+points without high lines. For even sizes from 8 through 20 the
+pair deficit strictly exceeds half the size. In particular
+`Small.upper_18_47` and `Small.upper_20_59` rule out 48 and 60
+directly for real sets, independently of any classification replay.

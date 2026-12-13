@@ -2,7 +2,9 @@
 
 [Roadmap](ROADMAP.md) · [Ledger](OBLIGATIONS.md) · [Checks](AUDIT.md)
 
-[The continuous proof](CONTINUOUS.md) closes both branches from 95,496,492.
+[The directional proof](DIRECTIONS.md) closes both branches from 6,938.
+It uses the [initial proof](CONTINUOUS.md) for the ordered strips and
+cubic supports.
 The sharper target 75 in the diagram includes the remaining ranges.
 
 The arrows below mean that the expression to the right is needed to establish
@@ -20,7 +22,7 @@ Greatest value F(n) for real S of size n, n ≥ 75
 │  └─ six orderings per line + repeated-index correction + cyclic_count
 └─ upper bound for arbitrary S
    ├─ equalities on point pairs and defects, including all high lines
-   ├─ n ≥ 95,496,492 → ordered runs + coarse charge + large cubic (proved)
+   ├─ n ≥ 6,938 → directional runs + clean pivot + large cubic (proved)
    ├─ open: real violation → an alternative at that same size
    │  ├─ smooth or small complement → real group, translations, restoration (proved)
    │  ├─ real arrangement → sign chambers, sides, Euler and Melchior (proved)

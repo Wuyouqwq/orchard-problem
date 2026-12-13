@@ -2,6 +2,9 @@
 
 [Real definition and construction](REAL.md) · [Dual arrangement](ARRANGEMENT.md) · [Cubic estimates](SMOOTH.md) · [Verification](AUDIT.md)
 
+The [directional count](DIRECTIONS.md) improves the range to $n\ge6938$.
+This page derives the original bound and the common geometric steps.
+
 Write $T(S)$ for the number of distinct affine lines containing exactly
 three points of the real set $S$, and $F(n)=\lfloor n(n-3)/6\rfloor+1$.
 The [first complete chain](../../Orchard/SweepUpper.lean) proves

@@ -4,12 +4,13 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Formalization
 
-**Lean proves the exact real-plane maximum for every integer `n ≥ 95,496,492`.**
-[The end-to-end proof](docs/formalization/CONTINUOUS.md) counts real
+**Lean proves the exact real-plane maximum for every integer `n ≥ 6,938`.**
+[The directional proof](docs/formalization/DIRECTIONS.md) counts real
 chambers, builds ordered strips and forces a large cubic. Its
-[maximum theorem](Orchard/SweepUpper.lean) has only the size hypothesis.
+[maximum theorem](Orchard/GateUpper.lean) has only the size hypothesis.
 [The least threshold](Orchard/Threshold.lean) lies between 20 and
-95,496,492. The lower end of this interval is still open.
+6,938. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+explains the common construction of the paths.
 
 [Lean now proves the real lower bound](Orchard/Lower.lean) for every
 positive size. A [separate real example](Orchard/NineteenResult.lean)
@@ -18,7 +19,9 @@ is at least 20. The [real proof guide](docs/formalization/REAL.md)
 explains the exact line count. The [defect and edit lemmas](docs/formalization/DEFECTS.md)
 prove the residue budget for every real violation. For 20-point sets
 retaining at least 16 points of a projective image of the 19-point
-example, Lean gives an exact maximum of 55.
+example, Lean gives an exact maximum of 55. For arbitrary sets the
+[ordinary matching argument](Orchard/KMGraphBound.lean) gives upper
+bounds of 47 at 18 points and 59 at 20 points.
 
 The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
 chambers and sides, with an exact Melchior error for noncollinear sets.

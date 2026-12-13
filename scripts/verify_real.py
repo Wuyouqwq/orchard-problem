@@ -147,6 +147,19 @@ THEOREMS = (
     "spectral_cubic_upper",
     "KM.Matching.eighteen",
     "Small.missing_pair_20",
+    "maximum_from_79109",
+    "maximum_from_6938",
+    "upper_from_6938",
+    "least_le_6938",
+    "Dual.best_gate",
+    "Dual.load_sum",
+    "RealRows.System.clean_exact",
+    "KM.Matching.twenty_two",
+    "Small.upper_18_47",
+    "Small.upper_20_59",
+    "ProjectiveCubic.short_arc",
+    "ArcWindow.charge",
+    "ArcWindow.named_sizes",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -156,6 +169,7 @@ DEFINITIONS += ("GroupModel", "ExteriorControl", "SmoothBudget", "ProjectiveCubi
 DEFINITIONS += ("ProjectiveCubic.Curve", "ProjectiveCubic.Pt", "ProjectiveCubic.star", "RealRows.smoothSet", "RestoredCounts", "SpectrumCounts",)
 DEFINITIONS += ("Dual.chambers", "Dual.sides", "Dual.Spans", "Dual.excess", "Dual.lineExcess", "Dual.badCorners", "RealRows.System.Paths", "RealRows.Run.Valid", "RealRows.Regular", "KM.PairedGrid", "ArcBudget", "ArcLabel",)
 DEFINITIONS += ("ContinuousFrom", "leastThreshold", "Dual.Tri", "Dual.Patch", "Dual.Sweep", "Dual.Row", "Dual.cost", "RealRows.ArrangementRuns", "Restoration.Witness",)
+DEFINITIONS += ("Dual.Gate", "Dual.gateLoad", "Dual.Pass", "RealRows.highPoints", "ArcProjection", "HasShortArc", "ArcWindow", "KM.Matching",)
 
 
 def dependencies(entry):

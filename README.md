@@ -11,9 +11,18 @@ is at least 20. The [real proof guide](docs/formalization/REAL.md)
 explains the exact line count. The [defect and edit lemmas](docs/formalization/DEFECTS.md)
 prove the residue budget for every real violation. For 20-point sets
 retaining at least 16 points of a projective image of the 19-point
-example, Lean gives an exact maximum of 55. [Real incidence rows and
-the smooth-subset argument](docs/formalization/SMOOTH.md) identify
-the geometric inputs of the upper route. Run `python -B scripts/verify_real.py --cache`
+example, Lean gives an exact maximum of 55.
+
+There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
+For a real cubic without a line component, let `m` count the original
+smooth points on it and `k` all other originals, including a possible
+singular point. The formula is an upper bound if `k = 0` and `m ≥ 17`,
+or if `m ≥ 161` and `64(k + 4) ≤ 15(m − 4)`. The
+[proof guide](docs/formalization/SMOOTH.md) traces the projective group,
+finite losses and exterior lines. These conditions concern the chosen
+cubic. The unrestricted continuous threshold remains open.
+
+Run `python -B scripts/verify_real.py --cache`
 with Lean 4.36.0 and Lake to build and inspect the declarations.
 
 The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed

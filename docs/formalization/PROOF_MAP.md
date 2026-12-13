@@ -18,7 +18,7 @@ Greatest value F(n) for real S of size n, n ≥ 75
 └─ upper bound for arbitrary S
    ├─ equalities on point pairs and defects, including all high lines
    ├─ open: real violation → an alternative at that same size
-   │  ├─ all or almost all smooth → group, translations, deletions
+   │  ├─ smooth or small complement → real group, translations, restoration (proved)
    │  ├─ real arrangement → regular stars, pieces, strips, omissions
    │  │  ├─ n ≥ 1400 → cubic cap and eight-unit cover → TailInput
    │  │  └─ n ≤ 1399 → one finite family and common inventories
@@ -48,7 +48,7 @@ for the status of each step.
 | D2-BUDGET | [`Orchard.Violates.budget`](../../Orchard/Budget.lean) uses [`OrchardRange.pair_budget`](../../research/triples/orchard_components.lean) | The real equation is $6T+2(O+6y+X)=n(n-1)$, where $X$ sums pairs on lines with at least five originals. A line of size four contributes six pairs to $6y$. |
 | D2-ORDER | [Defect graph](../../research/triples/defect.md), [order lemmas](../../research/triples/orchard_arc_gap.lean) and [six directions](../../research/triples/six.md) | Real signs, rotation, adjacency, faces, Euler surplus and local propagation. A folded cyclic word requires a geometric lift. |
 | D3-CURVE | [Affine results](../../research/triples/plane.md) and [smooth selection](../../research/triples/orchard_smooth.lean) | Construct the equations, distinguish equal curves, include every smooth original, and cover the reducible alternative. |
-| D3-GROUP | [Finite losses](../../research/triples/orchard_losses.lean), [Dyson transform](../../research/triples/orchard_transform.lean), [branches](../../research/triples/orchard_branches.lean) | Derive the group operation, correct flex and doubling fibres, real projection geometry and every parameter on an actual curve. |
+| D3-GROUP | [Real cubic upper bounds](../../Orchard/CubicUpper.lean), [finite losses](../../research/triples/orchard_losses.lean), [Dyson transform](../../research/triples/orchard_transform.lean), [branches](../../research/triples/orchard_branches.lean) | `star_medial`, `twice_le_four` and `flexes_le_three` establish the group inputs for the two real cubic regions. The angular projection has additional order requirements. |
 | D4-LOCAL, D5-COST | [Audit guide](../../research/triples/geometry-audit.md) and [per-interval contracts](FINITE.md) | Prove completeness and disjoint payment of the geometric cases. Certify every imported inequality and label capacity. |
 | D6-UPPER | [`OrchardScale.conditional_upper_75`](../../research/triples/orchard_75.lean) | Derive `Input75` for every real violation or bypass a branch with a stronger theorem. The reduction must disappear as an argument of the final theorem. |
 

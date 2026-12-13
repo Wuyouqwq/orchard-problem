@@ -13,6 +13,10 @@ import Orchard.Restore
 import Orchard.StarGroup
 import Orchard.Polar
 import Orchard.Chord
+import Orchard.CubicUpper
+import Orchard.SmallOdd
+import Orchard.KMEquality
+import Orchard.SpectrumUpper
 
 /-!
 # The real orchard problem
@@ -21,6 +25,7 @@ import Orchard.Chord
 `Orchard.Nineteen.threshold_lower` gives an obstruction to starting the
 formula below 20. `Orchard.Nineteen.best_retaining` fixes the maximum
 at 55 among 20-point sets retaining at least 16 points of this example.
-`Orchard.Violates.budget` and `Orchard.defects_cut` apply to actual
-configurations. The general upper bound is a separate obligation.
+`Orchard.on_cubic_upper` and `Orchard.near_cubic_upper` give real upper
+bounds on explicitly specified cubic regions. The general upper bound
+is a separate obligation.
 -/

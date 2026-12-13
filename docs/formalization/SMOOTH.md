@@ -2,6 +2,26 @@
 
 [Main ledger](OBLIGATIONS.md) · [Geometric inputs](GEOMETRY.md) · [Real defect counts](DEFECTS.md)
 
+## Real upper bounds proved here
+
+Let $F$ be a real polynomial of degree three whose zero set contains no
+affine line. Let $S$ be any finite set of distinct real points. Write
+$m$ for the number of originals on the smooth locus and $k$ for all
+others, including a possible singular point. The [real upper bounds](../../Orchard/CubicUpper.lean)
+are as follows.
+
+* `smooth_upper` bounds the exact triple count **on the smooth subset**
+  by the formula at $m$ whenever $m\ge17$. In particular
+  `on_cubic_upper` bounds all of $S$ when $k=0$.
+* `near_cubic_upper` bounds the count **on all of $S$** by the formula
+  at $m+k$ when $m\ge161$ and $64(k+4)\le15(m-4)$.
+
+The hypotheses describe incidence with the chosen cubic. They require
+neither a maximal cubic nor an assumed group, projection or arithmetic
+certificate. They do not cover an arbitrary set for which no such cubic
+has been found. The two bounds yield `Violates.cubic_tests`, which
+supplies the smooth exclusions of the retained-strip theorem.
+
 ## Finite incidence family
 
 Fix the original finite real set $S$ and a row threshold $d\ge10$.
@@ -47,8 +67,53 @@ Given this law and any smooth origin $o$, define $x+y=o*(x*y)$.
 The medial law for $+$ with the third input $o$ gives associativity.
 The inverse is $x*(o*o)$ and the fixed collinear sum is $\kappa=o*o$.
 Then $\kappa-(x+y)=x*y$. The affine labels are injective on the smooth
-subset. An arbitrary cubic still needs the medial identity and the
-multiplication-fibre estimates to use this group route.
+subset.
+
+The medial identity is now [proved for every four smooth real projective
+points](../../Orchard/CubicMedial.lean). The following are the main steps.
+
+1. For eight distinct affine points, use three lines in each direction
+   of a [grid](../../Orchard/CubicGrid.lean). Their two cubic products
+   and the original cubic enter the eight-point pencil. Restricting on
+   the final lines identifies the remaining intersections.
+2. The [line at infinity](../../Orchard/CubicFinite.lean) contains at most
+   three smooth points. A real monic cubic on each fibre after a shear
+   gives infinitely many real zeros. At most one is singular. These facts,
+   injectivity of a chord involution and finiteness of each doubling fibre
+   allow successive choices avoiding finitely many exceptions.
+3. At a fixed smooth point $P$, a [tangent and transverse frame](../../Orchard/CubicRegular.lean)
+   removes the vanishing factor in a secant formula when the other
+   point approaches $P$. This proves [continuity with the first argument
+   fixed](../../Orchard/CubicLimits.lean) using nonzero representatives.
+   Normalized coordinates themselves need not vary continuously.
+4. For a tangent direction $U$ and a transverse direction $T$, the two
+   vectors $P+t^2U\pm tT$ have opposite cubic signs for small positive
+   $t$. [The intermediate value theorem](../../Orchard/CubicDensity.lean)
+   provides nearby smooth points avoiding any given finite set.
+   Extending the identity in one variable at a time proves the full
+   statement, including coincidences and points at infinity.
+
+### Real multiplication bounds
+
+A smooth projective point has a nonzero first polar, so at most six
+affine points have it as the residual of their tangent. To bound a
+whole finite fibre, choose a single involution $x\mapsto p*x$ that
+avoids infinity on that fibre. Mediality preserves equality of the
+residuals. [This gives the bound six](../../Orchard/Twice.lean).
+If the kernel of doubling contained more than four points, repeatedly
+adjoining a disjoint translate would give subsets of sizes two, four
+and eight. [The finite torsion proof](../../Orchard/Torsion.lean)
+thus gives at most four solutions to $2x=t$ for every $t$.
+
+Given a nonempty finite collection of flexes, choose one as origin.
+The fixed collinear sum is now zero. The flexes lie in the kernel of
+tripling. Adjoining each generator and its two translates builds a
+finite subgroup killed by three. In that subgroup two different points
+always complete to a third distinct point. A common affine chart gives
+an actual finite real configuration in which every determined line is
+a triple. [Sylvester–Gallai](../../Orchard/Sylvester.lean) forces size at
+most three. [The flex bound](../../Orchard/Flex.lean) applies to all real
+roots of $3x=\kappa$ without a hypothesis on real connected components.
 
 ## D3-LOSS
 
@@ -124,7 +189,10 @@ exterior control and the region conditions.
 through an exterior original. A singular original lies on neither
 a smooth tangent nor a chord through two smooth points.
 [The chord lemma](../../Orchard/Chord.lean) handles a fixed completion
-even when it lies at infinity.
+even when it lies at infinity. [The exterior projection](../../Orchard/StarProjection.lean)
+uses these two results on all the actual chords. A repeated completion
+label gives a tangent at the endpoint. A distinct completion cannot
+be proportional to an exterior point. This discharges `ExteriorControl`.
 
 ### Quarter region
 
@@ -149,10 +217,38 @@ actual longest determined line size.
 
 `System.upper` gives $T(S)\le F(|S|)$ at $|S|\ge1400$ if a system
 has the stated price-eight budget, passes the smooth-complement tests
-and classifies the remaining reducible supports. It derives the
+and classifies the remaining reducible supports. The stronger
+[`System.upper_of_classified`](../../Orchard/CubicUpper.lean) proves the
+smooth tests from a real violation, leaving the budget and classification. It derives the
 [tail cover](../../research/triples/orchard_tail_bridge.lean) on that
-same system. These conditions are not supplied by the theorem itself.
+same system. Constructing the paths with the required charges remains open.
 The two-line alternative in `Classified` is sufficient, but may be
 stronger than required. If each central pair contributes at least one
 partner on a fixed line, its size bound follows directly by counting
 partners. The other partners need not lie on a second line.
+
+## D3-ARC and the spectral region
+
+For a finite abelian group, [character orthogonality](../../Orchard/SpectrumFourier.lean)
+gives the second moment of the character sums on a finite subset and
+the cubic moment counting completions. For a nonempty proper subset of
+size $u$ in a group of order $h$, some nontrivial character has
+$$
+u(h-u)\left(u-\left|\sum_{x\in B}\chi(x)\right|\right)\le hD.
+$$
+[The semicircle argument](../../Orchard/SpectrumArc.lean) uses a real
+function preserving all equal pair sums and proves constancy under
+the row condition $3b<|A|$. A principal argument on a rotated open
+semicircle would give such a function. This supplies the
+[reflection bound](../../Orchard/SpectrumEstimate.lean).
+After [refilling the hull](../../Orchard/SpectrumHull.lean), the
+spectral inequality is $70D(u+r)\ge ur(70u-99d)$.
+
+[The trimming step](../../Orchard/SpectrumBudget.lean) starts with the
+same defect relation and counts failures and holes on the same retained
+part. [`spectrum_linear_upper`](../../Orchard/SpectrumUpper.lean) handles
+$239k+10200\le70m$, $k\ge1$, with the stated restoration assumptions.
+They include `RestoredCounts` and `SpectrumCounts`. The latter fixes the
+actual defect relation on the retained set and still needs the geometric
+counts of two-inside triples, restored chords and ordinary lines. The
+separate angular cases at 75–89 need further projection and order data.

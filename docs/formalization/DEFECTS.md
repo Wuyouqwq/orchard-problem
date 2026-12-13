@@ -150,3 +150,33 @@ exclude high lines. At 48 or 60 every vertex has ordinary degree one.
 At 47 there are 12 ordinary lines and at least three leaf-to-leaf
 edges. At 59 the corresponding counts are 13 and at least four.
 These reductions do not exclude the cases.
+
+## The Kelly–Moser bound
+
+[Theorem 3.6 of Kelly and Moser](https://doi.org/10.4153/CJM-1958-024-6)
+gives $7t_2\ge3n$ for noncollinear real points. Our
+[Lean proof](../../Orchard/KellyMoser.lean) derives this for the real
+affine statistic, with arbitrary line multiplicities. At each original
+$p$ use [exposed normalized lines](../../Orchard/KMExposed.lean) to
+define the neighbours. Writing $d_2(p)$ for the ordinary incidence
+degree and $v(p)$ for the neighbour count, [the row bound](../../Orchard/KMLocal.lean)
+is $6\le3d_2(p)+2v(p)$. For an ordinary line, [the column bound](../../Orchard/KMColumns.lean)
+is four, from two binary choices at its endpoints. Summing and using
+$\sum d_2=2t_2$ gives $6n\le14t_2$. If the ordinary lines form a
+perfect matching, [equality of the neighbour totals](../../Orchard/KMEquality.lean)
+forces exactly two neighbours per original and all four corners per
+ordinary line.
+
+[The odd cases](../../Orchard/SmallOdd.lean) combine this bound with
+the exact defect count. All four rows below have no high lines.
+
+| Size | Candidate $T$ | Ordinary lines | Isolated vertices, at least |
+|---|---|---|---|
+| 17 | 41 | 13 | 4 |
+| 17 | 42 | 10 | 7 |
+| 19 | 53 | 12 | 7 |
+| 19 | 54 | 9 | 10 |
+
+These are necessary conditions on the remaining candidates. The same
+file proves the preliminary upper bounds 67, 73 and 81 at 21, 22 and
+23 points respectively.

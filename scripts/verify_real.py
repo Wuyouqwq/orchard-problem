@@ -112,12 +112,25 @@ THEOREMS = (
     "GroupModel.upper",
     "GroupModel.smooth_budget",
     "GroupModel.small_upper",
+    "on_cubic_upper",
+    "near_cubic_upper",
+    "small_complement_upper",
+    "smooth_upper",
+    "Violates.cubic_tests",
+    "RealRows.System.upper_of_classified",
+    "ProjectiveCubic.star_medial",
+    "ProjectiveCubic.twice_le_four",
+    "ProjectiveCubic.flexes_le_three",
+    "kelly_moser",
+    "kelly_moser_of_triple",
+    "SmoothBudget.spectrum_linear_upper",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
 DEFINITIONS += ("Violates", "richCost", "defects", "defectPairs", "maxLine", "incidentLines", "defectDegree", "defectBlock", "cut", "internalDefects", "savings", "leaves", "leafTriples", "insertionGain", "connectorCorrection",)
 DEFINITIONS += ("Nineteen.editBound",)
 DEFINITIONS += ("GroupModel", "ExteriorControl", "SmoothBudget", "ProjectiveCubic.Medial", "RealRows.CubicTests", "RealRows.System.Budget", "RealRows.System.Classified",)
+DEFINITIONS += ("ProjectiveCubic.Curve", "ProjectiveCubic.Pt", "ProjectiveCubic.star", "RealRows.smoothSet", "RestoredCounts", "SpectrumCounts",)
 
 
 def dependencies(entry):

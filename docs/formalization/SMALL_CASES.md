@@ -11,6 +11,7 @@ Lean upper bound at this baseline.
 | --- | --- | --- |
 | S17 | 40 at 17 points | Exclude 42 and 41 in two diagonal charts each. |
 | S18 | 46 at 18 points | Exclude 48 and 47 in two sectors on 16 wires. |
+| S-ORDINARY | [Preliminary bounds and candidate reductions](DEFECTS.md#the-kellymoser-bound) | Real Lean upper bounds at 17–23 are respectively 42, 48, 54, 60, 67, 73 and 81. The remaining top candidates at 17–20 have no high lines. |
 | S19-RETAIN | [Sharp retention bound of 55](DEFECTS.md#s-edit-and-s19-retain) at 20 points | Proved for at least 16 retained points of a projective image of the example. The proof permits arbitrary extra points and high lines. |
 | S19 | 52 at 19 points | Exclude 54 and three branches at 53. Certify the exceptional example separately. |
 | S20 | 57 to 58 at 20 points | Exclude 60 and 59. Keep partial exclusions of 58 separate. |

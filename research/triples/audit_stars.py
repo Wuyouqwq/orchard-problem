@@ -457,6 +457,107 @@ def linked_ends(H,cover,boost=False,middle=False):
         count['opposite Y payments']+=1
 
 
+def ring_costs(H,cover):
+    # Recompute full, split and deficient costs from individual
+    # letters, using no constants from check_ring_rates.
+    q=(H if cover else H-2)/2
+    s=(H-3 if cover else H-5)/4
+    half=(q-s)/2
+    reservation=0 if cover else Q(3,2)
+    per=(H-2)/2
+    G=3+3*per+2*half
+    h=G-(3+2*per+q)
+    delta=Q(1,4) if cover else Q(3,2)
+    beta=Q(5,2) if cover else 2*half+6
+    R0=3+4*per+cover+q+2*half-(s if cover else Q(3,2))
+    R=R0-delta
+    isolated=half+reservation
+    target=beta+delta
+    need(h==Q(7,8) if cover else h==2*half)
+    # An intervening vertex with a unique D flank is linked only
+    # for one deficient block at a full opposite corner.
+    debit=target-h-2*s-(q-half-isolated)
+    def split(linked,e,b):
+        first=half*e if linked else half+reservation
+        return 3+3*per+cover+first+(half if b else q)+linked*(debit-2*s*e)
+    for inner in product((0,1),repeat=7):
+        if all(inner):continue
+        word=(1,)+inner+(1,)
+        blocks=[word[i:i+3] for i in range(0,8,2)]
+        bad=[i for i,blk in enumerate(blocks) if sum(blk)!=3]
+        amount=sum((3*per+2*half,2*per,h,0)[sum(blk)] for blk in blocks)
+        count['full opposite ring masks']+=1
+        if amount>=target:continue
+        need(all(sum(blocks[i])==2 for i in bad))
+        if len(bad)==3:
+            i=next(i for i in bad if i-1 not in bad or i+1 not in bad)
+            if blocks[i][1]:
+                need(amount+q-2*half>=target)
+            else:need(amount+min(q-isolated,2*s)>=target)
+        elif len(bad)==2:
+            i,j=bad
+            if i+1!=j:
+                need(blocks[i]==blocks[j]==(1,0,1) and amount+4*s>=target)
+            elif not word[2*j]:
+                # No proposal at the missing common apex. The four
+                # G neighbors needed for it would leave only the
+                # known triangular sector for a failure.
+                need(amount+2*(q-half)>=target)
+            else:need(amount+2*(q-isolated)+2*s>=target)
+        else:
+            need(len(bad)==1 and blocks[bad[0]]==(1,0,1))
+            need(amount+q-2*half+4*s>=target)
+            need(amount+q-half-isolated+2*s+debit==target)
+    # At the adjoining regular quadrilateral mark just the full
+    # corners. Permit all nonfull corners to incur the worst
+    # compatible cost. A full neighbor forces the shared flank G.
+    c=Q(25,8) if cover else beta/2
+    for full in product((0,1),repeat=4):
+        if all(full):continue
+        total=0
+        for i in range(4):
+            left,right=full[i-1],full[(i+1)%4]
+            if full[i]:
+                total+=R0
+                continue
+            choices=[3+2*per+cover+4*half,3+2*per+q+c,3+2*c]
+            if not (left and right):choices.append(G+c)
+            for linked in (0,1):
+                for e,b in product((0,1),repeat=2):
+                    if e>=left and b>=right:choices.append(split(linked,e,b))
+                    if e>=right and b>=left:choices.append(split(linked,e,b))
+            total+=max(choices)
+        need(total<=4*R,full,total,R)
+        count['regular quadrilaterals']+=1
+    # At a split facing the special center assume each end has at
+    # least two G. The two interior blocks may contain fewer.
+    for inner in product((0,1),repeat=7):
+        word=(1,)+inner+(1,)
+        blocks=[word[i:i+3] for i in range(0,8,2)]
+        a,d,f,z=map(sum,blocks)
+        if min(a,z)<2 or min(a,d,f,z)==3:continue
+        e,b=int(a==3),int(z==3)
+        for linked in (0,1):
+            total=split(linked,e,b)+beta-(2-e-b)*h
+            total-=sum((3*per+2*half,2*per,h,0)[j] for j in (d,f))
+            if total>R:
+                if not e:
+                    need(d==f==3 and blocks[0]==(1,0,1))
+                    # A D flank at the isolate is excluded when linked.
+                    need(total-2*s<=R and (linked or total-reservation-half<=R))
+                elif d==f==3:
+                    need(not b and blocks[-1]==(1,0,1))
+                    # A skipped single has q-3 spare for six directions.
+                    need(total-2*s-(0 if cover else min(q-3,2*s,q-isolated))<=R)
+                elif z==2 and d==3:
+                    need(f==2)
+                    gain=q-2*half if not word[6] else 2*(q-isolated)
+                    need(total-gain<=R)
+                else:
+                    need(sorted([d,f])==[2,3] and total-2*s<=R)
+            count['split opposite ring masks']+=1
+
+
 def paired_faces(boost=0,middle=False):
     # Count requests and sectors with the prices scaled by 16.
     fee=13+2*boost
@@ -505,6 +606,8 @@ if __name__=='__main__':
     linked_ends(Q(9,2),True,True,True)
     for h in [Q(11),Q(31,2)]:linked_ends(h,False,middle=True)
     middle_flags()
+    ring_costs(Q(9,2),True)
+    for h in [Q(11),Q(31,2)]:ring_costs(h,False)
     paired_faces(1,True)
     linked_ends(Q(9,2),True,True)
     linked_ends(Q(9,2),True)

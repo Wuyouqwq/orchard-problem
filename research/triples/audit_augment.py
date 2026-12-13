@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 240..266.
+"""Independent finite check of the augmented coset proof for 237..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -8,6 +8,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from audit_sparse import gap
 from audit_density import overlap
+from audit_diagonal import diagonal
 
 if not __debug__:
     raise ValueError('verification requires assertions')
@@ -38,12 +39,14 @@ def check(n, k, count, minima):
     if n<249:price=-((5488-742*(n-extra))//9)
     if n<246:price=-((5480-740*(n-extra))//9)
     if n<243:price=-((5384-734*(n-extra))//9)
+    if n<240:price=-((5320-730*(n-extra))//9)
     if n<258 and (n>=255 or k>=55):
         # Eliminate g+v before the internal g is bounded by x-lower.
         price=Q(377*(n-extra),4)-692 if n<255 else Q(379*(n-extra),4)-694
         if n<249:price=Q(185*(n-extra),2)-685
         if n<246:price=Q(369*(n-extra),4)-684
         if n<243:price=Q(183*(n-extra),2)-672
+        if n<240:price=91*(n-extra)-664
         def cost(x):
             return k*m+Q(9*x,8)-Q(n-4-extra,8)-Q(x-lower,16)+9*(m*(m-1)-x)/(rate+8)
     if cost(lower) > price:
@@ -66,7 +69,8 @@ def check(n, k, count, minima):
     tail=7 if 252<=n<255 else 8
     M = (130 if n<246 else 133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
     if n<243:M=(131 if k<=54 else 129)-k
-    assert 2*M < m-tail and m >= (179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
+    if n<240:M=min(135-k,(m-9)//2)
+    assert 2*M < m-tail and m >= (175 if n<240 else 179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (34 if n<240 else 37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -75,19 +79,29 @@ def check(n, k, count, minima):
             result = max(one-d,two-g)
             if result<=0:
                 assert n<=254,(n,k,x,d,g)
-                delta,b=overlap(n,k,x,M,d,g) if n<252 else gap(n,k,x)
+                if n<240:
+                    delta,b,tight=diagonal(n,k,x,d,g)
+                    count['tight' if tight else 'wide']+=1
+                else:delta,b=overlap(n,k,x,M,d,g) if n<252 else gap(n,k,x)
                 if n<252:count['density']+=1
                 minima['orbit']=min(minima['orbit'],(delta,n,k,x,b))
                 count['orbit exclusions']+=1
                 continue
             minima['gap'] = min(minima['gap'], (result,n,k,x))
     per = m-tail-d//m-k-1
-    limit=5 if n<=242 and k<=54 else 6 if n<252 else 5
+    limit=6 if n<240 else 5 if n<=242 and k<=54 else 6 if n<252 else 5
     assert per > 0 and g//per <= limit
     assert d < (m-limit)*(m-2*limit)
     for s in range(limit+1):
         u = m-s
         ell = k+s
+        if n<240:
+            # Keep both ordered cross rectangles in the energy bound.
+            V=(6*(d-2*s*(u-s))+4*u*M)//(9*(u-M))
+            base=u*ell-ell*ell-9*u-3*ell+13
+            end=min(base,base+V*(2*u-3*ell-3-2*V))
+            assert V>0 and end>0
+            minima['endpoint']=min(minima['endpoint'],(end,n,k,s,V))
         for r in range(u*M//(u-M)+1):
             count['outliers and holes'] += 1
             if n<252:
@@ -98,7 +112,8 @@ def check(n, k, count, minima):
                 if r and (u+r)*B<=u*u*r and u*u*r*r*(u-M)>2*r*u*u*B-(u+r)*B*B:
                     continue
                 count['energy survivors']+=1
-                assert r*9*(m-limit-M)<=6*d+4*m*M
+                if n<240:assert r<=V
+                else:assert r*9*(m-limit-M)<=6*d+4*m*M
             # Independent elimination. T(B) may lose D_B. Triple lines
             # involving the outsiders pay through t_2 and t_4 of the
             # augmented set. Drop the nonpositive -(3z-f)/2.
@@ -107,6 +122,7 @@ def check(n, k, count, minima):
             assert diff > 0,(n,k,s,r,diff)
             minima['reinsertion'] = min(minima['reinsertion'],(diff,n,k,s,r))
             if n>=252:assert r <= (m-5)*M//(m-5-M)
+    if n<240:return
     R = (m-5)*M//(m-5-M)
     base = m*k-k*k-9*m-3*k+13
     if n<252:
@@ -122,7 +138,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(240,267):
+    for n in range(237,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

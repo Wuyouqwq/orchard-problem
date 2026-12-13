@@ -1,18 +1,18 @@
-# The real orchard problem from 180
+# The real orchard problem from 120
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_180.lean) holds for every
-integer $n\ge180$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_120.lean) holds for every
+integer $n\ge120$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
-179 nor the proposed optimal threshold is settled by this argument.
+119 nor the proposed optimal threshold is settled by this argument.
 
 ## Reading the proof
 
@@ -24,6 +24,7 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
+| 120–179 | [Triangle components, neighbour expansion and a loss bound](threshold-120.md) | [120](orchard_120.lean) | [60 rows](every-fan-n.csv) |
 | 180–191 | [Five columns, shared pivots and shifted triples](threshold-180.md) | [180](orchard_180.lean) | [12 rows](every-five-n.csv) |
 | 192–203 | [Signed coverage and adjacent mixed triples](threshold-192.md) | [192](orchard_192.lean) | [12 rows](every-blend-n.csv) |
 | 204–206 | [Contacts, empty gaps and integer incidences](threshold-204.md) | [204](orchard_204.lean) | [3 rows](every-tile-n.csv) |
@@ -55,8 +56,8 @@ are retained to allow separate checks.
 The [matrix reduction](orchard_reduction.lean) is used from 267
 onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_180`. The theorems
-`conditional_upper_180` and `conditional_maximum_180`
+`OrchardScale.exclude_from_120`. The theorems
+`conditional_upper_120` and `conditional_maximum_120`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
@@ -83,6 +84,10 @@ are explained in the notes.
 
 ## Reproduce
 
+Run `python -B triples/verify_120.py` to check just 120–179. It checks
+both label allocations, the signed local costs, the loss table and
+independent partitions. Add `--skip-flows` to use saved label prices.
+The [audit of the new rows](audit_120.py) uses standard Python only.
 Run `python -B triples/verify_180.py` to check 180–191 with the saved
 mesh vertices and both new allocation passes. Add `--skip-flows` to
 use the saved fees. Use `python -B triples/verify_192.py` for 192–203.
@@ -131,12 +136,15 @@ or pass the full executable path. [The native runner](verify_lean.py)
 reads the same module list and builds serially in a fresh directory.
 Omit `-Part lean` to run all Python checks first.
 
-On the nine CSV reports the expected total is 1,220 consecutive
-integers, 894,629 size cases and 224,771 positive quadratic checks.
+On the ten CSV reports the expected total is 1,280 consecutive
+integers, 901,997 size cases and 2,669,789 positive quadratic checks.
+For 120–179 this includes 7,565 comparisons counted again at each
+applicable size pair, giving 2,445,018 occurrences.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence
-parameter. It checks the exact quadratic minimum at 180–203 and 282–1399,
+parameter. It maximises a rational quotient at 120–179, checks the
+exact quadratic minimum at 180–203 and 282–1399,
 and uses rational subdivision at 204–281. The infinite tail is a quantified inequality in Lean.
 
 The proposal scripts are optional. They may use floating point to

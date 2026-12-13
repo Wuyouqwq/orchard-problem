@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_180.lean) applies to integers and
+zero. The [entry module](orchard_120.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the nine tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the ten tables in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -29,10 +29,21 @@ zero-one entries must work at all required prices. Each row is a
 distinct integral cubic. Its columns are the original points, with a
 one for each smooth original on the cubic. Overlap is at most nine by
 Bézout, even if one of the two cubics has a singular original. A family
-of curves of size at least 25 is finite since any ten originals in one
+of curves of size at least 12 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
+
+At 120–179, the [short-triangle proof](threshold-120.md) starts its
+family at twelve. The [input](orchard_fan_bill.lean) has one stock
+of pieces per curve, their class partitions where needed, and an
+aggregate local inequality for each price. Its finite cost hypotheses
+are [one-step inequalities](orchard_fan_pack.lean) and the final
+one-dimensional upper test. Only the primary curve needs the
+[additional cut input](orchard_deep_cut.lean). The [interval scan](orchard_fan_scan.lean)
+and [exclusion](orchard_fan_exclude.lean) combine the costs and the
+same matrix at every price. The all-smooth and quarter alternatives
+are used separately.
 
 At 180–191, the [five-column entry](orchard_180.lean) takes the
 [smooth](orchard_branches.lean) or [quarter](quarter.md) alternative,
@@ -264,6 +275,31 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
+## Additional checks for 120 through 179
+
+* Review the [fixed twelve supports](polyfan_cubic.md), including
+  distinctness, smoothness and propagation from a shared edge.
+  The [local coordinates](orchard_polyfan_sign.lean) check some
+  identities of the [polygon tests](polyfan.md). The order of real
+  rays, forced triangles and the two sides of a sector need geometric
+  review.
+* For the [star calculation](fan-stars.md), check the simultaneous
+  ear deletion, the treatment of two-face components, the mark
+  assignments and the distinct offers in the cold and hot tests.
+  The [full orientation check](polyfan_local_audit.py) reads only
+  the prices. The [reducible charge](polyfan_split.md) uses one
+  chosen line factor per piece.
+* Check the [immediate-neighbour argument](fan-labels.md) on each
+  real component and the empty gaps at the projection pivot. An
+  expanded triple must determine its class even at segment ends.
+  The PQQ alternative instead uses the determinant orientation and
+  a path lift. It has no expansion charge.
+* Review the two translation rectangles and the restoration in
+  [the loss bound](deep-cut.md). The [independent audit](audit_120.py)
+  checks the incidence intervals and uses [an inverted partition
+  calculation](audit_fan_bills.py). The partitions share a total
+  vertex count. The two lists of parts can differ.
+
 ## Additional checks for 180 through 212
 
 * At [180–191](threshold-180.md), check the same [five-column
@@ -337,8 +373,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their nine
-subintervals and require an exact concatenation to 180 through 1399.
+[finite checks](verify.py) read every integer in each of their ten
+subintervals and require an exact concatenation to 120 through 1399.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

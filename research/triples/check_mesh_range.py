@@ -1,4 +1,4 @@
-"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 222..260."""
+"""Exact rational verification of 267..269 or, with --credit, 261..266, or --scale for 219..260."""
 import argparse
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
@@ -10,6 +10,7 @@ from check_318 import read_csv
 from check_chain_caps import record,require
 
 def coefficient(credit,n):
+    if credit and n<=221:return 33
     if credit and n<=233:return 30
     if credit and n<=236:return 27
     if credit and n<=239:return 24
@@ -126,9 +127,10 @@ def joint(n,a,mins):
     q=n-2*(n%3==0)
     Z=n*n-3*a*k-4-(n-q)
     H=n*n-186*n+1352+185*(n-q)
-    P=4*(173*q-1262)+q-4-8*a*k-9*k*(a-k+1)
+    if n<=221:H=n*n-183*n+1340+182*(n-q)
+    P=4*(170*q-1250 if n<=221 else 173*q-1262)+q-4-8*a*k-9*k*(a-k+1)
     # Clear denominators at the three possible prices.
-    if a<=132:
+    if a<=(129 if n<=221 else 132):
         cash,part,total=21*H-10*Z-500*k+34000,11,21
     elif a<=134:
         cash,part,total=1071*H-198*Z-182*P,873,1071
@@ -172,7 +174,7 @@ def secondary():
 
 
 def scaled_direct(n,a,mins):
-    if n<=224 and a<=140:
+    if n<=224 and a<=(136 if n<=221 else 140):
         joint(n,a,mins)
         return
     q=n-2*(n%3==0)
@@ -188,9 +190,10 @@ def scaled_direct(n,a,mins):
     if n<=233:net=4*(177*q-1296)+q-4
     if n<=230:net=4*(175*q-1282)+q-4
     if n<=224:net=4*(173*q-1262)+q-4
+    if n<=221:net=4*(170*q-1250)+q-4
     slack=Q((net-8*a*k)*w-1080*a*(a-1),9*(w-120))-k*(a-k+1)
     require(1000<=w<=1500)
-    if a>=(141 if n<=224 else 142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
+    if a>=(137 if n<=221 else 141 if n<=224 else 142 if n<=227 else 143 if n<=230 else 145 if n<=233 else 147 if n<=236 else 150 if n<=242 else 151 if n<=248 else 155 if n<=251 else 154 if n<=254 else 156):
         record(mins,'payment',-slack,n,a)
         return
     if n<=245:
@@ -213,10 +216,10 @@ def main(credit=False,scale=False):
     counts,mins=Counter(),{}
     rows=read_csv("bands_scale.csv" if scale else "bands_credit.csv" if credit else "bands_mesh.csv")
     if scale:secondary()
-    for ref,last in (((223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
+    for ref,last in (((220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scale else ((262,263),(265,266)) if credit else ((268,269),)):
         if scale:
-            start,pivot=(77,120) if ref==223 else (80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
-            stop=140 if ref==223 else 141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
+            start,pivot=(77,120) if ref<=223 else (80,133) if ref==226 else (84,136) if ref==229 else (86,143) if ref<=244 else (88,148)
+            stop=136 if ref==220 else 140 if ref==223 else 141 if ref==226 else 142 if ref==229 else 144 if ref==232 else 146 if ref==235 else 149 if ref<=241 else 150 if ref<=247 else 154 if ref==250 else 153 if ref==253 else 155
             xstop=42 if ref<=250 else 40
         covers=Counter()
         group=[r for r in rows if r[:2]==(ref,last)]

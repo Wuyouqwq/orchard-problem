@@ -22,7 +22,7 @@ def First (n : Int) : Prop :=
           ∃ r ∈ (OrchardCredit.net q).parts, ps = OrchardMesh.adjusted r ∧
             b = band (OrchardCredit.net q) r)
 
-theorem first_exclusion (n : Int) (hl : 222 ≤ n) (hu : n ≤ 260) : ¬ First n := by
+theorem first_exclusion (n : Int) (hl : 219 ≤ n) (hu : n ≤ 260) : ¬ First n := by
   rintro ⟨A,x,_,ha,hx,hy,hs⟩
   split at hs
   · obtain ⟨O,v,hc⟩ := hs
@@ -36,7 +36,7 @@ theorem first_exclusion (n : Int) (hl : 222 ≤ n) (hu : n ≤ 260) : ¬ First n
     split at hs
     · exact OrchardJoint.exclusion n A hl (by omega)
         (by rw [ite_eq_left (by omega)] at hb; exact hb)
-        (by unfold largest at ha'; rw [ite_eq_left (by omega)] at ha'; exact ha') hs
+        (by unfold largest at ha'; repeat' first | omega | split at ha') hs
     split at hs
     · exact OrchardRanked.exclusion n A (by omega) (by omega)
         (by repeat' first | omega | split at hb)

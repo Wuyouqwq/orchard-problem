@@ -1,4 +1,4 @@
-"""Independent finite check of the augmented coset proof for 222..266.
+"""Independent finite check of the augmented coset proof for 219..266.
 
 The proof in Lean can use only the worst s and the two end values of r.
 Here we solve the price by rational arithmetic and try each admissible
@@ -47,6 +47,7 @@ def check(n, k, count, minima):
     if n<234:price=-((5192-710*(n-extra))//9)
     if n<231:price=-((5136-702*(n-extra))//9)
     if n<225:price=-((5056-694*(n-extra))//9)
+    if n<222:price=-((5008-682*(n-extra))//9)
     if n<258 and (n>=255 or k>=55):
         # Eliminate g+v before the internal g is bounded by x-lower.
         price=Q(377*(n-extra),4)-692 if n<255 else Q(379*(n-extra),4)-694
@@ -58,6 +59,7 @@ def check(n, k, count, minima):
         if n<234:price=Q(177*(n-extra),2)-648
         if n<231:price=Q(175*(n-extra),2)-641
         if n<225:price=Q(173*(n-extra),2)-631
+        if n<222:price=85*(n-extra)-625
         def cost(x):
             return k*m+Q(9*x,8)-Q(n-4-extra,8)-Q(x-lower,16)+9*(m*(m-1)-x)/(rate+8)
     if cost(lower) > price:
@@ -80,8 +82,8 @@ def check(n, k, count, minima):
     tail=7 if 252<=n<255 else 8
     M = (130 if n<246 else 133 if n<252 else 128 if n==252 else 129 if n<255 else 130 if n==255 else 131 if n<258 else 132 if n<=260 else 133)-k
     if n<243:M=(131 if k<=54 else 129)-k
-    if n<240:M=min((125 if n<225 else 128 if n<231 else 130 if n<234 else 132 if n<237 else 135)-k,(m-9)//2)
-    assert 2*M < m-tail and m >= (164 if n<225 else 167 if n<228 else 170 if n<231 else 172 if n<234 else 174 if n<237 else 175 if n<240 else 179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (19 if n<225 else 22 if n<228 else 25 if n<231 else 28 if n<234 else 31 if n<237 else 34 if n<240 else 37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
+    if n<240:M=min((124 if n<222 else 125 if n<225 else 128 if n<231 else 130 if n<234 else 132 if n<237 else 135)-k,(m-9)//2)
+    assert 2*M < m-tail and m >= (164 if n<225 else 167 if n<228 else 170 if n<231 else 172 if n<234 else 174 if n<237 else 175 if n<240 else 179 if n<243 else 182 if n<246 else 186 if n<252 else 191) and (16 if n<222 else 19 if n<225 else 22 if n<228 else 25 if n<231 else 28 if n<234 else 31 if n<237 else 34 if n<240 else 37 if n<243 else 40 if n<246 else 43 if n<249 else 44) <= k <= 64
     for x in range(m+1):
         one = x*(m-x)
         two = one-(2*k+2)*(m-x)
@@ -152,7 +154,7 @@ def check(n, k, count, minima):
 if __name__ == '__main__':
     minima = {key:(10**30,) for key in ('price','gap','orbit','reinsertion','endpoint')}
     counts = Counter()
-    for n in range(222,267):
+    for n in range(219,267):
         for k in range(4,n-160):
             check(n,k,counts,minima)
     print('PASS',dict(counts))

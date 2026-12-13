@@ -15,9 +15,9 @@ theorem exclude_from_222 (n : Int) (hn : 222 ≤ n) : ¬ Input222 n := by
   split
   · exact exclude_from_225 _ (by omega)
   rintro (h|h|h)
-  · exact first_exclusion n hn (by omega) h
+  · exact first_exclusion n (by omega) (by omega) h
   · exact OrchardSmooth.exclude n (by omega) h
-  · exact OrchardPeak.exclude_large n hn (by omega) h
+  · exact OrchardPeak.exclude_large n (by omega) (by omega) h
 
 theorem conditional_upper_222 (n triples : Int) (hn : 222 ≤ n)
     (reduction : n*(n-3)/6+1 < triples → Input222 n) :

@@ -14,6 +14,7 @@ for a,g,m,w in read_csv("curves_mesh.csv"):
 
 def budget(n):
     b=n-2*(n%3==0)
+    if n<=221:return 170*b-1250
     if n<=224:return 173*b-1262
     if n<=230:return 175*b-1282
     if n<=233:return 177*b-1296
@@ -73,7 +74,7 @@ def cost(a,l,r,N,HIGH):
     def value(n):
         delta=2*(n%3==0)
         Z=n*n-3*a*(n-a)-4-delta
-        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257)+(n<=254)+(n<=251)+(n<=248)+(n<=242)+(n<=239)+(n<=236)+(n<=233))-36*((n<=242)+(n<=239))
+        H=n*n-213*n+1532+212*delta+3*(n-4-delta)*((n<264)+(n<=257)+(n<=254)+(n<=251)+(n<=248)+(n<=242)+(n<=239)+(n<=236)+(n<=233)+(n<=221))-36*((n<=242)+(n<=239))
         return 12*Z-7*H
     loss=max(value(n) for n in range(N-1,HIGH+1))
     mix=loss*np.maximum.reduce([(w-p*m)/(5*w+174*m) for m,w in PP[a] if m])
@@ -84,7 +85,7 @@ def cost(a,l,r,N,HIGH):
 
 
 def generate(N,HIGH,u,v,lx,rx):
-    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (76 if N==223 else 79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
+    top=min(v,rx+9,max(second(n,a) for n in range(N-1,HIGH+1) for a in range(u,v+1))) if u else (76 if N<=223 else 79 if N==226 else 83 if N==229 else 85 if N<=244 else 87 if N<=259 else 89)
     top=max(42,top)
     cap=(T<=top)
     shift=9 if u else 0
@@ -92,7 +93,7 @@ def generate(N,HIGH,u,v,lx,rx):
     x=T[cap]-shift
     h=T[cap]-9
     reserve=np.ceil(np.maximum.reduce([cost(a,lx,rx,N,HIGH) for a in range(u,v+1)])-1.e-6) if u else 0*p
-    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258)+(N<255)+(N<252)+(N<249)+(N<243)+(N<240)+(N<237)+(N<234))-36*((N<243)+(N<240))
+    G=N*N-42*N+254-(9.5*N-71)*p-reserve+3*(N-4)*((N<264)+(N<258)+(N<255)+(N<252)+(N<249)+(N<243)+(N<240)+(N<237)+(N<234)+(N<222))-36*((N<243)+(N<240))
     D=2*N-45-9.5*p
     force=h[None,:]*E[:,cap]
     tlim=np.min(np.where(force>0,x[None,:]-np.sqrt(force / D[:,None]),1e5),axis=1)
@@ -140,7 +141,8 @@ def boxes(N,H):
         return part(u,v,l,m)+part(u,v,m+1,r)
 
     ans=[guess(0,0,33,160)]
-    if N==223:ans+=part(77,119,33,42)+part(77,140,43,160)
+    if N==220:ans+=part(77,119,33,42)+part(77,136,43,160)
+    elif N==223:ans+=part(77,119,33,42)+part(77,140,43,160)
     elif N==226:ans+=part(80,132,33,42)+part(80,141,43,160)
     elif N==229:ans+=part(84,135,33,42)+part(84,142,43,160)
     elif N<=244:ans+=part(86,142,33,42)+part(86,144 if N==232 else 146 if N==235 else 149 if N<=241 else 150,43,160)
@@ -158,7 +160,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scale',action='store_true')
     scaled=parser.parse_args().scale
-    frames=((223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
+    frames=((220,221),(223,224),(226,227),(229,230),(232,233),(235,236),(238,239),(241,242),(244,245),(247,248),(250,251),(253,254),(256,257),(259,260)) if scaled else ((262,263),(265,266))
     rows=[]
     axes(scaled)
     for frame in frames:

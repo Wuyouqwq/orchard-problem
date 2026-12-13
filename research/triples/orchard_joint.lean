@@ -81,7 +81,7 @@ theorem path_bill (n a j b S g v J Y O : Int)
   omega
 
 def budget (n a : Int) :=
-  if a ≤ 132 then (21*H18 n-10*Z n a-500*(n-a)+34000-1)/11
+  if a ≤ 129 ∨ (222 ≤ n ∧ a ≤ 132) then (21*H18 n-10*Z n a-500*(n-a)+34000-1)/11
   else if a ≤ 134 then (1071*H18 n-198*Z n a-182*P n a-1)/873
   else (36*H18 n-7*P n a-1)/36
 
@@ -145,7 +145,7 @@ def fits (n a : Int) :=
     (58-price a)*J ≤ D ∧ Z n a-(price a+4)*(J+1) ≤ D) &&
   (ints 49 (J-49)).all (splits a J D)
 
-theorem checked : (ints 222 224).all (fun n =>
+theorem checked : (ints 219 224).all (fun n =>
     (ints 120 140).all (fits n)) = true := by decide +kernel
 
 theorem extend {r c p t w l : Int} (ha : 570 ≤ r) (hc : c = 38 ∨ c = 44)
@@ -210,12 +210,12 @@ def Direct (n a : Int) : Prop :=
   ∃ j k M N w z T e : Int, (Short n → Book a j M ∧ Book a k N) ∧
     w ≤ M ∧ z ≤ N ∧ w+4*j ≤ Z n a ∧ z+4*k ≤ Z n a ∧
     w+4*j+z+4*k+T ≤ 2*Z n a ∧ 0 ≤ T ∧
-    (if a ≤ 132 then ∃ e₁ e₂ t₁ t₂ : Int, e = e₁+e₂ ∧ T = t₁+t₂ ∧
+    (if a ≤ 129 ∨ (222 ≤ n ∧ a ≤ 132) then ∃ e₁ e₂ t₁ t₂ : Int, e = e₁+e₂ ∧ T = t₁+t₂ ∧
       Secondary (n-a) e₁ t₁ ∧ Secondary (n-a) e₂ t₂
     else 7*e ≤ 12*T ∧ 72*(j+k)+9*T ≤ 2*P n a) ∧
     2*H18 n ≤ w+z-18*(j+k)+e
 
-theorem exclusion (n a : Int) (hl : 222 ≤ n) (hu : n ≤ 224)
+theorem exclusion (n a : Int) (hl : 219 ≤ n) (hu : n ≤ 224)
     (hb : 120 ≤ a) (ha : a ≤ 140) : ¬ Direct n a := by
   rintro ⟨j,k,M,N,w,z,T,e,hc,hw,hz,hj,hk,hZ,hT,hpay,hH⟩
   obtain ⟨h₁,h₂⟩ := hc (short n hl (by omega))

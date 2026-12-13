@@ -2,7 +2,7 @@
 
 Parameterise the last two counts by the number of unused vertices.
 Check the spectral estimate at every integer B, including both parities.
-The geometric implications are explained in fibres-80.md.
+The geometric implications are explained in fibres-80.md and fibres-75.md.
 """
 
 from collections import Counter
@@ -24,13 +24,30 @@ def verify(n, m, counts):
     M, H = 2 * c + 6, m - 6
     a = m - M
     b = max(i for i in range(m) if 2 * i < H and 2 * i * i < R**2)
+    if n < 80:
+        r, b = {
+            (76, 60): (97, 24),
+            (77, 62): (109, 27),
+            (79, 64): (109, 25),
+        }.get((n, m), (104, 24))
+        R = F(r, 3)
     d = b + 1 - c
 
     def parity(x):
         return ep + 2 * ceil(F(x - ep, 2))
 
-    check(k >= 1 and 62 <= m - 1 and 0 < R < m - 1 and c <= b and 2 * b < H)
-    check(b * b + (b + 1) ** 2 < R**2 and a > 2 and M < H <= m)
+    check(k >= 1 and 59 <= m - 1 and 0 < R < m - 1 and c <= b and 2 * b < H)
+    check(a > 2 and M < H <= m)
+    if 2 * b**2 >= R**2:
+        counts["extended arcs"] += 1
+        v = c + ep
+        check(b < R)
+        # All splits of the excess budget on a representative pair.
+        for i in range(0, 2 * (G - ep * m) // a + 1, 2):
+            for j in range(0, 2 * (G - ep * m) // a - i + 1, 2):
+                x, y = v + i, v + j
+                check(x * x + y * y < R**2)
+                check((2 * b * b + x * y - R**2) ** 2 < (R**2 - x * x) * (R**2 - y * y))
     for x in range(m + 1):
         if (x - 2 * c) * (m - x) <= G:
             check(x <= M or x >= H, n, m, x)
@@ -40,6 +57,10 @@ def verify(n, m, counts):
         check((m - s) * (m - 2 * s) > D)
         if s >= 2:
             check(s * (m - 2 * s - k) > f)
+        if 2 * s >= a:
+            for t in range(c, b + 1):
+                if s * parity(d) + (m - s - 1) * ep + t - c <= G:
+                    check(t * t + (b + 1) ** 2 < R**2, n, m, s, t)
         for j in range(s + 1):
             if j * parity(d + 1) + (s - j) * parity(d) + (m - s) * ep <= G:
                 check(3 * s + j < 2 * a, n, m, s, j)
@@ -54,7 +75,10 @@ def verify(n, m, counts):
                 y * (m - 2 * y - k), u * outsiders - outsiders * (outsiders - 1) - B
             )
             g = min(2 * f - ep * outsiders, 2 * (f - forced))
-            order = F(5 * B, k) - 90
+            # At t=5 the savings at costs 2,3,4 total 30 per
+            # exterior point. Keep one grid site per visited arc below 80.
+            saving = sum(3 * (j - 1) * (5 - j) for j in range(2, 5))
+            order = F(5 * B, k) - 2 * saving - 3 * (10 - (n < 80))
             check(order > u and g >= 0)
             bound = u - (u + B + g) * order / (u * (order - u))
             check(bound >= R, n, m, y, B, bound)
@@ -96,7 +120,25 @@ def verify(n, m, counts):
                             if (A - B) ** 2 + (B - s) ** 2 + (s - A) ** 2 < 2 * R**2:
                                 allow = 0
                         cross = s * max(A - k - allow, 0) + r * max(A - k - r, 0)
-                        check(2 * cross + B * parity(u) > G, n, m, t, s, A, B, u)
+                        if 2 * cross + B * parity(u) > G:
+                            continue
+                        counts["rigid"] += 1
+                        check(n < 80 and A < 2 * B and B > 1)
+                        for loss in range((D - m * m + good) // 3 + 1):
+                            if loss and loss < B - 1:
+                                continue
+                            check(not loss and A >= B)
+                            inside_X = (A - B) * A - A - 2 * k * (A - B)
+                            check(
+                                2 * cross + B * parity(u) + inside_X > G,
+                                n,
+                                m,
+                                t,
+                                s,
+                                A,
+                                B,
+                                u,
+                            )
             # Common label is strictly interior.
             for r in range(inside - 2 * v - h + 1):
                 for T in range(h, inside - 2 * v - r + 1):
@@ -114,6 +156,22 @@ def verify(n, m, counts):
                         check((A + B) * (m - c) > supply + spare, n, m, t, s, A, B, T)
 
 
+def audit_early():
+    lo, hi = 75, 79
+    counts = Counter()
+    table = (61, 60, 62, 62, 64)
+    cases = []
+    for n in range(lo, hi + 1):
+        start = table[n - lo]
+        top = max(m for m in range(n) if m < 70 or m < 4 * (n - m) + 14)
+        check(top == 69)
+        for m in range(start, top + 1):
+            verify(n, m, counts)
+        cases.append((n, start, top + 1 - start))
+    print("PASS independent fibres", lo, hi, dict(counts))
+    return cases
+
+
 def audit():
     counts = Counter()
     cases = []
@@ -129,4 +187,5 @@ def audit():
 
 
 if __name__ == "__main__":
+    audit_early()
     audit()

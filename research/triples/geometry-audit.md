@@ -4,7 +4,7 @@
 
 The real statement concerns distinct points and lines containing
 **exactly** three of them. A line containing four originals contributes
-zero. The [entry module](orchard_80.lean) applies to integers and
+zero. The [entry module](orchard_75.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
@@ -20,7 +20,7 @@ of reproducible checks, without independent peer review.
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
 | Per-curve profiles | [Integer allocations](check_six.py), [reverse flows](audit_range.py), [joined](audit_chain_profiles.py) and [grid](audit_mesh_profiles.py) checks | Real paths give the prescribed integer entries. The allocations are outside the Lean proof |
 | Incidence inequality | [Weights](orchard_weights.lean), [second moment](orchard_incidence.lean), [removal](orchard_reserve.lean) and [matrix input](orchard_reduction.lean) | Construct one common incidence family and bound all of its price bills |
-| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the twelve reports in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
+| Real variable and size coverage | [Scalar lemma](orchard_scalar.lean), the thirteen reports in the [reading guide](README.md), and [the infinite tail](orchard_all.lean) | The scalar estimates require the listed hypotheses. The tail uses a line cap and two cover inequalities |
 
 ### What is actually passed to the entry theorem
 
@@ -33,6 +33,14 @@ of curves of size at least 12 is finite since any ten originals in one
 such smooth set determine at most one integral cubic. The empty family
 is allowed. If a reference size is larger than $n$, only the cardinality
 bound on the columns is weakened.
+
+At 75–79, [the three alternatives](threshold-75.md) use the
+[incidence and angular interface](orchard_path_scan.lean).
+The middle range singles out positive secondary rows. Their
+[overlap bound](orchard_overlap.lean) follows from a binary matrix.
+The [class total](orchard_path_pack.lean) uses external potentials
+for single pieces and for sets of classes. The [segment calculation](orchard_segment.lean)
+checks literal rank sums after the projection and matching bounds.
 
 At 80–89, [the four prices](threshold-80.md) use one stock of
 pieces with at least eight vertices and an interior star. For 17
@@ -291,6 +299,28 @@ its assumptions. The entry theorem now calls each numerical exclusion.
    as explicit hypotheses. It retains distinct path counts in the two
    systems through the comparison of the shared pure budget.
 
+## Additional checks for 75 through 79
+
+* To reduce a real violation to [Input75](orchard_75.lean), choose
+  the same family and largest smooth size before choosing a price.
+  For a middle row supply a positive-secondary submatrix and prove
+  its individual bills. Verify that omitting nonpositive terms can
+  only raise the amount used in the local inequality.
+* For [class charges](path-bounds.md), prove that every retained
+  piece belongs to one class, the expanded triples of different
+  classes are disjoint and the two-class bounds cover different
+  steps as well as equal steps. Check the pseudoline and oval
+  occupancy estimates including the three zeros shared across arcs.
+* Connect ordered [real segments](segment.md) to their arithmetic
+  pattern. Check the lifts in different intervals, the punctures
+  on the normalization, and the six exceptional gaps across both
+  sectors. The character sum and the [angular pattern](fibres-75.md)
+  still need their real interpretation. The largest endpoint exception
+  uses a missing point of a translated coset.
+* The numerical checks do not construct real configurations.
+  A formal maximum theorem also needs the cyclic witness and the
+  reduction for all the earlier ranges.
+
 ## Additional checks for 80 through 89
 
 * Check that the [boundary deductions](polyfan_curve.md) pay for
@@ -433,9 +463,10 @@ partitions. The following changes need separate review.
   validity ranges.
 
 No test extrapolates from a random sample. The
-[finite checks](verify.py) read every integer in each of their twelve
-subintervals and require an exact concatenation to 80 through 1399.
-The first subinterval includes a separate check of its angular cases.
+[finite checks](verify.py) read every integer in each of their thirteen
+subintervals and require an exact concatenation to 75 through 1399.
+The first two subintervals include separate angular checks. The first
+also requires the middle rows to meet both neighbouring ranges.
 The infinite proof is a direct integer argument. The list above is
 also a review checklist for the unresolved formalisation of the real
 geometry.

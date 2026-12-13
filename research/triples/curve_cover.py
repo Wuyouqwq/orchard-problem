@@ -96,7 +96,9 @@ def lean_text(blocks, tabs, data):
         "",
         "def rates (p : Int) : Rate :=",
     ]
-    for p in PRICES:
+    # The same verified tariffs also supply two prices to the
+    # shorter blocks below 80. No extra price is used at 80..89.
+    for p in sorted((*PRICES, 51, 58)):
         d, x, e = coefficients(p)
         lines.append(f"  if p={p} then ⟨{d},{x},{e}⟩ else")
     lines += [

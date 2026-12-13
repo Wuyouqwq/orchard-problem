@@ -1,7 +1,7 @@
 import triples.orchard_fibre_bound
 
 /- Endpoint and interior counts for the large-cubic alternative at
-   80 through 89. See fibres-80.md for their geometric derivation. -/
+   75 through 89. See fibres-80.md and fibres-75.md for their geometric derivation. -/
 namespace OrchardFibre
 open OrchardDeepCut (numbers belongs)
 set_option maxRecDepth 60000
@@ -27,11 +27,13 @@ def endFail (s q A B : Int) :=
   let l := w.m-s-A-B
   A*(w.m-2*B)-l*l-s*s+B*(w.m-A-2*s)+s*(w.c+w.z q)
 
-def endDegree (s A B u : Int) :=
+def endDegree (s q A B u : Int) :=
   let l := w.m-s-A-B
   let free := if 0 < s ∧ l=0 ∧ s ≤ B-w.c-u ∧
       9*(A*A+B*B+s*s-A*B-A*s-B*s) < w.r*w.r then 0 else s
-  2*(s*max 0 (A-free-w.k)+l*max 0 (A-l-w.k))+B*w.parity u
+  let missing := if w.n < 80 ∧ A < 2*B ∧ w.endFail s q A B+3*(B-1) > w.D
+      then max 0 ((A-2*w.k)*(A-B)-A) else 0
+  2*(s*max 0 (A-free-w.k)+l*max 0 (A-l-w.k))+B*w.parity u+missing
 
 def endScan (s q : Int) : Bool :=
   let v := w.size s q
@@ -39,7 +41,7 @@ def endScan (s q : Int) : Bool :=
     (numbers v (w.m-s-A)).all (fun B =>
       decide (w.D < w.endFail s q A B) ||
       (numbers (max 0 (w.m-w.c-2*s-A)) q).all
-        (fun u => decide (w.G < w.endDegree s A B u))))
+        (fun u => decide (w.G < w.endDegree s q A B u))))
 
 /-- A common label strictly inside the arc, of size T. -/
 def interior (s q A B T : Int) :=
@@ -69,7 +71,7 @@ def valid : Bool :=
 def Endpoint (s q : Int) : Prop :=
   ∃ A B u : Int, w.size s q ≤ A ∧ w.size s q ≤ B ∧ A+B+s ≤ w.m ∧
     0 ≤ u ∧ u ≤ q ∧ w.m-w.c-u-2*s ≤ A ∧
-    w.endFail s q A B ≤ w.D ∧ w.endDegree s A B u ≤ w.G
+    w.endFail s q A B ≤ w.D ∧ w.endDegree s q A B u ≤ w.G
 
 def Interior (s q : Int) : Prop :=
   ∃ A B T : Int, w.size s q ≤ A ∧ A ≤ B ∧ w.common s q ≤ T ∧
@@ -126,7 +128,21 @@ theorem exclude (n : Int) (hl : 80 ≤ n) (hu : n ≤ 89) : ¬ Input n := by
   rintro ⟨m,ha,hb,h⟩
   exact Frame.conflict _ (certified hl hu ha hb) h
 
+/-- This branch is independent of the pricing of smaller curves. -/
+def High (n m : Int) : Prop := start n ≤ m ∧ m ≤ top n ∧ (frame n m).Pattern
+
+theorem early : (numbers 75 79).all (fun n =>
+    (numbers (start n) (top n)).all (fun m => (frame n m).valid)) = true := by
+  decide +kernel
+
+theorem excludeHigh {n m : Int} (hl : 75 ≤ n) (hu : n ≤ 79) : ¬ High n m := by
+  rintro ⟨ha,hb,h⟩
+  exact Frame.conflict _ (List.all_eq_true.mp
+    (List.all_eq_true.mp early n (belongs hl hu)) m (belongs ha hb)) h
+
 end OrchardFibre
+#print axioms OrchardFibre.early
+#print axioms OrchardFibre.excludeHigh
 #print axioms OrchardFibre.Frame.conflict
 #print axioms OrchardFibre.checked
 #print axioms OrchardFibre.certified

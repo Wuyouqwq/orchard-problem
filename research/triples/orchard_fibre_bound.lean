@@ -1,8 +1,8 @@
 import triples.orchard_deep_cut_scan
 import triples.orchard_pencil_rank
 
-/- Finite arithmetic for the large-cubic alternative at 80 through 89.
-   See fibres-80.md for the geometric and character-sum inputs. -/
+/- Finite arithmetic for the large-cubic alternative at 75 through 89.
+   See fibres-80.md and fibres-75.md for the geometric and character-sum inputs. -/
 namespace OrchardFibre
 open OrchardDeepCut (f numbers belongs)
 set_option maxRecDepth 60000
@@ -22,8 +22,18 @@ structure Frame where
   M : Int
   H : Int
 
+def start (n : Int) : Int :=
+  if n=75 then 61 else
+  if n=76 then 60 else if n=77 ∨ n=78 then 62 else if n=79 then 64 else last n+1
+
 def frame (n m : Int) : Frame :=
-  ⟨n,m,if m=63 then 104 else 109,if m=63 then 24 else 25,2*(n-m)+8,m-6⟩
+  let r : Int × Int :=
+    if 80 ≤ n then (if m=63 then (104,24) else (109,25))
+    else if n=76 ∧ m=60 then (97,24)
+    else if n=77 ∧ m=62 then (109,27)
+    else if n=79 ∧ m=64 then (109,25)
+    else (104,24)
+  ⟨n,m,r.1,r.2,2*(n-m)+8,m-6⟩
 
 namespace Frame
 variable (w : Frame)
@@ -37,33 +47,77 @@ def a := w.m-w.M
 def d := w.b+1-w.c
 def sMax := (w.G-w.m*w.ep)/(w.parity w.d-w.ep)
 
+/-- The cheaper test uses only b. The second also bounds the
+    circular distance between the two extreme points. -/
+def arc : Prop :=
+  let v := w.c+w.ep
+  let z := v+2*((w.G-w.m*w.ep)/w.a)
+  let R := w.r*w.r
+  18*w.b*w.b < R ∨
+    (3*w.b < w.r ∧ 9*(v*v+z*z) < R ∧
+      (18*w.b*w.b+9*v*z-R)^2 < (R-9*v*v)*(R-9*z*z))
+
+instance : Decidable w.arc := by unfold arc; dsimp; infer_instance
+
+/-- A remote translation needs an extra defect at a doubly
+    incident omitted point only if 2s ≥ a. Charge one pivot too. -/
+def midpoint (s : Int) : Prop :=
+  let t := min w.b (w.c+w.G-s*w.parity w.d-(w.m-s-1)*w.ep)
+  2*s < w.a ∨ 9*(t*t+(w.b+1)*(w.b+1)) < w.r*w.r
+
+instance (s : Int) : Decidable (w.midpoint s) := by
+  unfold midpoint; dsimp; infer_instance
+
 def gap (x : Int) : Bool := decide (w.G < (x-2*w.c)*(w.m-x))
 
 /-- A large displacement without an internal pair would require
     j = 2a-3s or more rows with at least d+1 internal defects. -/
 def remote (s : Int) : Bool :=
   let j := 2*w.a-3*s
-  decide (s < 2 ∨ f w.n < s*(w.m-2*s-w.k)) &&
+  decide ((s < 2 ∨ f w.n < s*(w.m-2*s-w.k)) ∧ w.midpoint s) &&
     decide (2*s < w.a ∨ (0 < j ∧
       w.G < j*w.parity (w.d+1)+(s-j)*w.parity w.d+(w.m-s)*w.ep))
 
 def lower (y : Int) := (w.k+y)*(w.m-y-(w.k+y)+1)-f w.n
 def upper (y : Int) := w.k*(w.m-y-(w.m-y)%2)
 
+def allowance := if w.n < 80 then 87 else (90 : Int)
+
+/-- Count the first mark on each nonempty interval. Even two
+    marked tangencies leave at least one additional grid site. -/
+def Projection (h T : Int) : Prop :=
+  if w.n < 80 then
+    ∃ (L : List Int) (r : Int), r ≤ 3*w.k ∧ T ≤ (L.length:Int)+r ∧
+      2*OrchardLosses.total L id+r ≤ w.k*h ∧ OrchardPencil.Bins L (3*w.k) 5
+  else OrchardPencil.Grid h w.k 5 T
+
+theorem project {h T : Int} (hg : w.Projection h T) :
+    10*T ≤ w.k*h+w.allowance*w.k := by
+  unfold Projection at hg
+  unfold allowance
+  split at hg <;> rename_i hn
+  · rw [ite_eq_left hn]
+    obtain ⟨L,r,hr,ht,hl,hb⟩ := hg
+    have := OrchardPencil.rank_sum hb (by decide)
+    omega
+  rw [ite_eq_right hn]
+  have := OrchardPencil.grid hg (by decide)
+  grind
+
 /-- H0 is the lower bound for the group order multiplied by k.
     The third term in g comes from counting cross defects. -/
 def spectral (y B : Int) : Bool :=
   let u := w.m-y
-  let H0 := 5*B-90*w.k
+  let H0 := 5*B-w.allowance*w.k
   let g := min (2*(B-w.lower y))
       (min (2*f w.n-w.ep*(w.k+y)) (2*f w.n-2*(y*(w.m-2*y-w.k))))
   decide (u*w.k < H0 ∧ 0 ≤ g ∧
     3*(u+B+g)*H0 ≤ (3*u-w.r)*u*(H0-u*w.k))
 
 def setup : Bool :=
-  decide (1 ≤ w.k ∧ 62 ≤ w.m-1 ∧ w.c ≤ w.b ∧ 2*w.b < w.H ∧
+  decide (1 ≤ w.k ∧ 59 ≤ w.m-1 ∧ w.c ≤ w.b ∧ 2*w.b < w.H ∧
     0 < w.r ∧ w.r < 3*(w.m-1) ∧
-    9*(w.b*w.b+(w.b+1)*(w.b+1)) < w.r*w.r ∧
+    w.arc ∧
     2 < w.a ∧ w.M < w.H ∧ w.H ≤ w.m ∧
     w.ep < w.parity w.d ∧ 0 ≤ w.sMax ∧ 2*w.sMax < w.m ∧
     w.D < (w.m-w.sMax)*(w.m-2*w.sMax)) &&
@@ -79,7 +133,7 @@ def setup : Bool :=
 structure Marked (y h B D' : Int) : Prop where
   range : 0 ≤ y ∧ y ≤ 1
   cap : B ≤ w.upper y
-  grid : ∃ T : Int, B=2*T ∧ OrchardPencil.Grid h w.k 5 T
+  grid : ∃ T : Int, B=2*T ∧ w.Projection h T
   defects : ∃ X g : Int, 0 ≤ g ∧
     g+2*X ≤ 2*f w.n ∧ g+w.ep*(w.k+y) ≤ 2*f w.n ∧
     y*(w.m-2*y-w.k) ≤ X ∧
@@ -119,21 +173,22 @@ theorem spectrum (hs : w.setup = true) : w.Spectrum := by
   have hz := List.all_eq_true.mp hb y (belongs hy hy')
   have hsp := List.all_eq_true.mp (Bool.and_eq_true_iff.mp hz).2 B (belongs hlb hcap)
   obtain ⟨h₁,_,h₂⟩ := of_decide_eq_true hsp
-  have hv : 5*B-90*w.k ≤ h*w.k := by
-    have := OrchardPencil.grid hg (by decide)
+  have hv : 5*B-w.allowance*w.k ≤ h*w.k := by
+    have := w.project hg
     rw [hB]
     grind
   exact transfer (by omega) hk (Int.mul_nonneg (by omega) (by omega)) h₁ hv (by omega) h₂
 
 def Ready : Prop :=
-  1 ≤ w.k ∧ 62 ≤ w.m-1 ∧ w.c ≤ w.b ∧ 2*w.b < w.H ∧
+  1 ≤ w.k ∧ 59 ≤ w.m-1 ∧ w.c ≤ w.b ∧ 2*w.b < w.H ∧
     0 < w.r ∧ w.r < 3*(w.m-1) ∧
-    9*(w.b*w.b+(w.b+1)*(w.b+1)) < w.r*w.r ∧
+    w.arc ∧
     2 < w.a ∧ w.M < w.H ∧ w.H ≤ w.m ∧
     0 ≤ w.sMax ∧ 2*w.sMax < w.m ∧ w.D < (w.m-w.sMax)*(w.m-2*w.sMax) ∧
     (∀ x : Int, (x-2*w.c)*(w.m-x) ≤ w.G → x ≤ w.M ∨ w.H ≤ x) ∧
     (∀ s : Int, s*w.parity w.d+(w.m-s)*w.ep ≤ w.G → s ≤ w.sMax) ∧
     (∀ y : Int, 2 ≤ y → y ≤ w.sMax → f w.n < y*(w.m-2*y-w.k)) ∧
+    (∀ s : Int, 0 ≤ s → s ≤ w.sMax → w.midpoint s) ∧
     (∀ s j : Int, 0 ≤ s → s ≤ w.sMax → j ≤ s →
       j*w.parity (w.d+1)+(s-j)*w.parity w.d+(w.m-s)*w.ep ≤ w.G →
       3*s+j < 2*w.a) ∧ w.Spectrum
@@ -144,7 +199,7 @@ theorem ready (hs : w.setup = true) : w.Ready := by
   obtain ⟨hb,hi⟩ := Bool.and_eq_true_iff.mp ha
   obtain ⟨hw,hg⟩ := Bool.and_eq_true_iff.mp hb
   obtain ⟨hk,hu,hb',hh,hr,hr',hb'',ha',hM,hH,hd,h₀,h₁,hD⟩ := of_decide_eq_true hw
-  refine ⟨hk,hu,hb',hh,hr,hr',hb'',ha',hM,hH,h₀,h₁,hD,?_,?_,?_,?_,hsp⟩
+  refine ⟨hk,hu,hb',hh,hr,hr',hb'',ha',hM,hH,h₀,h₁,hD,?_,?_,?_,?_,?_,hsp⟩
   · intro x hx
     by_cases hlo : x ≤ w.M
     · exact Or.inl hlo
@@ -157,8 +212,11 @@ theorem ready (hs : w.setup = true) : w.Ready := by
     grind
   · intro y hy hy'
     have hh := List.all_eq_true.mp hi y (belongs (by omega) hy')
-    have := of_decide_eq_true (Bool.and_eq_true_iff.mp hh).1
+    have := (of_decide_eq_true (Bool.and_eq_true_iff.mp hh).1).1
     omega
+  · intro s hs hs'
+    have hh := List.all_eq_true.mp hi s (belongs hs hs')
+    exact (of_decide_eq_true (Bool.and_eq_true_iff.mp hh).1).2
   intro s j hs₀ hs₁ hj hj'
   have hx := List.all_eq_true.mp hi s (belongs hs₀ hs₁)
   have hh := of_decide_eq_true (Bool.and_eq_true_iff.mp hx).2
@@ -172,6 +230,7 @@ theorem ready (hs : w.setup = true) : w.Ready := by
 
 end Frame
 end OrchardFibre
+#print axioms OrchardFibre.Frame.project
 #print axioms OrchardFibre.Frame.transfer
 #print axioms OrchardFibre.Frame.spectrum
 #print axioms OrchardFibre.Frame.ready

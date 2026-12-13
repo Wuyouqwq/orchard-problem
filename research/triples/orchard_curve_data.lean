@@ -17,7 +17,9 @@ structure Rate where
 
 def rates (p : Int) : Rate :=
   if p=48 then ⟨11,-672,2984⟩ else
+  if p=51 then ⟨13,140,3404⟩ else
   if p=54 then ⟨45,688,12056⟩ else
+  if p=58 then ⟨15,-32,4256⟩ else
   if p=64 then ⟨13,-100,3942⟩ else
   if p=72 then ⟨3,-42,988⟩ else
   ⟨0,0,0⟩

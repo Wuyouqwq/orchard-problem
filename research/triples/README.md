@@ -1,18 +1,18 @@
-# The real orchard problem from 80
+# The real orchard problem from 75
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_80.lean) holds for every
-integer $n\ge80$. Turning it into the real-plane result requires the
+**Status.** [The numerical theorem](orchard_75.lean) holds for every
+integer $n\ge75$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
 [real construction](cubic.md). Neither the largest uncovered value
-79 nor the proposed optimal threshold is settled by this argument.
+74 nor the proposed optimal threshold is settled by this argument.
 
 ## Separate regional results
 
@@ -22,8 +22,9 @@ example, 64 originals in a closed grid of order at most 82 suffice.
 The [large-cubic test](deep_cut_96.md) and
 [progression bounds](deep_cut_ap.md) apply to parts of 96–119.
 Those numerical ranges are independent of the main certificate.
-The [new large-cubic calculation](fibres-80.md) uses the same
-closed-grid projection with its own character and defect bounds.
+The arguments at [80–89](fibres-80.md) and [75–79](fibres-75.md)
+use the same closed-grid projection with their own character and
+defect bounds.
 
 ## Reading the proof
 
@@ -35,6 +36,7 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
+| 75–79 | [Real path order, classes and overlap](threshold-75.md) | [75](orchard_75.lean) | [5 rows](every-path-n.csv), [16 middle cases](path_middle.csv) and [41 angular cases](audit_fibre.py) |
 | 80–89 | [Boundary curvature and angular fibres](threshold-80.md) | [80](orchard_80.lean) | [10 rows](every-curve-n.csv) and [17 angular cases](audit_fibre.py) |
 | 90–119 | [Sector completion and paired ears](threshold-90.md) | [90](orchard_90.lean) | [30 rows](every-close-n.csv) |
 | 120–179 | [Triangle components, neighbour expansion and a loss bound](threshold-120.md) | [120](orchard_120.lean) | [60 rows](every-fan-n.csv) |
@@ -69,8 +71,8 @@ are retained to allow separate checks.
 The [matrix reduction](orchard_reduction.lean) is used from 267
 onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
-`OrchardScale.exclude_from_80`. The theorems
-`conditional_upper_80` and `conditional_maximum_80`
+`OrchardScale.exclude_from_75`. The theorems
+`conditional_upper_75` and `conditional_maximum_75`
 make the remaining assumptions explicit. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
@@ -97,6 +99,9 @@ are explained in the notes.
 
 ## Reproduce
 
+Run `python -B triples/verify_75.py` for 75–79. It checks all 350
+size pairs, the rank sums and the two class-price calculations.
+Use `--skip-flows` to reuse the label allocations checked at 120.
 Run `python -B triples/verify_80.py` for 80–89. It checks both
 local price tables, the angular cases and all 5,576 comparisons
 between the two cost algorithms. Add `--skip-flows` to reuse the
@@ -156,9 +161,11 @@ or pass the full executable path. [The native runner](verify_lean.py)
 reads the same module list and builds serially in a fresh directory.
 Omit `-Part lean` to run all Python checks first.
 
-Combining twelve CSV reports and the angular cases gives 1,320
-consecutive integers, 905,315 size cases and 2,860,837 positive
-quadratic checks. At 80–89 there are 697 incidence cases with
+Combining thirteen CSV reports with the middle and angular cases
+gives 1,325 consecutive integers, 905,665 size cases and 2,879,863
+positive quadratic checks. At 75–79 the 293 incidence cases use
+1,105 distinct comparisons with 19,026 occurrences. The 16 middle
+and 41 angular cases use separate integer checks. At 80–89 there are 697 incidence cases with
 982 distinct comparisons and 39,966 occurrences. The 17 remaining
 size pairs use the angular proof, with no quadratic comparisons.
 For 90–119 there are 691 distinct positive comparisons and 151,082
@@ -168,7 +175,7 @@ applicable size pair, giving 2,445,018 occurrences.
 A size case can cover many actual configurations. The totals count
 arithmetical cases only. For each positive comparison the independent
 checker proves positivity on the whole real interval for the incidence
-parameter. It maximises a rational quotient at 80–179, checks the
+parameter. It maximises a rational quotient at 75–179, checks the
 exact quadratic minimum at 180–203 and 282–1399,
 and uses rational subdivision at 204–281. The infinite tail is a quantified inequality in Lean.
 

@@ -54,6 +54,7 @@ main=(
   close_data close_scan close_bill 90
   pencil_graph pencil_rank pencil_shift pencil_bound pencil_grid
   fibre_bound fibre curve_pack curve_data curve_scan curve_bill 80
+  overlap segment path_data path_pack path_scan 75
 )
 for part in "${main[@]}"; do
   options=()

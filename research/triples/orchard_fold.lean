@@ -8,7 +8,7 @@ open OrchardAugment (ranked)
 open OrchardNear (numbers belongs)
 set_option maxHeartbeats 30000000
 
-/-- At the first three sizes the order test has a variable loss gap.
+/-- At 216..224 the order test has a variable loss gap.
     For the next three keep the earlier rate. -/
 def high (early : Bool) (m : Int) : Int :=
   if early then if m ≤ 167 then 100 else 101 else 102
@@ -23,17 +23,17 @@ def rate (early : Bool) (m y : Int) :=
 
 /-- A simultaneous lower bound for both ranges, using only 100
     failures for each matched pair of rows. -/
-theorem crossed {m p q s : Int} (hl : 164 ≤ m) (hu : m ≤ 178)
+theorem crossed {m p q s : Int} (hl : 161 ≤ m) (hu : m ≤ 178)
     (hm : m = p+q+s) (hp : p ≤ q) (hs : 0 ≤ s) (hs' : s ≤ 200-m) (hs₀ : s ≤ 34) :
     99*(m-99) ≤ 100*p+(q-p)*(q-p)+s*(q-s) := by
-  have a := Int.mul_nonneg hs (show 0 ≤ m-100-3*s+40 by omega)
+  have a := Int.mul_nonneg hs (show 0 ≤ m-100-3*s+41 by omega)
   have b := Int.mul_nonneg hs (show 0 ≤ q-p by omega)
   have d : 0 ≤ (2*(q-p)-50)*(2*(q-p)-50) := by
     rcases Int.le_total 0 (2*(q-p)-50) with h|h
     · exact Int.mul_nonneg h h
     exact Int.mul_nonneg_of_nonpos_of_nonpos h h
   have eq : 4*(100*p+(q-p)*(q-p)+s*(q-s)) =
-      200*m+2*(s*(m-100-3*s+40))-80*s+2*(s*(q-p))+
+      200*m+2*(s*(m-100-3*s+41))-82*s+2*(s*(q-p))+
         (2*(q-p)-50)*(2*(q-p)-50)-2500 := by rw [hm]; grind
   omega
 
@@ -72,10 +72,10 @@ def widthOK (early : Bool) (m v : Int) : Bool :=
   let G := width early m v
   decide (0 < G ∧ 90*G*(v-4) ≤ tri early m*(v-4+4*G))
 theorem checked : [true,false].all (fun early =>
-    (numbers 164 178).all (fun m =>
+    (numbers 161 178).all (fun m =>
       (numbers 89 (ceiling early)).all (widthOK early m))) = true := by decide +kernel
 
-theorem folded {early : Bool} {m v j t l : Int} (hl : 164 ≤ m) (hu : m ≤ 178)
+theorem folded {early : Bool} {m v j t l : Int} (hl : 161 ≤ m) (hu : m ≤ 178)
     (hv : 89 ≤ v) (hv' : v ≤ ceiling early) (hj : 0 ≤ j) (ha : 0 ≤ l)
     (h₁ : 4*t ≤ (v-4)*(v-4)) (h₂ : 4*t ≤ l*l)
     (h₃ : t ≤ width early m v*(j-l)) : 15*(6*t) ≤ tri early m*j := by
@@ -115,7 +115,7 @@ def Model (early : Bool) (m y j u : Int) : Prop :=
       high early m*N ≤ 2*(x*b+s*c) ∧ 0 ≤ l ∧ l ≤ j ∧ 4*t ≤ (b+c-4)*(b+c-4) ∧
       4*t ≤ l*l ∧ t ≤ (N-b+2)*(j-l)))
 
-theorem one {early : Bool} {m y j u : Int} (hl : 164 ≤ m) (hu : m ≤ 178) (h : Model early m y j u) :
+theorem one {early : Bool} {m y j u : Int} (hl : 161 ≤ m) (hu : m ≤ 178) (h : Model early m y j u) :
     15*u ≤ rate early m y*j := by
   obtain ⟨hj,h⟩ := h
   have ht := Int.mul_le_mul_of_nonneg_right (show tri early m ≤ rate early m y by unfold rate; omega) hj
@@ -143,7 +143,7 @@ inductive Classes (early : Bool) (m y : Int) : Int → Int → Prop where
   | empty : Classes early m y 0 0
   | add {j u b M} : Model early m y j u → Classes early m y b M → Classes early m y (j+b) (u+M)
 
-theorem combined {early : Bool} {m y b M : Int} (hl : 164 ≤ m) (hu : m ≤ 178) (h : Classes early m y b M) :
+theorem combined {early : Bool} {m y b M : Int} (hl : 161 ≤ m) (hu : m ≤ 178) (h : Classes early m y b M) :
     15*M ≤ rate early m y*b := by
   induction h with
   | empty => simp

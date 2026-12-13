@@ -1,7 +1,7 @@
 import triples.orchard_scale_cost
 import triples.orchard_scale_data
 
-/- Price-nine payments at 219..260. Each three-size block has its
+/- Price-nine payments at 216..260. Each three-size block has its
    own reference demand and cap on the largest smooth curve. -/
 namespace OrchardScale
 open OrchardRange (Profile)
@@ -13,7 +13,7 @@ set_option maxHeartbeats 320000000
 set_option maxRecDepth 64000
 
 def refN (n : Int) : Int := 3*(n/3)+1
-def frames : List Int := [220,223,226,229,232,235,238,241,244,247,250,253,256,259]
+def frames : List Int := [217,220,223,226,229,232,235,238,241,244,247,250,253,256,259]
 def second (n a : Int) : Int := (J2 n / 2 - a*(n-a) - 162)/(a-9)
 def limit (q : Box) (a : Int) : Int :=
   (ints (q.ref-1) q.last).foldl (fun v n =>
@@ -60,9 +60,9 @@ def shifted (n : Int) : Bool :=
       200*(n*n-45*n+266)-1800*(19*n-142)+(8800+19*1800)*delta n +
       200*OrchardCredit.off n*(n-4-delta n)-200*OrchardCredit.correction n)
 
-theorem shifted_checked : (ints 219 260).all shifted = true := by decide +kernel
+theorem shifted_checked : (ints 216 260).all shifted = true := by decide +kernel
 
-theorem first_shift (n p : Int) (hl : 219 ≤ n) (hu : n ≤ 260) (hp : 1800 ≤ p) :
+theorem first_shift (n p : Int) (hl : 216 ≤ n) (hu : n ≤ 260) (hp : 1800 ≤ p) :
     let N := max n (refN n)
     200*(N*N-45*N+266+gain (refN n))-p*(19*N-142) ≤
       200*(n*n-45*n+266)-p*(19*n-142)+(8800+19*p)*delta n +
@@ -92,7 +92,7 @@ def frameOK (N : Int) : Bool :=
 
 theorem refs_checked : boxes.all (fun q => decide (q.ref ∈ frames)) = true := by decide +kernel
 
-theorem mapped : (ints 219 260).all (fun n =>
+theorem mapped : (ints 216 260).all (fun n =>
     decide (refN n ∈ frames ∧ largest (refN n) = largest n ∧ low (refN n) = low n ∧
       pivot (refN n) = pivot n ∧ xend (refN n) = xend n)) = true := by
   decide +kernel

@@ -16,9 +16,9 @@ theorem exclude_from_219 (n : Int) (hn : 219 ≤ n) : ¬ Input219 n := by
   split
   · exact exclude_from_222 _ (by omega)
   rintro (h|h|h)
-  · exact first_exclusion n hn (by omega) h
+  · exact first_exclusion n (by omega) (by omega) h
   · exact OrchardSmooth.exclude n (by omega) h
-  · exact OrchardPeak.exclude_large n hn (by omega) h
+  · exact OrchardPeak.exclude_large n (by omega) (by omega) h
 
 theorem conditional_upper_219 (n triples : Int) (hn : 219 ≤ n)
     (reduction : n*(n-3)/6+1 < triples → Input219 n) :
